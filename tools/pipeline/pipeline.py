@@ -320,7 +320,19 @@ SKILL.md：
 
 
 # ---------- 调度 ----------
+def rebuild_site():
+    """把这一轮的产出立刻反映到站点（批改台 + 首页计数）。失败不阻塞流水线。"""
+    import subprocess
+    for gen in ("tools/build_daily.py", "tools/build_site.py"):
+        try:
+            subprocess.run([sys.executable, str(ROOT / gen)], cwd=str(ROOT),
+                           capture_output=True, timeout=300)
+        except Exception:
+            pass
+
+
 def commit(msg):
+    rebuild_site()
     W.git("add", "-A", "drafts/pipeline")
     W.git("add", "-A")
     W.git("commit", "-m", msg)

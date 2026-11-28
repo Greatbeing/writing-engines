@@ -177,7 +177,9 @@ def mode_build_zh():
     """重建站点；产物与源不一致才提交。这是唯一允许自动改仓库的模式。"""
     log = []
     ok = True
-    for gen in ("tools/build_articles.py", "tools/build_compare.py"):
+    for gen in ("tools/build_articles.py", "tools/build_compare.py",
+                "tools/build_daily.py", "tools/build_lecture.py",
+                "tools/build_atoms.py", "tools/build_site.py"):
         r = sh([sys.executable, gen])
         log.append(f"- `{gen}` → {'ok' if r.returncode == 0 else 'FAIL'}"
                    + ("" if r.returncode == 0 else f"：{(r.stderr or '')[-200:]}"))
