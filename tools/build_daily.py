@@ -154,6 +154,77 @@ def best_fix(path):
     return a.group(1).strip(), after, kind
 
 
+# ---------- 新流水线（pipeline.py step/review）接入 ----------
+PIPE = ROOT / "drafts" / "pipeline"
+
+
+def _verdict(stars):
+    try:
+        s = int(stars)
+    except (TypeError, ValueError):
+        return "borderline"
+    return "pass" if s >= 4 else ("borderline" if s == 3 else "needs_fix")
+
+
+def _review_md(m, title):
+    """把 meta.reviews 摊成 review.py 那种评审稿，供 best_fix / review_body 解析。"""
+    r = (m.get("reviews") or [{}])[-1]
+    lines = [f"# {title} · 评审", "",
+             f"- 文章：{title}",
+             f"- 评审：{r.get('note', '')}",
+             f"- 阅读意愿：{r.get('readability', '')}/5", "",
+             "## 最像作者的一句", "", f"「{r.get('most_like', '')}」", "",
+             "## 最不像的一句", "", f"「{r.get('least_like', '')}」", ""]
+    if r.get("fix_from") and r.get("fix_to"):
+        lines += ["## 最该改的一句", "", f"原句：{r['fix_from']}",
+                  f"改法：{r['fix_to']}", "类型：改写", ""]
+    return "\n".join(lines)
+
+
+def pipeline_days():
+    """把编辑部流水线的产出也接进批改台：一台机器写、一台机器评，产物都在这。"""
+    if not PIPE.exists():
+        return []
+    out = []
+    for d in sorted(PIPE.iterdir()):
+        meta_f = d / "meta.json"
+        if not d.is_dir() or not meta_f.exists():
+            continue
+        try:
+            m = json.loads(meta_f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        drafts = sorted(d.glob("draft-v*.md"), key=lambda p: p.name)
+        if not drafts:
+            continue                      # 只有选题、没成稿的，不上台
+        date = (m.get("created") or "")[:10]
+        if not date:
+            continue
+        title = m.get("title") or m.get("topic", "")[:24]
+        run = {"date": date, "engine": m.get("engine", ""), "title": title,
+               "score": m.get("checker"), "file": str(drafts[-1].relative_to(ROOT)), "by": "pipeline"}
+        atts = []
+        for i, f in enumerate(drafts, 1):
+            txt = f.read_text(encoding="utf-8")
+            head = next((l.lstrip("# ").strip() for l in txt.splitlines() if l.strip()), title)
+            atts.append({"n": i, "title": head,
+                         "score": m.get("checker") if i == len(drafts) else "",
+                         "passed": i == len(drafts), "bad": [], "text": txt})
+        review = None
+        rv = m.get("reviews") or []
+        if rv:
+            rvdir = DAILY / "reviews"
+            rvdir.mkdir(parents=True, exist_ok=True)
+            rvp = rvdir / f"{d.name}.md"
+            rvp.write_text(_review_md(m, title), encoding="utf-8")
+            review = {"date": date, "engine": run["engine"], "title": title,
+                      "stars": rv[-1].get("stars"), "verdict": _verdict(rv[-1].get("stars")),
+                      "file": str(rvp.relative_to(ROOT)), "by": "god"}
+        out.append({"date": date, "run": run, "review": review, "combo": "pipeline",
+                    "proc": {"attempts": atts}, "gems": [], "lesson": None})
+    return out
+
+
 def day_page(date, run, review, proc, gems, lesson):
     eng = run.get("engine", "")
     title = run.get("title", "")
@@ -231,16 +302,30 @@ def main():
         old.unlink()
 
     items = []
+    days = []
     for run in runs:
         date = run["date"]
         rv = [r for r in reviews if r.get("date") == date and r.get("title") == run.get("title")]
-        review = rv[-1] if rv else None
         pp = DAILY / "process" / f"{date}.json"
-        proc = json.loads(pp.read_text(encoding="utf-8")) if pp.exists() else None
-        gems = [g for g in all_gems if g.get("date") == date]
-        ls = [x for x in lessons if x.get("date") == date]
-        lesson = ls[-1] if ls else None
-        (OUT / f"{date}.html").write_text(
+        days.append({
+            "date": date, "run": run, "review": rv[-1] if rv else None, "combo": "daily",
+            "proc": json.loads(pp.read_text(encoding="utf-8")) if pp.exists() else None,
+            "gems": [g for g in all_gems if g.get("date") == date],
+            "lesson": ([x for x in lessons if x.get("date") == date] or [None])[-1],
+        })
+    seen = {(d["date"], d["run"].get("title")) for d in days}
+    days += [p for p in pipeline_days() if (p["date"], p["run"].get("title")) not in seen]
+    days.sort(key=lambda d: (d["date"], d["run"].get("title", "")), reverse=True)
+
+    used = set()
+    for day in days:
+        date, run, review, proc = day["date"], day["run"], day["review"], day["proc"]
+        gems, lesson = day["gems"], day["lesson"]
+        slug, i = date, 2
+        while slug in used:
+            slug, i = f"{date}-{i}", i + 1
+        used.add(slug)
+        (OUT / f"{slug}.html").write_text(
             page(run.get("title", date) + " · 批改台", day_page(date, run, review, proc, gems, lesson)
                  + f"<style>{CSS}</style>", "../"), encoding="utf-8")
         n = len((proc or {}).get("attempts") or [])
@@ -250,9 +335,9 @@ def main():
         if review:
             one += f"　·　评审 {VERDICT.get(review.get('verdict'), '')} {review.get('stars')}/5"
         g = f'<div class="g">{esc(gems[0]["text"])}</div>' if gems else ""
-        items.append(f'<a class="ditem" href="{date}.html"><div class="no">{esc(date)}</div>'
+        items.append(f'<a class="ditem" href="{slug}.html"><div class="no">{esc(date)}</div>'
                      f'<h2>{esc(run.get("title"))}</h2><div class="one">{esc(one)}</div>{g}</a>')
-        print(f"  daily/{date}.html  {run.get('title')}")
+        print(f"  daily/{slug}.html  {run.get('title')}")
 
     idx = ('<section class="dlist"><h1>采风 · 批改台</h1>'
            '<p class="lead">云端的写作 agent 每天写一篇，评审 agent 每天批一篇。<br>'
