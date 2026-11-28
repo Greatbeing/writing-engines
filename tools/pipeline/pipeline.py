@@ -199,16 +199,26 @@ def review_text(engine, text):
 先写不超过 300 字的评语，再输出：
 ```json
 {{"readability":1-5,"most_like":"最像作者的一句（原文）","least_like":"最不像作者/最像AI的一句（原文）",
-"fix_from":"要改的原句","fix_to":"改后的句子","stars":1-5,"note":"一句话"}}
+"fix_from":"要改的原句","fix_to":"改后的句子","stars":1-5,"note":"一句话",
+"lesson":"一条能直接拿去用的做法（祈使句，≤40字，如「写人物先写他手上的活，别先写心情」）；只讲道理、抽不出就空字符串",
+"gem":"全文最值得重读的一句原文，逐字摘；没有就空字符串",
+"gem_why":"这一句为什么经得起重读（≤30字，说手法不说感想）"}}
 ```
-stars：5 可以署名发表；4 小瑕疵可发；3 要改；≤2 题或结构有问题。""")
+stars：5 可以署名发表；4 小瑕疵可发；3 要改；≤2 题或结构有问题。
+lesson 收「怎么做」，不收「要有感染力」这类道理；gem 宁缺毋滥，多数文章一句都没有。""")
     j = json_block(out)
     j["text"] = out
     return j
 
 
 def do_review(d, meta):
-    rv = review_text(meta["engine"], last_draft(d, meta))
+    body = last_draft(d, meta)
+    rv = review_text(meta["engine"], body)
+    # 句库只要原文里真有的句子：模型摘错一个字就丢掉，不修
+    gem = str(rv.get("gem") or "").strip().strip("「」\"'“”")
+    if not gem or gem not in body.replace("\n", ""):
+        rv["gem"], rv["gem_why"] = "", ""
+    rv["lesson"] = str(rv.get("lesson") or "").strip()[:80]
     v = meta["version"]
     (d / f"review-v{v}.md").write_text(rv.pop("text"), encoding="utf-8")
     stars = int(rv.get("stars") or 3)

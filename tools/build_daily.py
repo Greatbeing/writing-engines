@@ -211,17 +211,25 @@ def pipeline_days():
                          "score": m.get("checker") if i == len(drafts) else "",
                          "passed": i == len(drafts), "bad": [], "text": txt})
         review = None
+        lesson = None
+        gems = []
         rv = m.get("reviews") or []
         if rv:
+            last = rv[-1]
             rvdir = DAILY / "reviews"
             rvdir.mkdir(parents=True, exist_ok=True)
             rvp = rvdir / f"{d.name}.md"
             rvp.write_text(_review_md(m, title), encoding="utf-8")
             review = {"date": date, "engine": run["engine"], "title": title,
-                      "stars": rv[-1].get("stars"), "verdict": _verdict(rv[-1].get("stars")),
+                      "stars": last.get("stars"), "verdict": _verdict(last.get("stars")),
                       "file": str(rvp.relative_to(ROOT)), "by": "god"}
+            if last.get("lesson"):
+                lesson = {"date": date, "title": title, "text": last["lesson"]}
+            if last.get("gem"):
+                gems = [{"text": last["gem"], "why": last.get("gem_why", ""),
+                         "date": date, "title": title}]
         out.append({"date": date, "run": run, "review": review, "combo": "pipeline",
-                    "proc": {"attempts": atts}, "gems": [], "lesson": None})
+                    "proc": {"attempts": atts}, "gems": gems, "lesson": lesson})
     return out
 
 
@@ -316,6 +324,11 @@ def main():
     seen = {(d["date"], d["run"].get("title")) for d in days}
     days += [p for p in pipeline_days() if (p["date"], p["run"].get("title")) not in seen]
     days.sort(key=lambda d: (d["date"], d["run"].get("title", "")), reverse=True)
+
+    # 流水线产出里的句子和经验也进句库/经验库
+    pipe = [d for d in days if d["combo"] == "pipeline"]
+    all_gems = all_gems + [g for d in pipe for g in d["gems"]]
+    lessons = lessons + [d["lesson"] for d in pipe if d["lesson"]]
 
     used = set()
     for day in days:
