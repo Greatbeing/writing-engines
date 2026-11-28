@@ -38,9 +38,15 @@ SOURCES = {
     # 浙江在线「浙江宣传」栏目全文转载公众号文章，云机可直连
     "浙江宣传": {"engine": "guanfang-writing", "list": "https://zjnews.zjol.com.cn/zjxc/",
                 "pattern": r'href="([^"]*zjxc/20\d{4}/t\d+_\d+\.shtml)"'},
-    "三联生活实验室": {"engine": "sanlian-writing", "q": "三联生活实验室", "domains": ["mp.weixin.qq.com", "lifeweek.com.cn"]},
-    "三联生活周刊": {"engine": "feature-writing", "q": "三联生活周刊 封面故事", "domains": ["lifeweek.com.cn", "mp.weixin.qq.com"]},
-    "人民日报评论": {"engine": "guanfang-writing", "q": "人民日报评论 人民时评", "domains": ["opinion.people.com.cn", "mp.weixin.qq.com"]},
+    "人民日报评论": {"engine": "guanfang-writing",
+                 "list": "http://opinion.people.com.cn/GB/223228/index.html",
+                 "pattern": r'href="(http://opinion\.people\.com\.cn/n1/20\d{4}/c223228-\d+\.html)"'},
+    # 以下两源依赖微信/搜索引擎，云机取不到（Bing 无结果、公众号无入口），暂停。
+    # 恢复办法：有微信搜一搜或其它可用搜索接口时，把 q/domains 判定接回 search()。
+    # "三联生活实验室": {"engine": "sanlian-writing", "q": "三联生活实验室",
+    #                 "domains": ["mp.weixin.qq.com", "lifeweek.com.cn"]},
+    # "三联生活周刊": {"engine": "feature-writing", "q": "三联生活周刊 封面故事",
+    #                "domains": ["lifeweek.com.cn", "mp.weixin.qq.com"]},
 }
 
 
