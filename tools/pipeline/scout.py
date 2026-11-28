@@ -40,7 +40,7 @@ SOURCES = {
                 "pattern": r'href="([^"]*zjxc/20\d{4}/t\d+_\d+\.shtml)"'},
     "人民日报评论": {"engine": "guanfang-writing",
                  "list": "http://opinion.people.com.cn/GB/223228/index.html",
-                 "pattern": r"""href=\\?['"](/?n1/20\d{4}/c223228-\d+\.html)\\?['"]"""},
+                 "pattern": r"(/n1/20\d{4}/c223228-\d+\.html)"},
     # 以下两源依赖微信/搜索引擎，云机取不到（Bing 无结果、公众号无入口），暂停。
     # 恢复办法：有微信搜一搜或其它可用搜索接口时，把 q/domains 判定接回 search()。
     # "三联生活实验室": {"engine": "sanlian-writing", "q": "三联生活实验室",
