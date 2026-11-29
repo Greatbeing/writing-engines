@@ -16,7 +16,7 @@ WorkingDirectory=$H
 Environment=WRITING_HOME=$H
 Environment=PATH=/data/home/.local/bin:/usr/local/bin:/usr/bin:/bin
 EnvironmentFile=-$HOME/.dsh/.env
-ExecStart=/bin/bash -lc "cd $H && git pull -q --rebase --autostash origin master; $PY -u tools/pipeline/pipeline.py $a"
+ExecStart=/bin/bash -lc "cd $H && git pull -q --rebase --autostash origin master && $PY -u tools/pipeline/pipeline.py $a"
 StandardOutput=append:$H/drafts/daily/logs/pipe-$n.out
 StandardError=append:$H/drafts/daily/logs/pipe-$n.err
 TimeoutStartSec=5400

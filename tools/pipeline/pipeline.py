@@ -97,7 +97,7 @@ def pick_engine():
 
 
 # ---------- 1. 选题 ----------
-def do_topic(engine=None):
+def do_topic(engine=None, tag=None):
     engine = engine or pick_engine()
     avoid = W.existing_titles(engine) + [m.get("topic", "") for _, m in pieces()]
     out = llm("你是一位资深选题编辑。只输出 JSON。",
@@ -113,8 +113,13 @@ def do_topic(engine=None):
     j = json_block(out)
     if not j.get("pick"):
         raise RuntimeError("选题输出无法解析：" + out[:200])
-    pid = f"{dt.date.today().isoformat()}-{engine.replace('-writing', '')}"
-    d = PIPE / pid
+    base = f"{dt.date.today().isoformat()}-{engine.replace('-writing', '')}" + (f"-{tag}" if tag else "")
+    # 目录已存在＝同日同引擎已有稿：绝不复用（复用会覆盖原稿），顺次加 -2/-3
+    n, d = 2, PIPE / base
+    while d.exists():
+        d = PIPE / f"{base}-{n}"
+        n += 1
+    pid = d.name
     d.mkdir(parents=True, exist_ok=True)
     (d / "topic.md").write_text(
         f"# 选题：{j['pick']}\n\n- 引擎：`{engine}`\n- 切口：{j.get('angle', '')}\n- 理由：{j.get('why', '')}\n"
@@ -294,8 +299,8 @@ SKILL.md：
     if new == old:
         print("[迭代] 提案无法应用：" + prop[:200]); return
 
-    # A/B：同一选题，旧版/新版各写一篇，盲比
-    _, meta = do_topic(eng) if not dry else (None, {"engine": eng, "topic": "（dry-run）", "angle": ""})
+    # A/B：同一选题，旧版/新版各写一篇，盲比。tag=ab 用独立目录，不占轮换、不碰在途稿
+    _, meta = do_topic(eng, tag="ab") if not dry else (None, {"engine": eng, "topic": "（dry-run）", "angle": ""})
     if dry:
         print(f"[迭代] dry-run {eng}\n病根：{j.get('diagnosis')}\n替换：{j.get('replace')}"); return
     a, _ = write_with_gate(eng, draft_prompt(meta), skill=old)
