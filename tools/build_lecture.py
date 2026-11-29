@@ -46,10 +46,10 @@ CSS = """
 .pager{max-width:720px;margin:0 auto;padding:0 28px 56px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
 .pager a{border-bottom:1px solid var(--rule)}
 .pager a:hover{border-color:var(--zhu);color:var(--zhu)}
-.list{max-width:820px;margin:0 auto;padding:64px 32px 40px}
-.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.1em}
-.list .lead{color:var(--ink2);margin:14px 0 10px;font:400 17px/1.9 var(--serif)}
-.list .brandline{font:12px var(--mono);color:var(--ink2);letter-spacing:.18em;margin-bottom:36px}
+.list{max-width:820px;margin:0 auto;padding:72px 32px 40px}
+.list .mk{width:110px;margin-bottom:22px}
+.list h1{font:900 38px/1.4 var(--serif);letter-spacing:.12em}
+.list .lead{color:var(--ink2);margin:16px 0 40px;font:400 17px/2 var(--serif);max-width:34em}
 .item{display:block;border:0;border-top:1px solid var(--ink);padding:24px 0}
 .item:last-of-type{border-bottom:1px solid var(--ink)}
 .item .no{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
@@ -113,9 +113,10 @@ def main():
         + (f'<div class="one">{html.escape(o)}</div>' if o else "")
         + "</a>"
         for i, (s, t, o) in enumerate(items))
-    idx = (f'<section class="list"><h1>采风 · 写作讲义</h1>'
-           f'<p class="lead">把写作变成可以学的手艺。<br>一讲只教一个动作，写完就能改。</p>'
-           f'<div class="brandline">采其风，得其法，成其体</div>{lst}</section>'
+    idx = (f'<section class="list"><svg class="mk" viewBox="0 0 96 56" width="110" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6" opacity=".18"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2" opacity=".18"/><path d="M20 46 C40 39, 58, 53, 72 44" stroke="#B23A2B" stroke-width="2.6" opacity="1"/></svg>'
+           f'<h1>采风 · 写作讲义</h1>'
+           f'<p class="lead">把写作变成可以学的手艺。<br>一讲只教一个动作，写完就能改。照见你的文风。</p>'
+           f'{lst}</section>'
            f'<div class="foot"><div class="box"></div><p>三季共{cn(len(items))}讲：'
            + "、".join(t.split()[1][0] for _, t, _ in items if len(t.split()) > 1) + "。"
            f"每讲五节——一个动作、名家怎么写、AI 写成什么样、改一遍、你的练习。</p></div>"
