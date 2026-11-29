@@ -19,6 +19,7 @@ from pathlib import Path
 import markdown
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_articles as ba  # noqa: E402
 from build_articles import page, ROOT  # noqa: E402
 
 LEC = ROOT / "lecture"
@@ -55,14 +56,15 @@ CSS = """
 .lh-r{padding:0 2px 4px 0;align-self:end}
 .lh-r{position:relative}
 .lh-r .slogan{writing-mode:vertical-rl;text-orientation:upright;margin:0;white-space:nowrap;
-  position:relative;padding-left:15px;font:600 20px/1.25 var(--serif);color:var(--zhu);letter-spacing:.42em}
-.lh-r .slogan::before{content:"";position:absolute;left:0;top:2px;bottom:0;width:1px;background:var(--rule)}
+  position:relative;padding-left:18px;font-family:'Ma Shan Zheng','Noto Serif SC',serif;
+  font-size:38px;line-height:1.1;font-weight:400;color:var(--zhu);letter-spacing:.16em}
+.lh-r .slogan::before{content:"";position:absolute;left:0;top:4px;bottom:6px;width:1px;background:var(--rule)}
 .list .lhero + .item{border-top:0;padding-top:38px}
 @media(max-width:760px){
   .lhero{grid-template-columns:1fr;gap:24px;padding-bottom:34px}
   .lh-l .mk{width:132px;margin-bottom:22px}
   .lh-r{padding-top:0}
-  .lh-r .slogan{writing-mode:horizontal-tb;text-align:right;font-size:17px;letter-spacing:.28em;padding-left:0}
+  .lh-r .slogan{writing-mode:horizontal-tb;text-align:right;font-size:24px;letter-spacing:.14em;padding-left:0}
   .lh-r .slogan::before{display:none}
 }
 .item{display:block;border:0;border-top:1px solid var(--ink);padding:24px 0}
@@ -143,7 +145,11 @@ def main():
         + "三季共" + cn(len(items)) + "讲。每讲五节——一个动作、名家怎么写、AI 写成什么样、改一遍、你的练习。"
         + "讲义只教动作，不代写。</p></div>"
         + f"<style>{CSS}</style>")
+    _head = ba.ENTER_HEAD  # 只有目录页的 slogan 用毛笔字，加完即还原
+    ba.ENTER_HEAD = _head + ('<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng'
+                            '&display=swap" rel="stylesheet">')
     (OUT / "index.html").write_text(page("写作讲义 · 采风", idx, "../"), encoding="utf-8")
+    ba.ENTER_HEAD = _head
     print(f"built {len(items)} lecture(s) + index")
 
 

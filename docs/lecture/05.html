@@ -15,6 +15,9 @@
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
 body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
 ::selection{background:var(--zhu);color:var(--paper)}
 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
 a:hover{border-color:var(--zhu)}
@@ -164,14 +167,15 @@ nav{position:sticky}
 .lh-r{padding:0 2px 4px 0;align-self:end}
 .lh-r{position:relative}
 .lh-r .slogan{writing-mode:vertical-rl;text-orientation:upright;margin:0;white-space:nowrap;
-  position:relative;padding-left:15px;font:600 20px/1.25 var(--serif);color:var(--zhu);letter-spacing:.42em}
-.lh-r .slogan::before{content:"";position:absolute;left:0;top:2px;bottom:0;width:1px;background:var(--rule)}
+  position:relative;padding-left:18px;font-family:'Ma Shan Zheng','Noto Serif SC',serif;
+  font-size:38px;line-height:1.1;font-weight:400;color:var(--zhu);letter-spacing:.16em}
+.lh-r .slogan::before{content:"";position:absolute;left:0;top:4px;bottom:6px;width:1px;background:var(--rule)}
 .list .lhero + .item{border-top:0;padding-top:38px}
 @media(max-width:760px){
   .lhero{grid-template-columns:1fr;gap:24px;padding-bottom:34px}
   .lh-l .mk{width:132px;margin-bottom:22px}
   .lh-r{padding-top:0}
-  .lh-r .slogan{writing-mode:horizontal-tb;text-align:right;font-size:17px;letter-spacing:.28em;padding-left:0}
+  .lh-r .slogan{writing-mode:horizontal-tb;text-align:right;font-size:24px;letter-spacing:.14em;padding-left:0}
   .lh-r .slogan::before{display:none}
 }
 .item{display:block;border:0;border-top:1px solid var(--ink);padding:24px 0}

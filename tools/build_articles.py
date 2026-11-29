@@ -45,6 +45,9 @@ CSS = """
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
 body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
 ::selection{background:var(--zhu);color:var(--paper)}
 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
 a:hover{border-color:var(--zhu)}
