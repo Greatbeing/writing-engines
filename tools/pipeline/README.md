@@ -11,6 +11,9 @@
 一天三轮，每轮同时推进 2 篇（`--batch` 或环境变量 `PIPE_BATCH` 可调），
 17 个引擎轮一遍从半个月压到约一周；一篇稿子当天就能走完「写 → 评 → 改 → 再评 → 发布」。
 
+评审机 god 空闲 30 分钟会自动休眠。定时器带 `Persistent=true`，错过的那一轮会在机器被唤醒后补跑，
+所以评审可能成批到达——状态机只看 `meta.json`，不会乱序，也不会丢稿。
+
 ## 状态机
 
 `topic → drafted → reviewed → drafted(v2) → … → approved → published`；评 ≤1 星或改满 2 轮仍不过 → `rejected`。
