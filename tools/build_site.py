@@ -328,7 +328,9 @@ def main():
     # 引擎页由模板（原首页）生成，每次重建都从模板开始，保证幂等
     (DOCS / "engines").mkdir(exist_ok=True)
     (DOCS / "engines/index.html").write_text(
-        (ROOT / "tools/templates/engines.html").read_text(encoding="utf-8"), encoding="utf-8")
+        (ROOT / "tools/templates/engines.html").read_text(encoding="utf-8")
+            .replace("{N_ATOMS}", str(c["atoms"]))
+            .replace("{N_FAMS}", str(c["fams"])), encoding="utf-8")
     if True:
         patch_engines()
         e = DOCS / "engines/index.html"

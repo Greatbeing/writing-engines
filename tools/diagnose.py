@@ -33,7 +33,7 @@
     python tools/diagnose.py --json 稿子.md
     python tools/diagnose.py --list-families
 
-数据来源：atoms/index.json（182 个原子 = 18 个族 + 63 个独有）。
+数据来源：atoms/index.json（192 个原子 = 19 个族 + 63 个独有）。
 退出码：0 = 正常输出；2 = 参数或文件错误。
 """
 
