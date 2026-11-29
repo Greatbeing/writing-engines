@@ -100,12 +100,16 @@ def main():
         print(f"  lecture/{slug}.html  {title}")
 
     def cn(n):
-        d = "一二三四五六七八九"
-        return d[n-1] if n < 10 else ("十" if n == 10 else "十" + d[n-11] if n < 20 else str(n))
+        d = "零一二三四五六七八九"
+        if n < 10:
+            return d[n]
+        if n < 20:
+            return "十" + (d[n - 10] if n > 10 else "")
+        return d[n // 10] + "十" + (d[n % 10] if n % 10 else "")
 
     lst = "".join(
         f'<a class="item" href="{s}.html"><div class="no">第{cn(i+1)}讲</div>'
-        f"<h2>{html.escape(t)}</h2>"
+        f"<h2>{html.escape(re.sub(r'^第.+?讲\\s*', '', t))}</h2>"
         + (f'<div class="one">{html.escape(o)}</div>' if o else "")
         + "</a>"
         for i, (s, t, o) in enumerate(items))
