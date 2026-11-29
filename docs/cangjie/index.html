@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仓颉 · 把风格拆成能重排的字 · 采风</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--ink:#1A1A1A;--ink2:#5A564E;--rule:#D8D1C2;--zhu:#B23A2B;
+--serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+--sans:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+::selection{background:var(--zhu);color:var(--paper)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-color:var(--zhu)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
+nav .in{gap:24px}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}
+nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}
+nav .snav a:hover{color:var(--zhu)}
+nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:600px){nav .snav{gap:14px;letter-spacing:.06em}nav .snav a:last-child{display:none}}
+nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}
+nav .tools a,nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}
+nav .tools button:hover,nav .tools a:hover{border-color:var(--zhu);color:var(--zhu)}
+#bar{position:fixed;top:56px;left:0;height:2px;background:var(--zhu);width:0;z-index:6}
+/* 列表 */
+.list{max-width:760px;margin:0 auto;padding:72px 32px 40px}
+.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.12em}
+.list .intro{color:var(--ink2);margin:12px 0 48px}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:28px 0}
+.item:last-child{border-bottom:1px solid var(--ink)}
+.item .feng{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 23px/1.6 var(--serif);margin:6px 0 8px}
+.item:hover h2{color:var(--zhu)}
+.item p{color:var(--ink2);font-size:15px}
+.item .meta{font:12px var(--mono);color:var(--ink2);margin-top:10px;letter-spacing:.05em}
+/* 正文 */
+article{max-width:34em;margin:0 auto;padding:64px 24px 40px;font-size:var(--fs)}
+article .head{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+article .feng{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+article h1{font:900 1.75em/1.45 var(--serif);letter-spacing:.04em;margin:10px 0 14px}
+article .meta{font:13px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.body{font-family:var(--serif);line-height:2;text-align:justify}
+.body p{margin:0 0 1.15em}
+.body h2{font:600 1.15em/1.6 var(--serif);margin:2.2em 0 .9em;padding-left:14px;border-left:3px solid var(--zhu)}
+.body h3{font:600 1.05em var(--serif);margin:1.8em 0 .7em}
+.body blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 18px;color:var(--ink2);margin:1.4em 0}
+.body ul,.body ol{padding-left:1.6em;margin:0 0 1.15em}
+.body strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(178,58,43,.16) 0)}
+.body hr{border:0;text-align:center;margin:2.4em 0}.body hr::after{content:"· · ·";color:var(--ink2);letter-spacing:.6em}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.4em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.body img{max-width:100%}
+.note{max-width:34em;margin:0 auto;padding:0 24px 24px;font-size:13px;color:var(--ink2)}
+.note .box{border-top:1px solid var(--ink);padding-top:16px}
+.pager{max-width:34em;margin:0 auto;padding:8px 24px 64px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border:0;color:var(--ink2)}.pager a:hover{color:var(--zhu)}
+footer{max-width:1080px;margin:0 auto;padding:40px 32px 56px;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:center;font:600 14px var(--serif);letter-spacing:.2em}
+@media(max-width:600px){article{padding-top:40px}.list{padding-top:48px}nav .in{padding:0 16px}}
+@media print{nav,#bar,.pager,footer{display:none}body{background:#fff}}
+
+.js nav .brand svg path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw .9s cubic-bezier(.6,0,.2,1) forwards}
+.js nav .brand svg path:nth-child(2){animation-delay:.12s}.js nav .brand svg path:nth-child(3){animation-delay:.24s}
+@keyframes e-draw{to{stroke-dashoffset:0}}
+.js nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;animation:e-rule 1.1s cubic-bezier(.7,0,.2,1) .1s forwards}
+nav{position:sticky}
+@keyframes e-rule{to{transform:scaleX(1)}}
+.js .e-in{opacity:0;animation:e-ink .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k,0) * 90ms)}
+@keyframes e-ink{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.js nav .brand svg path,.js nav::after,.js .e-in{animation:none;opacity:1;stroke-dashoffset:0;transform:none;filter:none}}
+</style><script>document.documentElement.classList.add('js')</script></head><body>
+<nav><div class="in"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="" href="../engines/">引擎</a><a class="" href="../lecture/">讲义</a><a class="on" href="../eval/">评测</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button id="night">夜读</button></div></div></nav>
+
+<style>
+.cg{max-width:760px;margin:0 auto;padding:56px 28px 40px}
+.cg h1{font:900 clamp(28px,4.4vw,40px)/1.3 var(--serif);letter-spacing:.08em;margin:8px 0 6px}
+.cg .lead{font:400 17.5px/1.95 var(--serif);color:var(--ink);margin:16px 0 0}
+.cg hr.rule{border:0;border-top:1px solid var(--zhu);width:64px;margin:22px 0 8px}
+.cg h2{font:600 20px/1.6 var(--serif);letter-spacing:.06em;margin:46px 0 12px;padding-left:14px;position:relative}
+.cg h2::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;background:var(--zhu)}
+.cg p{font:400 16.5px/1.95 var(--serif);margin:0 0 14px}
+.cg ul{font:400 16px/1.95 var(--serif);margin:0 0 14px;padding-left:20px}
+.cg li{margin:0 0 6px}
+.cg code{font:13px var(--mono);background:#EFE9DC;padding:1px 5px}
+.cg .atom{border-top:1px solid var(--rule);padding:18px 0 6px}
+.cg .atom .n{font:12px var(--mono);letter-spacing:.14em;color:var(--ink2)}
+.cg .atom h3{font:600 17px/1.6 var(--serif);margin:4px 0 6px}
+.cg .atom .ev{font:400 15.5px/1.9 var(--serif);color:var(--ink2);border-left:2px solid var(--rule);padding-left:12px;margin:6px 0}
+.cg .atom .ev b{font-weight:400;color:var(--zhu)}
+.cg .kv{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 0}
+.cg .kv div{font:12px var(--mono);letter-spacing:.12em;color:var(--ink2)}
+.cg .kv b{display:block;font:600 26px/1.2 var(--serif);letter-spacing:0;color:var(--ink);margin-top:4px}
+.cg .box{border:1px solid var(--rule);padding:16px 20px;margin:16px 0}
+.cg .box .lab{font:12px var(--mono);letter-spacing:.14em;color:var(--ink2);margin-bottom:6px}
+.cg a{color:var(--ink);border-bottom:1px solid var(--rule)}
+.cg a:hover{color:var(--zhu);border-color:var(--zhu)}
+@media(max-width:640px){.cg{padding-left:20px;padding-right:20px}}
+</style><main class="cg">
+<h1>仓颉</h1>
+<p class="lead">贴进同一位作者的三篇以上文章，它拆出这位作者真正在做的写作动作——不是「文笔好」，是「先报价钱再写人」这样能照做的动作。每个动作配原文证据，和一道你今晚就能写的练习。</p>
+<hr class="rule">
+<div class="kv">
+  <div>对照库<b>182</b>个原子</div>
+  <div>归入<b>19</b>族</div>
+  <div>证据逐字命中<b>20/21 = 95%</b></div>
+</div>
+
+<h2>它给什么</h2>
+<p>默认给<b>学习版</b>：5–8 个动作，每个都有做法、什么时候用、原文证据、库里同类、练一下。只见于一篇的，单列「单篇观察」，不硬凑成风格。</p>
+<p>用户说要提交，才出<b>贡献版</b>：按 <a href="https://github.com/Greatbeing/writing-engines/blob/master/SPEC.md">SPEC</a> 的七节结构生成引擎草稿，交给维护者补红线、跑盲评。</p>
+
+<h2>一次真实拆解</h2>
+<p>下面是拿汪曾祺体三篇示范稿跑出来的前三个动作，证据逐字摘自原文，可逐条核对。</p>
+<div class="atom"><div class="n">01 · 冷笔白描 · 见于 3 篇</div><h3>1. 把手艺拆成工序</h3><p>写一个人会做的事，按先后列出动作，一个动作一句，不加形容。</p><div class="ev">A01「舀一勺面糊，倒在鏊子正中」</div><div class='ev'>A03「拿粗盐抹，盐里掺花椒」</div><div class='ev'>A02「埋在土里，浇透水」</div><p class="ex">练一下：写你见过的一个修车、理发或包饺子的人，200 字，前五句只能是动作，第六句才许出现他的脸。</p></div><div class="atom"><div class="n">02 · 数据压舱 · 见于 3 篇</div><h3>2. 报出价钱</h3><p>凡是买卖过的东西，写出具体几块钱。</p><div class="ev">A01「从六块涨到七块」</div><div class='ev'>A02「两块钱一把」</div><div class='ev'>A03「二十几块一斤」</div><p class="ex">练一下：写一样你常买的小东西，150 字，至少出现两个价钱，一个是现在的，一个是从前的。</p></div><div class="atom"><div class="n">03 · 典型画像 · 见于 3 篇</div><h3>3. 一句原话收住一个人</h3><p>人物只给一句话，短，口语，说完就转开，不解释这句话说明了什么。</p><div class="ev">A01「三个就不是煎饼了，是鸡蛋饼。」</div><div class='ev'>A02「别多浇水，它是沙漠里的」</div><div class='ev'>A03「尝尝咸不咸。」</div><p class="ex">练一下：写一位长辈，全篇只许引他一句话，不超过 12 个字，引完不许评。</p></div>
+<p style="margin-top:18px"><a href="https://github.com/Greatbeing/writing-engines/blob/master/cangjie/examples/2026-11-27-汪曾祺体三篇拆解.md">看完整六条 ↗</a></p>
+
+<h2>它不做什么</h2>
+<ul>
+<li>不给单篇打分——那是<a href="../daily/">批改台</a>的事。</li>
+<li>不代写。练习留给你，写由你写。</li>
+<li>不编证据。证据必须是原文里连续的一段，逐字可核；拼不出来就删掉这个动作，不凑数。</li>
+</ul>
+
+<h2>怎么用</h2>
+<div class="box"><div class="lab">一 · 装成 skill</div>
+<p>把 <code>cangjie/</code> 整个目录放进你的 skills 目录（如 <code>~/.claude/skills/</code>），之后说「拆一下这个作者」，附三篇以上全文。</p></div>
+<div class="box"><div class="lab">二 · 不装也能用</div>
+<p>把 <a href="https://github.com/Greatbeing/writing-engines/blob/master/cangjie/SKILL.md">SKILL.md</a> 和 <code>references/families.md</code> 的内容直接发给任何能读长文的模型，再说一次你的要求，效果一样。</p></div>
+
+<h2>凭什么信它</h2>
+<p>证据保真是这套东西唯一不能妥协的地方，所以它被单独测过：同一份语料跑四轮，每轮改一处提示词，统计证据能不能在原文里逐字找到。现在这一版的命中率是 20/21 = 95%，过程记在
+<a href="https://github.com/Greatbeing/writing-engines/blob/master/cangjie/references/trial-notes.md">试跑记录</a>里，可以照着复跑。</p>
+<p>对照库是仓库里 182 个原子、19 个族；拆出来的动作要能对上库里的族，对不上才标「独有」。</p>
+
+<h2>和另外三件东西的关系</h2>
+<ul>
+<li><a href="../engines/">写作引擎</a>：成品，装上就能写。仓颉产出的草稿走这条线入库。</li>
+<li><a href="../lecture/">写作讲义</a>：把原子讲成课。想系统学，先看讲义。</li>
+<li><a href="../daily/">批改台</a>：每天一篇，写—评—改全程留档。</li>
+</ul>
+</main>
+<footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG<a class="ensite" href="https://greatbeing.github.io/caifeng-en/" style="margin-left:auto;border:0;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ink2)">English site ↗</a></footer>
+<script>
+const b=document.body,k='cf-read';
+const s=JSON.parse(localStorage.getItem(k)||'{}');
+if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px');
+if(s.night)b.classList.add('night');
+function save(){localStorage.setItem(k,JSON.stringify(s))}
+document.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{
+  s.fs=Math.min(24,Math.max(15,(s.fs||18)+(+x.dataset.fs)));
+  document.documentElement.style.setProperty('--fs',s.fs+'px');save()});
+const n=document.getElementById('night');
+if(n)n.onclick=()=>{s.night=!s.night;b.classList.toggle('night',s.night);save()};
+const bar=document.getElementById('bar');
+if(bar)addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+
+(()=>{let k=0;document.querySelectorAll('main > *, body > section, body > article, body > .how').forEach(el=>{
+  if(k>5)return;el.classList.add('e-in');el.style.setProperty('--k',k++)});
+ setTimeout(()=>document.querySelectorAll('.e-in').forEach(el=>{el.classList.remove('e-in')}),2200)})();
+</script></body></html>

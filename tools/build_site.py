@@ -258,6 +258,10 @@ def eval_page(c):
 <h2>风格蒸馏</h2><p>把同一位作者的十几篇文章交给它，拆出一份引擎草稿：统计句长与标点，逐篇抽原子，跨篇归并，挑可数的指纹，按契约成稿。一个原子出现在几篇里，由代码数，不由模型报；只见于一篇的，标「单源待验证」另放。红线它不写，留给懂这个文体的人。</p>
 <span class="st">v0.1 · 每周回测一个现有引擎</span>
 <div class="links"><a href="{GH}/blob/master/tools/distill.py">源码 ↗</a><a href="{GH}/blob/master/CONTRIBUTING.md#三用蒸馏工具提交新引擎">怎么提交 ↗</a></div></div></section>
+<section class="tool"><div class="k">05 · 拆风格</div><div>
+<h2>仓颉</h2><p>不写代码也能用的版本：贴进同一位作者的三篇以上文章，拆出他真正在做的写作动作，每个配原文证据和一道练习。想提交时，再按 SPEC 生成引擎草稿。</p>
+<span class="st live">证据逐字可核</span>
+<div class="links"><a href="../cangjie/">进入仓颉 →</a><a href="{GH}/blob/master/cangjie/SKILL.md">SKILL.md ↗</a></div></div></section>
 </main>"""
 
 

@@ -179,7 +179,8 @@ def mode_build_zh():
     ok = True
     for gen in ("tools/build_articles.py", "tools/build_compare.py",
                 "tools/build_daily.py", "tools/build_lecture.py",
-                "tools/build_atoms.py", "tools/build_site.py"):
+                "tools/build_atoms.py", "tools/build_cangjie.py",
+                "tools/build_site.py"):
         r = sh([sys.executable, gen])
         log.append(f"- `{gen}` → {'ok' if r.returncode == 0 else 'FAIL'}"
                    + ("" if r.returncode == 0 else f"：{(r.stderr or '')[-200:]}"))
