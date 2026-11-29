@@ -369,11 +369,27 @@ def step(batch=None):
     commit("pipeline: 撰稿端推进")
 
 
-def review_all():
+def review_all(stale_hours=0):
+    """评审所有待评稿。stale_hours>0 时只评「放了超过这么久还没人评」的稿子——
+    评审机不在线时由撰稿机兜底，评审机回来照常评新的，不会重复。"""
+    now = dt.datetime.now()
+    n = 0
     for d, m in pieces():
-        if m["status"] == "drafted":
-            do_review(d, m)
-    commit("pipeline: 评审端推进")
+        if m["status"] != "drafted":
+            continue
+        if stale_hours:
+            try:
+                age = (now - dt.datetime.fromisoformat(m.get("updated") or m.get("created"))).total_seconds() / 3600
+            except ValueError:
+                age = 0
+            if age < stale_hours:
+                continue
+        do_review(d, m)
+        n += 1
+    if n:
+        commit("pipeline: 评审端推进")
+    else:
+        print("[评审] 没有待评的稿子")
 
 
 def status():
@@ -387,12 +403,13 @@ def main():
     ap.add_argument("cmd", choices=["step", "review", "evolve", "status", "topic"])
     ap.add_argument("--engine")
     ap.add_argument("--batch", type=int, default=None, help="同时在途稿数，默认 2")
+    ap.add_argument("--stale-hours", type=float, default=0, help="只评放了这么久还没人评的稿（评审机不在线时兜底）")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if a.cmd == "step":
         step(a.batch)
     elif a.cmd == "review":
-        review_all()
+        review_all(a.stale_hours)
     elif a.cmd == "evolve":
         evolve(a.engine, a.dry_run)
         if not a.dry_run:
