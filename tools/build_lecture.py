@@ -46,14 +46,25 @@ CSS = """
 .pager{max-width:720px;margin:0 auto;padding:0 28px 56px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
 .pager a{border-bottom:1px solid var(--rule)}
 .pager a:hover{border-color:var(--zhu);color:var(--zhu)}
-.list{max-width:820px;margin:0 auto;padding:72px 32px 40px}
-.list .mk{width:96px;margin-bottom:26px}
-.list h1{font:900 clamp(34px,4.6vw,46px)/1.3 var(--serif);letter-spacing:.14em;margin:0}
-.list .hero{display:flex;align-items:center;gap:20px;margin:14px 0 12px}
-.list .slogan{font:600 21px/1.6 var(--serif);color:var(--zhu);letter-spacing:.28em;margin:0;white-space:nowrap}
-.list .rule{border:0;border-top:1px solid var(--rule);flex:1;margin:0;min-width:40px}
-.list .lead{color:var(--ink2);margin:8px 0 44px;font:400 16px/1.9 var(--serif);max-width:34em}
-@media(max-width:640px){.list .hero{gap:12px}.list .slogan{font-size:17px;letter-spacing:.2em}}
+.list{max-width:900px;margin:0 auto;padding:78px 32px 40px}
+.lhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,72px);
+  align-items:end;border-bottom:1px solid var(--ink);padding:0 0 46px}
+.lh-l .mk{width:184px;display:block;margin:0 0 30px}
+.lh-l h1{font:900 clamp(38px,5.2vw,56px)/1.2 var(--serif);letter-spacing:.18em;margin:0}
+.lh-l .lead{color:var(--ink2);margin:24px 0 0;font:400 15.5px/1.95 var(--serif);max-width:30em}
+.lh-r{padding:0 2px 4px 0;align-self:end}
+.lh-r{position:relative}
+.lh-r .slogan{writing-mode:vertical-rl;text-orientation:upright;margin:0;white-space:nowrap;
+  position:relative;padding-left:15px;font:600 20px/1.25 var(--serif);color:var(--zhu);letter-spacing:.42em}
+.lh-r .slogan::before{content:"";position:absolute;left:0;top:2px;bottom:0;width:1px;background:var(--rule)}
+.list .lhero + .item{border-top:0;padding-top:38px}
+@media(max-width:760px){
+  .lhero{grid-template-columns:1fr;gap:24px;padding-bottom:34px}
+  .lh-l .mk{width:132px;margin-bottom:22px}
+  .lh-r{padding-top:0}
+  .lh-r .slogan{writing-mode:horizontal-tb;text-align:right;font-size:17px;letter-spacing:.28em;padding-left:0}
+  .lh-r .slogan::before{display:none}
+}
 .item{display:block;border:0;border-top:1px solid var(--ink);padding:24px 0}
 .item:last-of-type{border-bottom:1px solid var(--ink)}
 .item .no{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
@@ -119,17 +130,18 @@ def main():
         for i, (s, t, o) in enumerate(items))
     idx = (
         '<section class="list">'
-        '<svg class="mk" viewBox="0 0 96 56" width="96" fill="none" stroke-linecap="round" aria-hidden="true">'
-        '<path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6" opacity=".18"/>'
-        '<path d="M12 30 C36 22, 58 38, 82 28" stroke="#B23A2B" stroke-width="2" opacity="1"/>'
-        '<path d="M20 46 C40 39, 58, 53, 72 44" stroke="#1A1A1A" stroke-width="2.6" opacity=".18"/></svg>'
+        '<header class="lhero"><div class="lh-l">'
+        '<svg class="mk" viewBox="0 0 96 56" width="184" fill="none" stroke-linecap="round" aria-hidden="true">'
+        '<path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.8" opacity=".34"/>'
+        '<path d="M12 30 C36 22, 58 38, 82 28" stroke="#B23A2B" stroke-width="2.2" opacity="1"/>'
+        '<path d="M20 46 C40 39, 58, 53, 72 44" stroke="#1A1A1A" stroke-width="2.8" opacity=".34"/></svg>'
         '<h1>写作讲义</h1>'
-        '<div class="hero"><p class="slogan">照见你的文风</p><hr class="rule"></div>'
         '<p class="lead">把写作变成可以学的手艺。一讲只教一个动作，写完就能改。</p>'
+        '</div><div class="lh-r"><p class="slogan">照见你的文风</p></div></header>'
         + lst + '</section>'
-        + '<div class="foot"><div class="box"></div><p>三季共' + cn(len(items)) + '讲：'
-        + "、".join(t.split()[1][0] for _, t, _ in items if len(t.split()) > 1) + "。"
-        + "每讲五节——一个动作、名家怎么写、AI 写成什么样、改一遍、你的练习。</p></div>"
+        + '<div class="foot"><div class="box"></div><p>'
+        + "三季共" + cn(len(items)) + "讲。每讲五节——一个动作、名家怎么写、AI 写成什么样、改一遍、你的练习。"
+        + "讲义只教动作，不代写。</p></div>"
         + f"<style>{CSS}</style>")
     (OUT / "index.html").write_text(page("写作讲义 · 采风", idx, "../"), encoding="utf-8")
     print(f"built {len(items)} lecture(s) + index")
