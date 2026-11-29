@@ -31,6 +31,7 @@
 import argparse
 import datetime as dt
 import json
+import os
 import random
 import re
 import sys
@@ -41,6 +42,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "daily"))
 import write as W  # noqa: E402  复用门禁、checker、git、模型调用
 
 ROOT = W.ROOT
+# 同时在途的稿子数：17 个引擎轮一遍要几周，所以一轮开 2 篇；想更快可设 PIPE_BATCH=3
+BATCH = max(1, int(os.environ.get("PIPE_BATCH", "2")))
 PIPE = ROOT / "drafts" / "pipeline"
 EVO = PIPE / "_evolve"
 WORK = Path(tempfile.mkdtemp(prefix="writing-pipe-"))
@@ -349,11 +352,13 @@ def commit(msg):
     W.push()
 
 
-def step():
-    """撰稿端：推进所有能推进的稿子；没有在途稿就新开一个选题。"""
+def step(batch=None):
+    """撰稿端：推进所有能推进的稿子；在途稿不足 batch 就补新题（引擎互不相同）。"""
+    batch = BATCH if batch is None else batch
     live = [(d, m) for d, m in pieces() if m["status"] not in ("published", "rejected")]
-    if not live:
-        live = [do_topic()]
+    while len(live) < batch:
+        d, m = do_topic()
+        live.append((d, m))
     for d, m in live:
         if m["status"] == "topic":
             do_draft(d, m)
@@ -381,10 +386,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["step", "review", "evolve", "status", "topic"])
     ap.add_argument("--engine")
+    ap.add_argument("--batch", type=int, default=None, help="同时在途稿数，默认 2")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if a.cmd == "step":
-        step()
+        step(a.batch)
     elif a.cmd == "review":
         review_all()
     elif a.cmd == "evolve":
