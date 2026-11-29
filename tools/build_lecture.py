@@ -109,7 +109,7 @@ def main():
 
     lst = "".join(
         f'<a class="item" href="{s}.html"><div class="no">第{cn(i+1)}讲</div>'
-        f"<h2>{html.escape(re.sub(r'^第.+?讲\\s*', '', t))}</h2>"
+        f"<h2>{html.escape(re.sub('^第.+?讲\\s*', '', t))}</h2>"
         + (f'<div class="one">{html.escape(o)}</div>' if o else "")
         + "</a>"
         for i, (s, t, o) in enumerate(items))
