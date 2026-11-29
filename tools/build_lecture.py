@@ -53,6 +53,7 @@ CSS = """
 .lh-l .mk{width:184px;display:block;margin:0 0 30px}
 .lh-l h1{font:900 clamp(38px,5.2vw,56px)/1.2 var(--serif);letter-spacing:.18em;margin:0}
 .lh-l .lead{color:var(--ink2);margin:24px 0 0;font:400 15.5px/1.95 var(--serif);max-width:30em}
+.lh-l .lead .sub{display:block;color:#8B8578;margin-top:3px}
 .lh-r{padding:0 2px 4px 0;align-self:end}
 .lh-r{position:relative}
 .lh-r .slogan{writing-mode:vertical-rl;text-orientation:upright;margin:0;white-space:nowrap;
@@ -138,8 +139,8 @@ def main():
         '<path d="M12 30 C36 22, 58 38, 82 28" stroke="#B23A2B" stroke-width="2.2" opacity="1"/>'
         '<path d="M20 46 C40 39, 58, 53, 72 44" stroke="#1A1A1A" stroke-width="2.8" opacity=".34"/></svg>'
         '<h1>写作讲义</h1>'
-        '<p class="lead">写作是手上的活。'
-        + cn(len(items)) + '个动作，一讲一个；学完就回去改自己稿子里的一处。</p>'
+        '<p class="lead">让人人都掌握写作这门手艺。'
+        '<span class="sub">不是人人都当作家，是人人都不怕提笔。</span></p>'
         '</div><div class="lh-r"><p class="slogan">照见你的文风</p></div></header>'
         + lst + '</section>'
         + '<div class="foot"><div class="box"></div><p>'
