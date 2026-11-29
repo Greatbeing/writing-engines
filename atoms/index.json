@@ -1454,5 +1454,85 @@
     "family": "独有",
     "file": "gongwen-writing/references/atom-ops.md",
     "heading": "## 9. 风格沉淀\n"
+  },
+  {
+    "id": "anyu.1",
+    "name": "先接后翻",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.1 先接后翻\n"
+  },
+  {
+    "id": "anyu.2",
+    "name": "反话收束",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.2 反话收束\n"
+  },
+  {
+    "id": "anyu.3",
+    "name": "以近事作证",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.3 以近事作证\n"
+  },
+  {
+    "id": "anyu.4",
+    "name": "考据系年",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.4 考据系年\n"
+  },
+  {
+    "id": "anyu.5",
+    "name": "自认不懂",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.5 自认不懂\n"
+  },
+  {
+    "id": "anyu.6",
+    "name": "拉到自身",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.6 拉到自身\n"
+  },
+  {
+    "id": "anyu.7",
+    "name": "骂得具体",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.7 骂得具体\n"
+  },
+  {
+    "id": "anyu.8",
+    "name": "以书作旁证",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.8 以书作旁证\n"
+  },
+  {
+    "id": "anyu.9",
+    "name": "以问收",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.9 以问收\n"
+  },
+  {
+    "id": "anyu.10",
+    "name": "数对撞",
+    "engine": "anyu",
+    "family": "按语",
+    "file": "atoms/explain/anyu.md",
+    "heading": "## anyu.10 数对撞\n"
   }
 ]

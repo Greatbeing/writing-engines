@@ -117,6 +117,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     ba.SECTION = "engines"
     short = {k: v[1] for k, v in ba.ENGINES.items()}
+    short.setdefault('anyu', '按语·评点')
 
     for it in items:
         src = re.sub(r"^\*\*族\*\*.*$", "", it["md"], count=1, flags=re.M)
@@ -157,7 +158,7 @@ def main():
                    f'margin-left:10px;color:var(--ink2)">{n}</small></h2><p>{TIER_NOTE[tr]}</p>{"".join(blocks)}</section>')
     cnt = {t: sum(len(v) for v in tree.get(t, {}).values()) for t in TIERS}
     content = (f'<main class="al"><h1>原子库</h1>'
-               '<p class="lead">每一种文风，都由几十个可拆、可练、可重组的动作构成。这里把 17 个引擎的每一个原子讲透：'
+               '<p class="lead">每一种文风，都由几十个可拆、可练、可重组的动作构成。这里把每个引擎的原子讲透，另有一族「按语」，取自《念楼学短》五百多则评点：'
                '它是什么、为什么管用、用过头会怎样、什么时候别用，以及一道五分钟的练习。</p>'
                f'<div class="stat">{len(items)} 个原子 · 核心 {cnt["核心"]} · 常用 {cnt["常用"]} · 签名 {cnt["签名"]}</div>'
                f'<div class="filt">{filt}</div>{"".join(sec)}</main>')

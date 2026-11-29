@@ -248,9 +248,10 @@ def atom_family_lint():
         return [Issue("A0", "error", "缺 atoms/index.json")]
     index = {a["id"]: a for a in json.loads(idx_path.read_text(encoding="utf-8"))}
     seen = set()
-    for f in sorted(ROOT.glob("*-writing/references/atom-ops.md")):
-        key = f.parts[-3].replace("-writing", "")
-        lines = f.read_text(encoding="utf-8").splitlines()
+
+    def scan_ops(path, key):
+        """扫一份原子表：## N. 名称 + **族**：X，核对与 index.json 一致。"""
+        lines = path.read_text(encoding="utf-8").splitlines()
         for i, line in enumerate(lines):
             m = re.match(r"^## (\d+)\. ", line)
             if not m:
@@ -263,7 +264,7 @@ def atom_family_lint():
                 if fm:
                     fam = fm.group(1)
                     break
-            rel = f.relative_to(ROOT)
+            rel = path.relative_to(ROOT)
             if fam is None:
                 issues.append(Issue("A1", "error", f"{rel}: {line.strip()} 缺 **族** 行"))
             elif aid not in index:
@@ -271,6 +272,11 @@ def atom_family_lint():
             elif index[aid]["family"] != fam:
                 issues.append(Issue("A2", "error",
                                     f"{aid} 族「{fam}」≠ index.json「{index[aid]['family']}」"))
+    for f in sorted(ROOT.glob("*-writing/references/atom-ops.md")):
+        scan_ops(f, f.parts[-3].replace("-writing", ""))
+    corpus = ROOT / "atoms" / "anyu.md"   # 不挂引擎的一族：按语（来自《念楼学短》评点）
+    if corpus.exists():
+        scan_ops(corpus, "anyu")
     hv = ROOT / "sanlian-writing" / "references" / "atoms.md"
     if hv.exists():
         for line in hv.read_text(encoding="utf-8").splitlines():
