@@ -54,7 +54,8 @@ COLORS = {
 
 NET_CSS = """/* ---- 网络图 ---- */
 .netsec{margin:0 0 64px}
-.netbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 20px;margin:0 0 14px}
+.netbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 20px;margin:0 0 12px}
+.netfoot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 22px;margin:12px 0 0}
 .nstat{font:12px var(--mono);letter-spacing:.14em;color:var(--ink2);white-space:nowrap}
 .nlegend{display:flex;flex-wrap:wrap;gap:5px}
 .nlegend button{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:none;
@@ -63,7 +64,7 @@ NET_CSS = """/* ---- 网络图 ---- */
 .nlegend button.on,.nlegend button:hover{border-color:var(--rule);color:var(--ink)}
 .nlegend button.on{border-color:var(--ink)}
 .netwrap{position:relative;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper)}
-#net{display:block;width:100%;height:clamp(460px,63vh,680px);touch-action:none}
+#net{display:block;width:100%;height:clamp(520px,70vh,720px);touch-action:none}
 .netpanel{position:absolute;left:16px;bottom:16px;max-width:300px;padding:11px 15px 12px;
   background:var(--paper);border-left:2px solid var(--zhu);pointer-events:none}
 .netpanel .np-k{font:11px var(--mono);letter-spacing:.12em;color:var(--ink2)}
@@ -74,7 +75,7 @@ NET_CSS = """/* ---- 网络图 ---- */
 .netreset{position:absolute;right:14px;bottom:16px;border:1px solid var(--rule);background:var(--paper);
   color:var(--ink2);font:11.5px var(--mono);letter-spacing:.1em;padding:3px 10px;cursor:pointer}
 .netreset:hover{border-color:var(--ink);color:var(--ink)}
-.nethint{font:400 13px/1.85 var(--serif);color:var(--ink2);margin:12px 0 0;max-width:52em}
+.nethint{font:400 13px/1.85 var(--serif);color:var(--ink2);margin:0;flex:1 1 420px;max-width:52em}
 .allhead{border-top:1px solid var(--ink);padding-top:26px;margin-top:8px}
 .allhead h2{font:900 24px/1.4 var(--serif);letter-spacing:.14em}
 .allhead p{color:var(--ink2);font-size:14px;margin:6px 0 20px}
@@ -233,13 +234,13 @@ def main():
     st = payload["stats"]
     netsrc = (f'<section class="netsec">'
               f'<div class="netbar"><div class="nstat">{st["atoms"]} 原子 · {st["engines"]} 引擎 · '
-              f'{st["families"]} 族 · {st["private"]} 独有 · {st["shared"]} 共用</div>'
-              f'<div class="nlegend" id="nlegend"></div></div>'
+              f'{st["families"]} 族 · {st["private"]} 独有 · {st["shared"]} 共用</div></div>'
               f'<div class="netwrap"><canvas id="net" aria-label="原子关系网络图"></canvas>'
               f'<div class="netpanel" id="netpanel" hidden></div>'
               f'<button class="netreset" id="netreset">复位</button></div>'
+              f'<div class="netfoot"><div class="nlegend" id="nlegend"></div>'
               f'<p class="nethint">引擎列在四周，族浮在中间——丝线是同一套手法在不同文风里的走线；'
-              f'没有丝线的点，是各家私有的手法。拖动可重排，点引擎只看它一家，点族看它跨了几家。</p>'
+              f'没有丝线的点，是各家私有的手法。拖动可重排，点引擎只看它一家，点族看它跨了几家。</p></div>'
               f'</section>')
 
     # ---- 清单：档位 → 族 ----

@@ -584,6 +584,7 @@
     if (window.ResizeObserver) {
       rt = new ResizeObserver(function () {
         layout();
+        draw(performance.now());   // resize 会清空画布，暂停态下必须补这一帧
       });
       rt.observe(cv);
     }
@@ -604,9 +605,13 @@
         var vis = es[0].isIntersecting;
         if (vis && !firstSight) { firstSight = true; t0 = performance.now(); }
         paused = !vis;
+        if (vis) draw(performance.now());
       }, { threshold: 0.02 }).observe(cv);
     }
-    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+    document.addEventListener('visibilitychange', function () {
+      paused = document.hidden;
+      if (!paused) draw(performance.now());
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
