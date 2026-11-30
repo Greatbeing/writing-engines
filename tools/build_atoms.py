@@ -63,7 +63,7 @@ NET_CSS = """/* ---- 网络图 ---- */
 .nlegend button.on,.nlegend button:hover{border-color:var(--rule);color:var(--ink)}
 .nlegend button.on{border-color:var(--ink)}
 .netwrap{position:relative;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper)}
-#net{display:block;width:100%;height:clamp(500px,74vh,760px);touch-action:none}
+#net{display:block;width:100%;height:clamp(460px,63vh,680px);touch-action:none}
 .netpanel{position:absolute;left:16px;bottom:16px;max-width:300px;padding:11px 15px 12px;
   background:var(--paper);border-left:2px solid var(--zhu);pointer-events:none}
 .netpanel .np-k{font:11px var(--mono);letter-spacing:.12em;color:var(--ink2)}
@@ -85,9 +85,9 @@ NET_CSS = """/* ---- 网络图 ---- */
 """
 
 CSS = """
-.al{max-width:1080px;margin:0 auto;padding:64px 32px 40px}
+.al{max-width:1080px;margin:0 auto;padding:44px 32px 40px}
 .al h1{font:900 36px/1.4 var(--serif);letter-spacing:.12em}
-.al .lead{font:400 16.5px/2 var(--serif);color:var(--ink2);margin:14px 0 26px;max-width:36em}
+.al .lead{font:400 16px/1.95 var(--serif);color:var(--ink2);margin:12px 0 20px;max-width:40em}
 .al .stat{font:12px var(--mono);letter-spacing:.14em;color:var(--ink2);margin-bottom:28px}
 .filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}
 .filt button{border:1px solid var(--rule);background:none;color:var(--ink2);font:13px var(--sans);padding:3px 11px;cursor:pointer}
@@ -269,12 +269,12 @@ def main():
 
     content = (f'<main class="al"><h1>原子库</h1>'
                '<p class="lead">每一种文风，都由几十个可拆、可练、可重组的动作构成。'
-               '下面这张网里，引擎列在四周，族浮在中间——丝线是同一套手法在不同文风里的走线，'
-               '没有丝线的点，是各家私有的手法。再往下，每个原子都有一页讲透：它是什么、为什么管用、'
-               '用过头会怎样、什么时候别用，以及一道五分钟的练习。</p>'
+               '外环是十八家引擎，内环是公共手法——丝线是同一套动作在不同文风里的走线；'
+               '没有丝线的点，是各家私有的手法。</p>'
                f'{netsrc}'
                f'<div class="allhead"><h2>全部原子</h2>'
-               f'<p>{len(items)} 个原子 · 核心 {cnt["核心"]} · 常用 {cnt["常用"]} · 签名 {cnt["签名"]}</p></div>'
+               f'<p>{len(items)} 个原子 · 核心 {cnt["核心"]} · 常用 {cnt["常用"]} · 签名 {cnt["签名"]}。'
+               '每个原子都有一页讲透：它是什么、为什么管用、用过头会怎样、什么时候别用，以及一道五分钟的练习。</p></div>'
                f'<div class="filt">{filt}</div>{"".join(sec)}</main>')
     t = page("原子库", content + f'<style>{CSS}{NET_CSS}</style><script>{JS}</script>'
              f'<script src="graph.js"></script><script src="network.js"></script>', "../")
