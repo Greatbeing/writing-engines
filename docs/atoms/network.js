@@ -26,6 +26,8 @@
   var hover = null, sel = null, sprites = {};
   var started = 0, paused = false, t0 = 0;
   var famLabels = [];
+  var DROPS = [];              // 朱红走线上流动的墨滴
+  var ENG_PATHS = {};          // 每个引擎的不规则墨滴轮廓（一次性生成）
 
   /* ---------------- 颜色 ---------------- */
   function hex2rgb(h) {
@@ -69,12 +71,13 @@
   function dm(v) { return night ? v * 2.1 : v; }
 
   function engineColor(e) {
-    // 夜里只提亮、不洗白：在 HSL 里抬亮度与饱和度，色相原样留着
+    /* 夜读：色相保留、饱和度压到很低、亮度抬到能读——
+       纸墨美学里颜色只是第二线索，暗底上不该喧宾夺主 */
     if (!night) return e.color;
     var c = hex2rgb(e.color);
     var hsl = rgb2hsl(c[0] / 255, c[1] / 255, c[2] / 255);
-    hsl[1] = Math.max(hsl[1], 0.44);
-    hsl[2] = Math.max(hsl[2], 0.66);
+    hsl[1] = Math.min(hsl[1] * 0.32, 0.20);
+    hsl[2] = Math.max(hsl[2], 0.52);
     var o = hsl2rgb(hsl[0], hsl[1], hsl[2]);
     return rgb2hex(o[0] * 255, o[1] * 255, o[2] * 255);
   }
@@ -94,17 +97,61 @@
     sprites = {};
     G.engines.forEach(function (e) {
       var c = engineColor(e);
+      if (night) {
+        /* 夜读原子 sprite：压到极低饱和的暖灰，各家只留一丝色相暗示 */
+        var cc = hex2rgb(c);
+        var hsl = rgb2hsl(cc[0] / 255, cc[1] / 255, cc[2] / 255);
+        hsl[1] = hsl[1] * 0.18;
+        hsl[2] = 0.62;
+        var oc = hsl2rgb(hsl[0], hsl[1], hsl[2]);
+        c = rgb2hex(oc[0] * 255, oc[1] * 255, oc[2] * 255);
+      }
       var s = document.createElement('canvas');
       s.width = s.height = 64;
       var g = s.getContext('2d');
       var grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
       grd.addColorStop(0, c);
-      grd.addColorStop(0.58, c);
+      grd.addColorStop(night ? 0.58 : 0.72, c);
       grd.addColorStop(1, c + '00');
       g.fillStyle = grd;
       g.beginPath(); g.arc(32, 32, 32, 0, Math.PI * 2); g.fill();
       sprites[e.id] = s;
     });
+    /* 给原子节点补上颜色：白天直接用实色，不用 sprite */
+    atomNodes.forEach(function (a) {
+      var e = byId[a.eng];
+      a.color = e ? engineColor(e) : '#888';
+    });
+  }
+
+  /* 每个引擎生成一条不规则的墨滴轮廓——边缘带笔触抖动，不再是不加修饰的几何圆 */
+  function buildEnginePaths() {
+    ENG_PATHS = {};
+    engineNodes.forEach(function (e) {
+      var pts = [], SEG = 22;
+      var seed = e.i * 2.399 + 0.7;
+      for (var i = 0; i < SEG; i++) {
+        var a = (i / SEG) * Math.PI * 2;
+        var wob = 1
+          + 0.14 * Math.sin(a * 3 + seed)
+          + 0.07 * Math.sin(a * 7 + seed * 1.7)
+          + 0.04 * Math.sin(a * 11 + seed * 2.3);
+        pts.push({ ang: a, k: wob });
+      }
+      ENG_PATHS[e.id] = pts;
+    });
+  }
+
+  /* 沿贝塞尔曲线取点：丝线不再是直线，墨向中心弯——像手法被公共手法吸过去 */
+  function bezPoint(s, t, u, cx0, cy0) {
+    var mx = (s.x + t.x) / 2, my = (s.y + t.y) / 2;
+    var qx = mx + (cx0 - mx) * u, qy = my + (cy0 - my) * u;
+    var a1x = s.x + (qx - s.x) * 0.5, a1y = s.y + (qy - s.y) * 0.5;
+    var a2x = qx + (t.x - qx) * 0.5, a2y = qy + (t.y - qy) * 0.5;
+    return {
+      x: a1x + (a2x - a1x) * 0.5,
+      y: a1y + (a2y - a1y) * 0.5
+    };
   }
 
   /* ---------------- 建模 ---------------- */
@@ -131,12 +178,28 @@
     G.atoms.forEach(function (a, i) {
       var n = {
         id: a.id, type: 'atom', label: a.name, eng: a.e, fam: a.f, tier: a.t, one: a.o, i: i,
-        r0: a.t === '核心' ? 4.3 : a.t === '签名' ? 2.7 : 3.5,
+        color: null,   // 在 buildSprites 之后补上引擎色
+        /* 层级重编码：核心最大最亮，签名次之但带光环，普通最小——一眼读出哪一层 */
+        r0: a.t === '核心' ? 5.2 : a.t === '签名' ? 3.9 : 2.8,
+        depth: a.t === '核心' ? 1 : a.t === '签名' ? 0.82 : 0.66,
         x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, appear: 0
       };
       N.push(n); byId[a.id] = n; atomNodes.push(n);
       var fn = a.f && a.f !== '独有' ? byId['fam:' + a.f] : null;
       if (fn) { fn.members.push(n); L.push({ s: n, t: fn, span: fn.span || 0 }); }
+    });
+
+    /* 族环引力场：半径随跨度（span）缩放，公共财产越大越醒目 */
+    familyNodes.forEach(function (f) {
+      f.r = 3.2 + Math.min(8, f.span * 0.9);
+    });
+
+    /* 朱红走线上的流动墨滴：手法从一家引擎流向内环的族，再流向下一家 */
+    DROPS = [];
+    var big = L.filter(function (lk) { return lk.span >= 5; });
+    big.forEach(function (lk, i) {
+      if (i % 2) return;                    // 隔一条放一个，避免过密
+      DROPS.push({ s: lk.s, t: lk.t, span: lk.span, off: (i * 0.173) % 1, speed: 0.000045 + 0.00002 * Math.random() });
     });
   }
 
@@ -286,7 +349,7 @@
     ctx.fillStyle = vg;
     ctx.fillRect(0, 0, W, H);
 
-    /* 丝线 */
+    /* 丝线：贝塞尔曲线，墨向中心弯 */
     ctx.lineCap = 'round';
     L.forEach(function (lk) {
       var s = lk.s, t = lk.t;
@@ -294,33 +357,52 @@
       if (vis <= 0.01) return;
       var both = hi && hi[s.id] && hi[t.id];
       var isSelFam = sel && sel.type === 'family' && sel.id === t.id;
+      var qx = (s.x + t.x) / 2 + (CX - (s.x + t.x) / 2) * 0.22;
+      var qy = (s.y + t.y) / 2 + (CY - (s.y + t.y) / 2) * 0.22;
       ctx.beginPath();
       ctx.moveTo(s.x, s.y);
-      ctx.lineTo(t.x, t.y);
+      ctx.quadraticCurveTo(qx, qy, t.x, t.y);
       if (isSelFam || (both && foc)) {
         ctx.strokeStyle = theme.zhu;
-        ctx.globalAlpha = (isSelFam ? 0.5 : 0.3) * vis;
-        ctx.lineWidth = isSelFam ? 1.1 : 0.85;
-        if (isSelFam && !reduce) {
-          ctx.setLineDash([5, 7]);
-          ctx.lineDashOffset = -ts * 0.018;
-        }
+        ctx.globalAlpha = (isSelFam ? 0.55 : 0.34) * vis;
+        ctx.lineWidth = isSelFam ? 1.2 : 0.9;
       } else if (!foc && t.span >= 5) {
-        /* 跨 5 家以上的公共手法：默认就点成朱红，图自己会讲故事 */
+        /* 跨 5 家以上的公共手法：默认朱红，带极缓的呼吸脉动——墨在血管里流动。
+           夜读下朱红压一档但不消失：暗底上 0.16 是平衡点。 */
+        var pulse = 0.19 + 0.06 * Math.sin(ts * 0.0011 + t.i * 1.3);
         ctx.strokeStyle = theme.zhu;
-        ctx.globalAlpha = dm(0.22) * vis;
-        ctx.lineWidth = 0.6;
+        ctx.globalAlpha = (night ? 0.16 : pulse) * vis;
+        ctx.lineWidth = 0.65;
       } else {
         ctx.strokeStyle = theme.ink2;
-        ctx.globalAlpha = (foc ? dm(0.03) : dm(0.135)) * vis;
+        ctx.globalAlpha = (foc ? dm(0.028) : dm(0.115)) * vis;
         ctx.lineWidth = 0.55;
       }
       ctx.stroke();
-      if (ctx.getLineDash().length) ctx.setLineDash([]);
     });
     ctx.globalAlpha = 1;
 
-    /* 族：内环的空心圈 */
+    /* 朱红走线上的墨滴：手法从一家流向公共的族，让「流动」看得见 */
+    if (!reduce) {
+      DROPS.forEach(function (d) {
+        var vis = Math.min(d.s.appear, d.t.appear);
+        if (vis <= 0.01) return;
+        var prog = (ts * d.speed + d.off) % 1;
+        var dir = prog < 0.5 ? prog * 2 : (1 - prog) * 2;
+        var qx = (d.s.x + d.t.x) / 2 + (CX - (d.s.x + d.t.x) / 2) * 0.22;
+        var qy = (d.s.y + d.t.y) / 2 + (CY - (d.s.y + d.t.y) / 2) * 0.22;
+        var ax = d.s.x + (qx - d.s.x) * dir, ay = d.s.y + (qy - d.s.y) * dir;
+        var bx = qx + (d.t.x - qx) * dir, by = qy + (d.t.y - qy) * dir;
+        var x = ax + (bx - ax) * dir, y = ay + (by - ay) * dir;
+        var fade = Math.sin(prog * Math.PI);
+        ctx.globalAlpha = fade * vis * dm(0.55);
+        ctx.fillStyle = theme.zhu;
+        ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    /* 族：内环的引力场——渐变填充的墨点，跨度越大越实 */
     familyNodes.forEach(function (f) {
       var vis = f.appear;
       if (vis <= 0.01) return;
@@ -328,18 +410,52 @@
       var active = foc && (foc === f || (foc.type === 'atom' && foc.fam === f.fam));
       var jx = Math.sin(ts * 0.0004 + f.i) * drift;
       var jy = Math.cos(ts * 0.00035 + f.i) * drift;
+      var fx = f.x + jx, fy = f.y + jy;
+      var rr = f.r * (active ? 1.5 : 1);
+
+      /* 渐变墨点：内实外虚，像引力场而不是空心圈 */
+      var gg = ctx.createRadialGradient(fx, fy, 0, fx, fy, rr * 2.6);
+      gg.addColorStop(0, active ? theme.zhu : theme.ink2);
+      gg.addColorStop(1, (active ? theme.zhu : theme.ink2) + '00');
+      ctx.globalAlpha = vis * (on ? (active ? 0.42 : 0.20) : dm(0.04));
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(fx, fy, rr * 2.6, 0, Math.PI * 2); ctx.fill();
+
       ctx.beginPath();
-      ctx.arc(f.x + jx, f.y + jy, f.r * (active ? 1.5 : 1), 0, Math.PI * 2);
-      ctx.globalAlpha = vis * (on ? 0.7 : dm(0.1));
+      ctx.arc(fx, fy, rr, 0, Math.PI * 2);
+      ctx.globalAlpha = vis * (on ? (active ? 0.95 : 0.72) : dm(0.1));
       ctx.strokeStyle = active ? theme.zhu : theme.ink2;
-      ctx.lineWidth = active ? 1.5 : 0.95;
+      ctx.lineWidth = active ? 1.6 : 1;
       ctx.stroke();
       if (active) {
-        ctx.globalAlpha = vis * 0.14;
+        ctx.globalAlpha = vis * 0.20;
         ctx.fillStyle = theme.zhu;
         ctx.fill();
       }
+
+      /* 悬停/点选族：触手伸向它跨的每一家引擎 */
+      if (active && f.members.length) {
+        var engSet = {};
+        f.members.forEach(function (m) { engSet[m.eng] = 1; });
+        ctx.setLineDash([4, 7]);
+        ctx.lineDashOffset = -ts * 0.02;
+        Object.keys(engSet).forEach(function (eid) {
+          var e = byId[eid];
+          if (!e) return;
+          var qx = (fx + e.x) / 2 + (CX - (fx + e.x) / 2) * 0.1;
+          var qy = (fy + e.y) / 2 + (CY - (fy + e.y) / 2) * 0.1;
+          ctx.beginPath();
+          ctx.moveTo(fx, fy);
+          ctx.quadraticCurveTo(qx, qy, e.x, e.y);
+          ctx.strokeStyle = theme.zhu;
+          ctx.globalAlpha = vis * 0.5;
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+      }
     });
+    ctx.globalAlpha = 1;
 
     /* 族名 */
     ctx.textAlign = 'center';
@@ -360,7 +476,7 @@
     });
     ctx.globalAlpha = 1;
 
-    /* 原子 */
+    /* 原子：按层级分景深——核心最大最亮、签名带光环、普通后退虚化 */
     atomNodes.forEach(function (at) {
       var vis = at.appear;
       if (vis <= 0.01) return;
@@ -368,13 +484,30 @@
       var on = !hi || hi[at.id];
       var jx = Math.sin(ts * 0.00045 + at.i * 1.7) * drift;
       var jy = Math.cos(ts * 0.00038 + at.i * 2.3) * drift;
-      var r = at.r * (at === foc ? 2.2 : 1);
-      ctx.globalAlpha = vis * (on ? (foc ? 1 : 0.94) : dm(0.085));
-      if (spr) {
-        ctx.drawImage(spr, at.x + jx - r * 1.5, at.y + jy - r * 1.5, r * 3, r * 3);
+      var ax = at.x + jx, ay = at.y + jy;
+      var isFocA = at === foc;
+      var r = at.r * (isFocA ? 2.2 : 1);
+      var dep = at.depth;
+      /* 夜读下原子已被 dm() 放大，但 sprite 本身已提亮——两者叠加会过艳，
+         所以夜读不再放大原子的基础透明度，让颜色沉进纸里 */
+      var baseA = on ? (foc ? 1 : (night ? 0.78 : 0.94)) : dm(0.085);
+      ctx.globalAlpha = vis * baseA * dep;
+      if (night && spr) {
+        /* 夜读：sprite 软边，颜色沉进纸里 */
+        ctx.drawImage(spr, ax - r * 1.5, ay - r * 1.5, r * 3, r * 3);
       } else {
-        ctx.fillStyle = theme.ink2;
-        ctx.beginPath(); ctx.arc(at.x + jx, at.y + jy, r, 0, Math.PI * 2); ctx.fill();
+        /* 白天：实心圆更锐利，原子不能看起来像一团雾 */
+        ctx.fillStyle = at.color || theme.ink2;
+        ctx.beginPath(); ctx.arc(ax, ay, r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      /* 签名原子：独门招牌，加一圈缓慢呼吸的朱红外环 */
+      if (at.tier === '签名' && !reduce) {
+        var br = r * (1.9 + 0.28 * Math.sin(ts * 0.0009 + at.i));
+        ctx.globalAlpha = vis * baseA * dep * (0.22 + 0.12 * Math.sin(ts * 0.0009 + at.i));
+        ctx.strokeStyle = theme.zhu;
+        ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.arc(ax, ay, br, 0, Math.PI * 2); ctx.stroke();
       }
     });
     ctx.globalAlpha = 1;
@@ -395,13 +528,32 @@
       var grd = ctx.createRadialGradient(x, y, 0, x, y, e.r * (isFoc ? 4.6 : 3.2));
       grd.addColorStop(0, c);
       grd.addColorStop(1, c + '00');
-      ctx.globalAlpha = vis * (isFoc ? 0.3 : 0.12) * (on ? 1 : 0.2);
+      /* 夜读下光晕收敛一半：暗底上任何颜色都更跳，要让引擎退到只有名字和淡晕 */
+      var glowA = night ? (isFoc ? 0.16 : 0.06) : (isFoc ? 0.3 : 0.12);
+      ctx.globalAlpha = vis * glowA * (on ? 1 : 0.2);
       ctx.fillStyle = grd;
       ctx.beginPath(); ctx.arc(x, y, e.r * (isFoc ? 4.6 : 3.2), 0, Math.PI * 2); ctx.fill();
 
-      ctx.globalAlpha = vis * (on ? 1 : 0.12);
+      /* 不规则墨滴轮廓：引擎不再是几何圆，边缘带笔触抖动 */
+      var pts = ENG_PATHS[e.id];
+      /* 夜读下引擎墨滴也收敛：实色变半透明 */
+      var bodyA = night ? 0.55 : 1;
+      ctx.globalAlpha = vis * (on ? bodyA : 0.12);
       ctx.fillStyle = c;
-      ctx.beginPath(); ctx.arc(x, y, e.r * (isFoc ? 1.25 : 1), 0, Math.PI * 2); ctx.fill();
+      if (pts) {
+        var rr2 = e.r * (isFoc ? 1.25 : 1);
+        ctx.beginPath();
+        for (var pi = 0; pi < pts.length; pi++) {
+          var pp = pts[pi];
+          var px = x + Math.cos(pp.ang) * rr2 * pp.k;
+          var py = y + Math.sin(pp.ang) * rr2 * pp.k;
+          if (pi === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(x, y, e.r * (isFoc ? 1.25 : 1), 0, Math.PI * 2); ctx.fill();
+      }
 
       if (W < 680) return;   // 窄屏不标名字，靠图例与点按面板
       var lx = CX + Math.cos(e.ang) * lr;
@@ -562,6 +714,7 @@
     readTheme();
     buildSprites();
     build();
+    buildEnginePaths();
     layout();
     buildLegend();
 
