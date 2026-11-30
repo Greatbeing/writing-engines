@@ -1,13 +1,14 @@
 """把 atoms/explain/*.md 生成为线上原子库 docs/atoms/。
 
 页面结构：
-  /atoms/            总览：按「档位 → 族」分类（核心 / 常用 / 签名），可按引擎筛选
+  /atoms/            网络图（引擎在环上、族在中间、丝线缝合公共手法）+ 按「档位 → 族」的完整清单
   /atoms/<id>.html   单个原子讲透页
 数据来源：atoms/index.json（权威编号与族）+ atoms/explain/<engine>.md（讲透正文）
 """
 import html
 import json
 import re
+import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -20,12 +21,68 @@ from build_articles import ROOT, page  # noqa: E402
 
 OUT = ROOT / "docs" / "atoms"
 EXP = ROOT / "atoms" / "explain"
+ASSET = Path(__file__).parent / "assets" / "atoms_network.js"
 TIERS = ["核心", "常用", "签名"]
 TIER_NOTE = {
     "核心": "跨文体通用、决定文章成败。学写作先练这一档。",
     "常用": "多数文体可用，要看场合。",
     "签名": "某位作者的标志动作。学来理解与欣赏，初学不建议直接模仿。",
 }
+
+# 18 家的颜色：都压在纸墨这一路上——灰、赭、靛、苔，不出现荧光色。
+# 位置本身已经分开了簇，颜色只是第二重线索，所以允许彼此接近。
+COLORS = {
+    "luxun-writing": "#2B2926",
+    "zhangailing-writing": "#8E4F57",
+    "wangxiaobo-writing": "#3D4E63",
+    "sushi-writing": "#8A6236",
+    "mao-writing": "#7A4A2A",
+    "guanfang-writing": "#46545E",
+    "gongwen-writing": "#38423C",
+    "sanlian-writing": "#6E5A3E",
+    "yuhua-writing": "#55616B",
+    "wangzengqi-writing": "#62704F",
+    "acheng-writing": "#4A5A57",
+    "jinyong-writing": "#7C4432",
+    "lijuan-writing": "#93794A",
+    "standup-writing": "#5E4050",
+    "feature-writing": "#3E4A44",
+    "versailles-writing": "#8A6B3C",
+    "zhexuan-writing": "#4F5A66",
+    "anyu": "#B23A2B",
+}
+
+NET_CSS = """/* ---- 网络图 ---- */
+.netsec{margin:0 0 64px}
+.netbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 20px;margin:0 0 14px}
+.nstat{font:12px var(--mono);letter-spacing:.14em;color:var(--ink2);white-space:nowrap}
+.nlegend{display:flex;flex-wrap:wrap;gap:5px}
+.nlegend button{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:none;
+  color:var(--ink2);font:12px var(--sans);padding:2px 8px;cursor:pointer}
+.nlegend button i{width:6px;height:6px;border-radius:50%;display:block;flex:none}
+.nlegend button.on,.nlegend button:hover{border-color:var(--rule);color:var(--ink)}
+.nlegend button.on{border-color:var(--ink)}
+.netwrap{position:relative;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper)}
+#net{display:block;width:100%;height:clamp(500px,74vh,760px);touch-action:none}
+.netpanel{position:absolute;left:16px;bottom:16px;max-width:300px;padding:11px 15px 12px;
+  background:var(--paper);border-left:2px solid var(--zhu);pointer-events:none}
+.netpanel .np-k{font:11px var(--mono);letter-spacing:.12em;color:var(--ink2)}
+.netpanel .np-t{font:600 17px/1.5 var(--serif);margin:3px 0 4px}
+.netpanel .np-o{font:400 13.5px/1.75 var(--serif);color:var(--ink2)}
+.netpanel .np-a{display:inline-block;margin-top:7px;font:12px var(--mono);letter-spacing:.08em;
+  color:var(--zhu);border-bottom:1px solid var(--zhu);pointer-events:auto}
+.netreset{position:absolute;right:14px;bottom:16px;border:1px solid var(--rule);background:var(--paper);
+  color:var(--ink2);font:11.5px var(--mono);letter-spacing:.1em;padding:3px 10px;cursor:pointer}
+.netreset:hover{border-color:var(--ink);color:var(--ink)}
+.nethint{font:400 13px/1.85 var(--serif);color:var(--ink2);margin:12px 0 0;max-width:52em}
+.allhead{border-top:1px solid var(--ink);padding-top:26px;margin-top:8px}
+.allhead h2{font:900 24px/1.4 var(--serif);letter-spacing:.14em}
+.allhead p{color:var(--ink2);font-size:14px;margin:6px 0 20px}
+@media(max-width:640px){.al,.ad{padding-left:20px;padding-right:20px}
+  #net{height:clamp(440px,64vh,560px)}
+  .netpanel{max-width:calc(100% - 32px);left:12px;bottom:12px;padding:9px 12px 10px}
+  .netpanel .np-t{font-size:15.5px}.nethint{font-size:12.5px}}
+"""
 
 CSS = """
 .al{max-width:1080px;margin:0 auto;padding:64px 32px 40px}
@@ -58,7 +115,6 @@ CSS = """
 .ad .body strong{font-weight:600;color:var(--ink)}
 .ad .body blockquote{border-left:2px solid var(--zhu);margin:.6em 0 1.2em;padding:2px 0 2px 16px;color:var(--ink2)}
 .ad .body ul{padding-left:1.4em;margin:0 0 1em}
-@media(max-width:640px){.al,.ad{padding-left:20px;padding-right:20px}}
 """
 
 JS = """
@@ -99,6 +155,40 @@ def parse_explain(path):
     return intro, out
 
 
+def graph_payload(items, short):
+    """网络图的数据：引擎、族、原子。族「独有」不进图——它没有丝线，这正是它的意思。"""
+    eng_order = [e for e in ba.ENGINES if e in {i["engine"] for i in items}]
+    for e in sorted({i["engine"] for i in items}):
+        if e not in eng_order:
+            eng_order.append(e)
+
+    engines = []
+    for e in eng_order:
+        n = sum(1 for i in items if i["engine"] == e)
+        engines.append({"id": e, "name": short.get(e, e), "color": COLORS.get(e, "#5A564E"), "n": n})
+
+    fams = {}
+    for it in items:
+        f = it["family"]
+        if f in ("独有", "（未入库）"):
+            continue
+        d = fams.setdefault(f, {"id": f, "n": 0, "engines": []})
+        d["n"] += 1
+        if it["engine"] not in d["engines"]:
+            d["engines"].append(it["engine"])
+    families = sorted(fams.values(), key=lambda d: (-d["n"], d["id"]))
+
+    atoms = [{"id": i["id"], "name": i["name"], "e": i["engine"], "f": i["family"],
+              "t": i["tier"], "o": i["one"]} for i in items]
+
+    private = sum(1 for i in items if i["family"] in ("独有", "（未入库）"))
+    return {
+        "stats": {"atoms": len(items), "engines": len(engines), "families": len(families),
+                  "private": private, "shared": len(items) - private},
+        "engines": engines, "families": families, "atoms": atoms,
+    }
+
+
 def main():
     idx = json.loads((ROOT / "atoms/index.json").read_text(encoding="utf-8"))
     order = {a["id"]: i for i, a in enumerate(idx)}
@@ -133,7 +223,26 @@ def main():
         html = page(f"{it['name']} · 原子库", content + f"<style>{CSS}</style>", "../")
         (OUT / f"{slug(it['id'])}.html").write_text(html, encoding="utf-8")
 
-    # 总览：档位 → 族
+    # ---- 网络图数据与脚本 ----
+    payload = graph_payload(items, short)
+    (OUT / "graph.js").write_text(
+        "window.ATOMS_GRAPH=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    shutil.copyfile(ASSET, OUT / "network.js")
+
+    st = payload["stats"]
+    netsrc = (f'<section class="netsec">'
+              f'<div class="netbar"><div class="nstat">{st["atoms"]} 原子 · {st["engines"]} 引擎 · '
+              f'{st["families"]} 族 · {st["private"]} 独有 · {st["shared"]} 共用</div>'
+              f'<div class="nlegend" id="nlegend"></div></div>'
+              f'<div class="netwrap"><canvas id="net" aria-label="原子关系网络图"></canvas>'
+              f'<div class="netpanel" id="netpanel" hidden></div>'
+              f'<button class="netreset" id="netreset">复位</button></div>'
+              f'<p class="nethint">引擎列在四周，族浮在中间——丝线是同一套手法在不同文风里的走线；'
+              f'没有丝线的点，是各家私有的手法。拖动可重排，点引擎只看它一家，点族看它跨了几家。</p>'
+              f'</section>')
+
+    # ---- 清单：档位 → 族 ----
     tree = defaultdict(lambda: defaultdict(list))
     for it in items:
         tree[it["tier"]][it["family"]].append(it)
@@ -157,14 +266,21 @@ def main():
         sec.append(f'<section class="tier{" core" if tr == "核心" else ""}"><h2>{tr}<small style="font:12px var(--mono);'
                    f'margin-left:10px;color:var(--ink2)">{n}</small></h2><p>{TIER_NOTE[tr]}</p>{"".join(blocks)}</section>')
     cnt = {t: sum(len(v) for v in tree.get(t, {}).values()) for t in TIERS}
+
     content = (f'<main class="al"><h1>原子库</h1>'
-               '<p class="lead">每一种文风，都由几十个可拆、可练、可重组的动作构成。这里把每个引擎的原子讲透，另有一族「按语」，取自《念楼学短》五百多则评点：'
-               '它是什么、为什么管用、用过头会怎样、什么时候别用，以及一道五分钟的练习。</p>'
-               f'<div class="stat">{len(items)} 个原子 · 核心 {cnt["核心"]} · 常用 {cnt["常用"]} · 签名 {cnt["签名"]}</div>'
+               '<p class="lead">每一种文风，都由几十个可拆、可练、可重组的动作构成。'
+               '下面这张网里，引擎列在四周，族浮在中间——丝线是同一套手法在不同文风里的走线，'
+               '没有丝线的点，是各家私有的手法。再往下，每个原子都有一页讲透：它是什么、为什么管用、'
+               '用过头会怎样、什么时候别用，以及一道五分钟的练习。</p>'
+               f'{netsrc}'
+               f'<div class="allhead"><h2>全部原子</h2>'
+               f'<p>{len(items)} 个原子 · 核心 {cnt["核心"]} · 常用 {cnt["常用"]} · 签名 {cnt["签名"]}</p></div>'
                f'<div class="filt">{filt}</div>{"".join(sec)}</main>')
-    t = page("原子库", content + f"<style>{CSS}</style><script>{JS}</script>", "../")
+    t = page("原子库", content + f'<style>{CSS}{NET_CSS}</style><script>{JS}</script>'
+             f'<script src="graph.js"></script><script src="network.js"></script>', "../")
     (OUT / "index.html").write_text(t, encoding="utf-8")
-    print(f"built atoms: {len(items)} atom page(s); tiers {cnt}; engines {len(engs)}")
+    print(f"built atoms: {len(items)} atom page(s); tiers {cnt}; engines {len(engs)}; "
+          f"network {st['atoms']}+{st['families']} nodes, {st['shared']} threads")
 
 
 if __name__ == "__main__":

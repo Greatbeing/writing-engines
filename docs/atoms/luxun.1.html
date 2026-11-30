@@ -15,6 +15,9 @@
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
 body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
 ::selection{background:var(--zhu);color:var(--paper)}
 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
 a:hover{border-color:var(--zhu)}
@@ -140,7 +143,6 @@ nav{position:sticky}
 .ad .body strong{font-weight:600;color:var(--ink)}
 .ad .body blockquote{border-left:2px solid var(--zhu);margin:.6em 0 1.2em;padding:2px 0 2px 16px;color:var(--ink2)}
 .ad .body ul{padding-left:1.4em;margin:0 0 1em}
-@media(max-width:640px){.al,.ad{padding-left:20px;padding-right:20px}}
 </style>
 <footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG<a class="ensite" href="https://greatbeing.github.io/caifeng-en/" style="margin-left:auto;border:0;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ink2)">English site ↗</a></footer>
 <script>
