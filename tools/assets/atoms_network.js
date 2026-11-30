@@ -122,6 +122,7 @@
     G.families.forEach(function (f, i) {
       var n = {
         id: 'fam:' + f.id, type: 'family', label: f.id, m: f.n, i: i,
+        span: f.engines ? f.engines.length : 0,
         r: 4.2, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, appear: 0, members: []
       };
       N.push(n); byId[n.id] = n; familyNodes.push(n);
@@ -135,7 +136,7 @@
       };
       N.push(n); byId[a.id] = n; atomNodes.push(n);
       var fn = a.f && a.f !== '独有' ? byId['fam:' + a.f] : null;
-      if (fn) { fn.members.push(n); L.push({ s: n, t: fn }); }
+      if (fn) { fn.members.push(n); L.push({ s: n, t: fn, span: fn.span || 0 }); }
     });
   }
 
@@ -200,7 +201,8 @@
     /* 族名：贪心避让，挤不下的就不标，宁可少不可乱 */
     famLabels = [];
     var boxes = [];
-    withAng.slice().sort(function (a, b) { return b.m - a.m; }).forEach(function (f) {
+    withAng.filter(function (f) { return f.span >= 5; })
+      .sort(function (a, b) { return b.span - a.span; }).forEach(function (f) {
       ctx.font = (mobile ? '9px' : '10px') + " 'Noto Serif SC', serif";
       var w = ctx.measureText(f.label).width;
       var up = (f.i % 2 === 1);
@@ -303,9 +305,14 @@
           ctx.setLineDash([5, 7]);
           ctx.lineDashOffset = -ts * 0.018;
         }
+      } else if (!foc && t.span >= 5) {
+        /* 跨 5 家以上的公共手法：默认就点成朱红，图自己会讲故事 */
+        ctx.strokeStyle = theme.zhu;
+        ctx.globalAlpha = dm(0.22) * vis;
+        ctx.lineWidth = 0.6;
       } else {
         ctx.strokeStyle = theme.ink2;
-        ctx.globalAlpha = (foc ? dm(0.03) : dm(0.155)) * vis;
+        ctx.globalAlpha = (foc ? dm(0.03) : dm(0.135)) * vis;
         ctx.lineWidth = 0.55;
       }
       ctx.stroke();
