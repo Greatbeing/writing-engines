@@ -83,6 +83,10 @@ NET_CSS = """/* ---- 网络图 ---- */
   #net{height:clamp(440px,64vh,560px)}
   .netpanel{max-width:calc(100% - 32px);left:12px;bottom:12px;padding:9px 12px 10px}
   .netpanel .np-t{font-size:15.5px}.nethint{font-size:12.5px}}
+#net:focus{outline:none}
+#net:focus-visible{outline:1.5px solid var(--zhu);outline-offset:-3px}
+.nlegend button:focus-visible{outline:1px solid var(--zhu);outline-offset:2px}
+.nsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 """
 
 CSS = """
@@ -235,12 +239,20 @@ def main():
     netsrc = (f'<section class="netsec">'
               f'<div class="netbar"><div class="nstat">{st["atoms"]} 原子 · {st["engines"]} 引擎 · '
               f'{st["families"]} 族 · {st["private"]} 独有 · {st["shared"]} 共用</div></div>'
-              f'<div class="netwrap"><canvas id="net" aria-label="原子关系网络图"></canvas>'
+              f'<div class="netwrap"><canvas id="net" role="application" aria-roledescription="可交互关系图" tabindex="0"'
+              f' aria-label="原子关系网络图：外环是 {st["engines"]} 家写作引擎，内环是 {st["families"]} 个公共手法族，'
+              f'丝线是同一套手法在不同文风里的走线。{st["shared"]} 个共用原子有丝线，'
+              f'{st["private"]} 个独有原子没有丝线——那是各家私有的手法。"'
+              f' aria-describedby="nethelp netcmt"></canvas>'
               f'<div class="netpanel" id="netpanel" hidden></div>'
+              f'<div class="nsr" id="netlive" role="status" aria-live="polite"></div>'
               f'<button class="netreset" id="netreset">复位</button></div>'
-              f'<div class="netfoot"><div class="nlegend" id="nlegend"></div>'
-              f'<p class="nethint">引擎列在四周，族浮在中间——丝线是同一套手法在不同文风里的走线；'
-              f'没有丝线的点，是各家私有的手法。拖动可重排，点引擎只看它一家，点族看它跨了几家。</p></div>'
+              f'<div class="netfoot"><div class="nlegend" id="nlegend" role="group" aria-label="按引擎筛选"></div>'
+              f'<p class="nethint" id="nethelp">引擎列在四周，族浮在中间——丝线是同一套手法在不同文风里的走线；'
+              f'没有丝线的点，是各家私有的手法。拖动可重排，点引擎只看它一家，点族看它跨了几家。'
+              f'键盘：Tab 进入此图，方向键在节点间移动，回车选中，Esc 放下，R 复位。</p></div>'
+              f'<div class="nsr" id="netcmt">此图按形状和位置阅读：外圈为引擎，内圈为族，'
+              f'连到内圈的为共用原子，孤立的为独有原子。颜色只是第二重线索。</div>'
               f'</section>')
 
     # ---- 清单：档位 → 族 ----
