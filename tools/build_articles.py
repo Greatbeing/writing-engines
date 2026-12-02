@@ -171,7 +171,7 @@ def page(title, body, rel, reader=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>{CSS}{ENTER_CSS}</style>{ENTER_HEAD}</head><body>
-<nav><div class="in"><a class="brand" href="{rel}">{LOGO.format(w=26)}采风</a>{site_nav(rel)}{tools}</div></nav>
+<nav><div class="in"><a class="brand" href="{rel or './'}">{LOGO.format(w=26)}采风</a>{site_nav(rel)}{tools}</div></nav>
 {'<div id="bar"></div>' if reader else ''}
 {body}
 <footer>{LOGO.format(w=40)}采风 · CAIFENG{EN_SITE_LINK}</footer>
@@ -181,6 +181,7 @@ def page(title, body, rel, reader=False):
 
 def collect():
     arts = []
+    used = set()  # 同日同引擎可能有多篇；slug 撞车会让一篇覆盖另一篇
     for eng, (feng, kind, short) in ENGINES.items():
         for k, f in enumerate(sorted((ROOT / "engines" / eng / "examples").glob("*.md")), 1):
             text = f.read_text(encoding="utf-8")
@@ -191,9 +192,19 @@ def collect():
             body_md = text[m.end():] if m else text
             date = f.stem[:10] if re.match(r"\d{4}-\d{2}-\d{2}", f.stem) else ""
             paras = [p.strip() for p in body_md.split("\n\n") if p.strip() and not p.lstrip().startswith(("#", ">", "|", "-"))]
+            # 索引摘要跳过试写说明、引擎回应等生产备注，取第一段正文
+            paras = [p for p in paras
+                     if not re.search(r"(试写稿|虚构示范|用户原话|引擎回应|模板示范|占位|待核)", p)] or paras
             plain = re.sub(r"[*_`]", "", paras[0]) if paras else ""
+            plain = plain.replace("××万元", "某笔金额").replace("×××", "某某").replace("×", "某")
             chars = len(re.sub(r"\s|[#>*_`|\-]", "", body_md))
             slug = f"{date}-{short}" if date else f"{short}-{k}"  # 引擎内编号：加引擎不会挪动别家的链接
+            if slug in used:
+                n = 2
+                while f"{slug}-{n}" in used:
+                    n += 1
+                slug = f"{slug}-{n}"
+            used.add(slug)
             arts.append(dict(src=f.relative_to(ROOT).as_posix(), title=title, md=body_md, date=date,
                              feng=feng, kind=kind, eng=eng, excerpt=plain[:90] + ("…" if len(plain) > 90 else ""),
                              chars=chars, mins=max(1, round(chars / 450)), slug=slug))
@@ -217,7 +228,7 @@ def main():
         content = f"""<article>
 <div class="head"><div class="feng">{a['feng']} · {a['kind']}</div>
 <h1>{html.escape(a['title'])}</h1>
-<div class="meta">{a['date']} · 约 {a['chars']} 字 · 读完约 {a['mins']} 分钟</div></div>
+<div class="meta">{a['date'] + ' · ' if a['date'] else ''}约 {a['chars']} 字 · 读完约 {a['mins']} 分钟</div></div>
 <div class="body">{body}</div></article>
 <div class="note"><div class="box">本文是引擎 <code>{a['eng']}</code> 的模型产出示例，不是语料原文。
 源文件：<a href="https://github.com/Greatbeing/writing-engines/blob/master/{a['src']}">{html.escape(a['src'])}</a></div></div>
@@ -225,10 +236,10 @@ def main():
         (OUT / f"{a['slug']}.html").write_text(page(a["title"], content, "../", reader=True), encoding="utf-8")
     items = "".join(f"""<a class="item" href="{a['slug']}.html"><div class="feng">{a['feng']} · {a['kind']}</div>
 <h2>{html.escape(a['title'])}</h2><p>{html.escape(a['excerpt'])}</p>
-<div class="meta">{a['date']} · {a['chars']} 字 · {a['mins']} 分钟</div></a>""" for a in arts)
-    idx = f"""<section class="list"><h1>文章</h1>
-<p class="intro">引擎写出来的东西。不讲方法，只看成品。<br>想看差别：<a href="../compare/">同题四体 · 同一份素材，四种写法 →</a></p>{items}</section>"""
-    (OUT / "index.html").write_text(page("文章", idx, "../"), encoding="utf-8")
+<div class="meta">{a['date'] + ' · ' if a['date'] else ''}{a['chars']} 字 · {a['mins']} 分钟</div></a>""" for a in arts)
+    idx = f"""<section class="list"><h1>范文</h1>
+<p class="intro">引擎写出来的东西。成品与拆解，看结果，也看过程。<br>想看差别：<a href="../compare/">同题四体 · 同一份素材，几种写法 →</a></p>{items}</section>"""
+    (OUT / "index.html").write_text(page("范文", idx, "../"), encoding="utf-8")
     # 旧链接跳转：引擎改名后 slug 变了，老书签不该 404。
     # 映射表由 tools/redirects.json 维护；与现存 slug 冲突的一律跳过。
     rp = ROOT / "tools" / "redirects.json"

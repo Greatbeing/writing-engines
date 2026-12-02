@@ -5,7 +5,7 @@
 "典型画像": "Type Portrait", "自嘲": "Self-Mockery", "不收的收尾": "Open Ending", "换层级": "Level Shift",
 "排比/三段": "Triads and Parallels", "反转揭底": "Reversal", "比喻": "Analogy", "预设驳论": "Anticipated Objection",
 "命名": "Naming", "数据压舱": "Data Ballast", "古今对照": "Past and Present", "回环呼应": "Callback",
-"分类拆解": "Breakdown", "号召落点": "Call to Action", "独有": "Unique"
+"分类拆解": "Breakdown", "号召落点": "Call to Action", "按语": "Commentary", "独有": "Unique"
 },
 "engines": {
 "sanlian-writing": "Sanlian", "zhexuan-writing": "Zhejiang Commentary", "feature-writing": "Renwu Feature",
@@ -13,7 +13,7 @@
 "wangxiaobo-writing": "Wang Xiaobo", "zhangailing-writing": "Eileen Chang", "lijuan-writing": "Li Juan",
 "yuhua-writing": "Yu Hua", "standup-writing": "Stand-up", "versailles-writing": "Versailles",
 "guanfang-writing": "People's Daily", "wangzengqi-writing": "Wang Zengqi", "jinyong-writing": "Jin Yong",
-"acheng-writing": "Ah Cheng", "mao-writing": "Mao Zedong"
+"acheng-writing": "Ah Cheng", "mao-writing": "Mao Zedong", "anyu": "Commentary"
 },
 "atoms": {
 "zhexuan.1": ["Acknowledge", "First, grant that what the reader feels right now is legitimate."],

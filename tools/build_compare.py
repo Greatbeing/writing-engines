@@ -96,6 +96,9 @@ def build(tid, topic, folder):
         md = f.read_text(encoding="utf-8")
         md = re.sub(r"(?m)^\s*\*引擎产出示例.*$", "", md)  # 去掉文末说明，对照页统一注明
         body = markdown.markdown(md, extensions=["tables", "sane_lists"])
+        # 每列自带 <h1>，整页已有 h1；列内标题统一降一级，避免一页多个 h1
+        body = re.sub(r"<(/?)(h[1-5])>",
+                      lambda m: f"<{m.group(1)}h{min(int(m.group(2)[1]) + 1, 6)}>", body)
         first = not cols
         cols.append(f"""<div class="col{'' if eng else ' base'}{' act' if first else ''}">
 <div class="tag">{tag}</div><div class="sub">{html.escape(sub)}</div>
@@ -131,12 +134,13 @@ def main():
             built.append((d.name, topics[d.name]["category"], topics[d.name].get("title") or topics[d.name]["prompt"], k))
             print(f"  compare/{d.name}.html  {k} 版")
     # 汇总目录
+    total = sum(k for _, _, _, k in built)
     items = "".join(f"""<a class="item" href="{t}.html"><div class="feng">{cat} · {k} 版</div>
 <h2>{html.escape(q)}</h2></a>""" for t, cat, q, k in built)
     idx = f"""<style>{IDX_CSS}</style><section class="list"><h1>同题四体</h1>
-<p class="intro">同一道题、同一份素材，四个版本并排。唯一的变量是加载哪个引擎。<br>
+<p class="intro">同一道题、同一份素材，三到四个版本并排。唯一的变量是加载哪个引擎。<br>
 想看差别，别读方法论，直接对比第一段和标题。</p>{items}
-<div class="warn"><b>这是展示，不是评测。</b>20 篇产出说明差别存在，但没有说明差别是否显著、
+<div class="warn"><b>这是展示，不是评测。</b>{total} 篇产出说明差别存在，但没有说明差别是否显著、
 是否稳定。显著性要靠盲评（<a href="https://github.com/Greatbeing/writing-engines/blob/master/eval/DESIGN.md">eval/DESIGN.md</a>），
 目前尚未运行。</div></section>"""
     (OUT / "index.html").write_text(page("同题四体", idx, "../"), encoding="utf-8")

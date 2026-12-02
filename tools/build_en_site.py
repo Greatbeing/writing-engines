@@ -50,13 +50,12 @@ def en_shell(t, rel, enrel, zh_href, on=""):
     items = [("engines", "Engines", "engines/"), ("atoms", "Atoms", "atoms/"), ("articles", "Articles", "articles/"),
              ("lectures", "Lectures", "lectures/"), ("eval", "Evaluation", "eval/")]
     nav = "".join(f'<a class="{"on" if k == on else ""}" href="{nr}{h}">{n}</a>' for k, n, h in items)
-    t = re.sub(r'<div class="snav">.*?</div>', lambda m: f'<div class="snav">{nav}<a class="lang" href="{ZH}" hreflang="zh-CN" title="中文站" '
+    t = re.sub(r'<div class="snav">.*?</div>', lambda m: f'<div class="snav">{nav}<a class="lang" href="{zh}" hreflang="zh-CN" title="中文站" '
              'style="border:0;color:var(--ink2);opacity:.7;font:400 12px var(--mono);letter-spacing:.14em">中文</a>'
              f'<a href="{GH}">GitHub ↗</a></div>',
                t, count=1, flags=re.S)
     t = t.replace(">夜读</button>", ">Night</button>").replace('aria-label="夜读"', 'aria-label="Night"')
     t = t.replace(ba.EN_SITE_LINK, "")
-    t = t.replace('<div class="tools">', f'<a class="lang" href="{zh}">中文</a><div class="tools">', 1)
     return t.replace("</style>", LANG_CSS + "</style>", 1)
 
 
@@ -99,12 +98,17 @@ EN_ENGINES = [
 ]
 
 
+def zh_span(s):
+    """英文行文里的中文括注标上语言，避免读屏按英文念中文。"""
+    return re.sub(r"\(([^()]*[一-鿿][^()]*)\)", r'(<span lang="zh-CN">\1</span>)', s)
+
+
 def home_en(c):
-    rows = "".join(f'<tr><td><a href="{GH}/tree/master/{d}"><code>{d}</code></a></td><td>{g}</td><td>{s}</td></tr>'
+    rows = "".join(f'<tr><td><a href="{GH}/tree/master/{d}"><code>{d}</code></a></td><td>{zh_span(g)}</td><td>{s}</td></tr>'
                    for d, g, s in EN_ENGINES)
     return f"""<main class="home">
 <section class="h-hero"><div><h1 class="en-h"><span>Collect the style.</span><span>Learn the method.</span><span class="last">Find your own.</span></h1>
-<p class="en">采其风 · 得其法 · 自成一体</p>
+<p class="en" lang="zh-CN">采其风 · 得其法 · 自成一体</p>
 <div class="rule"></div>
 <p class="sub">Caifeng is a project for learning to write. It breaks the styles of established writers into atoms, teaches the atoms as lessons, and tests the results. The aim is not to sound like anyone, but to arrive at a style of your own.</p></div>
 {ATOM_SVG}</section>
@@ -163,7 +167,7 @@ def build_en_engines(c):
         n[a["engine"]] = n.get(a["engine"], 0) + 1
     names = en_glossary()["engines"]
     rows = "".join(
-        f'<tr><td>{esc(names.get(d, d))}</td><td>{g}</td><td>{s}</td><td>{n.get(d, 0)}</td>'
+        f'<tr><td>{esc(names.get(d, d))}</td><td>{zh_span(g)}</td><td>{s}</td><td>{n.get(d, 0)}</td>'
         f'<td><a href="{GH}/tree/master/{d}"><code>{d}</code> ↗</a></td></tr>' for d, g, s in EN_ENGINES)
     ready = sum(1 for _, _, s in EN_ENGINES if s == "Ready")
     body = f"""<main class="home">
@@ -303,7 +307,8 @@ def build_en_atoms():
             f'<li><a href="{href(a)}">'
             f'<b>{esc(at.get(a["id"], [a["name"], ""])[0])}</b></a>{zh(a)}'
             f'<span class="eng">{esc(eng_en.get(a["engine"], a["engine"]))}</span>'
-            f'<div class="one">{esc(at.get(a["id"], ["", ""])[1])}</div></li>' for a in groups[f])
+            + (f'<div class="one">{esc(at.get(a["id"], ["", ""])[1])}</div>'
+               if at.get(a["id"], ["", ""])[1] else "") + '</li>' for a in groups[f])
         note = ("Moves found in one engine only." if f == "独有"
                 else f"Shared across {len({a['engine'] for a in groups[f]})} engines.")
         secs.append(f'<section class="enb" id="{aid}"><h2>{esc(name)}<small>{len(groups[f])} · {esc(f)}</small></h2>'
@@ -313,7 +318,7 @@ def build_en_atoms():
             '<p>Lay the engines side by side and many moves turn out to be the same move. An atom is one such move: '
             'small enough to practise, general enough to recombine. Different authors are different combinations of the same atoms.</p>'
             f'<p class="stat">{len(idx)} atoms · {shared} shared families · {len(groups.get("独有", []))} unique · '
-            f'{len({a["engine"] for a in idx})} engines</p>'
+            f'{len({a["engine"] for a in idx if a["engine"] != "anyu"})} engines + commentary</p>'
             + ('<p>Each atom has a full page in English; quotations from authors still in copyright are kept in Chinese with a short gloss.</p>'
                if not missing else '<p>Atoms marked (Chinese) do not have an English page yet and link to the Chinese one.</p>') +
             f'<nav class="toc">{"".join(toc)}</nav></div></section>{"".join(secs)}</main>')

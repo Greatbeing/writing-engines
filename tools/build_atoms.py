@@ -57,6 +57,7 @@ NET_CSS = """/* ---- 网络图 ---- */
 .netbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 20px;margin:0 0 12px}
 .netfoot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 22px;margin:12px 0 0}
 .nstat{font:12px var(--mono);letter-spacing:.14em;color:var(--ink2);white-space:nowrap}
+@media(max-width:560px){.nstat{white-space:normal;letter-spacing:.06em;line-height:1.9}}
 .nlegend{display:flex;flex-wrap:wrap;gap:5px}
 .nlegend button{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:none;
   color:var(--ink2);font:12px var(--sans);padding:2px 8px;cursor:pointer}
@@ -187,8 +188,11 @@ def graph_payload(items, short):
               "t": i["tier"], "o": i["one"]} for i in items]
 
     private = sum(1 for i in items if i["family"] in ("独有", "（未入库）"))
+    # anyu（按语·评点）是原子族，不是第 18 个引擎；图上仍单列，计数时分开
+    eng_count = sum(1 for e in engines if e["id"] != "anyu")
+    notes = len(engines) - eng_count
     return {
-        "stats": {"atoms": len(items), "engines": len(engines), "families": len(families),
+        "stats": {"atoms": len(items), "engines": eng_count, "notes": notes, "families": len(families),
                   "private": private, "shared": len(items) - private},
         "engines": engines, "families": families, "atoms": atoms,
     }
@@ -237,10 +241,10 @@ def main():
 
     st = payload["stats"]
     netsrc = (f'<section class="netsec">'
-              f'<div class="netbar"><div class="nstat">{st["atoms"]} 原子 · {st["engines"]} 引擎 · '
+              f'<div class="netbar"><div class="nstat">{st["atoms"]} 原子 · {st["engines"]} 引擎 + 按语 · '
               f'{st["families"]} 族 · {st["private"]} 独有 · {st["shared"]} 共用</div></div>'
               f'<div class="netwrap"><canvas id="net" role="application" aria-roledescription="可交互关系图" tabindex="0"'
-              f' aria-label="原子关系网络图：外环是 {st["engines"]} 家写作引擎，内环是 {st["families"]} 个公共手法族，'
+              f' aria-label="原子关系网络图：外环是 {st["engines"]} 家写作引擎，另含按语·评点；内环是 {st["families"]} 个公共手法族，'
               f'丝线是同一套手法在不同文风里的走线。{st["shared"]} 个共用原子有丝线，'
               f'{st["private"]} 个独有原子没有丝线——那是各家私有的手法。"'
               f' aria-describedby="nethelp netcmt"></canvas>'
@@ -281,8 +285,8 @@ def main():
     cnt = {t: sum(len(v) for v in tree.get(t, {}).values()) for t in TIERS}
 
     content = (f'<main class="al"><h1>原子库</h1>'
-               '<p class="lead">每一种文风，都由几十个可拆、可练、可重组的动作构成。'
-               '外环是十八家引擎，内环是公共手法——丝线是同一套动作在不同文风里的走线；'
+               '<p class="lead">每一种文风，都由十来个到二十个可拆、可练、可重组的动作构成。'
+               '外环是十七家引擎，另含按语·评点；内环是公共手法——丝线是同一套动作在不同文风里的走线；'
                '没有丝线的点，是各家私有的手法。</p>'
                f'{netsrc}'
                f'<div class="allhead"><h2>全部原子</h2>'

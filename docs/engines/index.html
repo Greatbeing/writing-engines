@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>写作引擎 · 采风</title>
 <meta name="description" content="每一种文风背后，都有一套没说出口的规则。我们把它采下来，造成引擎。">
-<meta property="og:title" content="采风 · Caifeng — 采其风，得其法，自成一体">
-<meta property="og:description" content="Collect the style. Learn the method. Find your own.">
+<meta property="og:title" content="写作引擎 · 采风">
+<meta property="og:description" content="每一种文风背后，都有一套没说出口的规则。我们把它采下来，造成引擎。">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,10 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+body.night .s p,body.night .card p{color:#D8D2C6}
+body.night .card:hover{background:#26241F}
+body.night code{background:#2A2824}
 ::selection{background:var(--zhu);color:var(--paper)}
 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
 a:hover{border-color:var(--zhu)}
@@ -68,14 +72,15 @@ nav ul a{border:0}nav ul a:hover{color:var(--zhu)}
 }
 
 /* 章节 */
-section.s{display:grid;grid-template-columns:200px 1fr;gap:48px;padding:96px 0;border-bottom:1px solid var(--rule)}
+section.s{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;padding:96px 0;border-bottom:1px solid var(--rule)}
+section.s>*{min-width:0}
 .s .no{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
-.s .no b{display:block;font:900 28px/1.4 var(--serif);color:var(--ink);letter-spacing:.12em;margin-top:8px}
+.s .no h2{display:block;font:900 28px/1.4 var(--serif);color:var(--ink);letter-spacing:.12em;margin-top:8px}
 .s h3{font:600 24px/1.6 var(--serif);margin-bottom:24px;letter-spacing:.04em}
 .s p{max-width:38em;margin-bottom:16px;color:#2B2925}
 .s p.lead{font:400 21px/1.85 var(--serif);color:var(--ink)}
 .zhu{color:var(--zhu)}
-@media(max-width:720px){section.s{grid-template-columns:1fr;gap:16px;padding:64px 0}}
+@media(max-width:720px){section.s{grid-template-columns:minmax(0,1fr);gap:16px;padding:64px 0}}
 blockquote{border-left:2px solid var(--zhu);padding:4px 0 4px 20px;margin:28px 0;font:400 18px/1.8 var(--serif)}
 blockquote cite{display:block;font:13px var(--sans);color:var(--ink2);font-style:normal;margin-top:6px;letter-spacing:.1em}
 
@@ -148,7 +153,7 @@ ol.steps span{color:var(--ink2);font-size:14.5px}
 .gates span{border:1px solid var(--ink);padding:4px 12px;font-size:13px;letter-spacing:.08em}
 
 /* 代码 */
-pre{background:var(--ink);color:#E9E4D8;font:13.5px/1.8 var(--mono);padding:24px 28px;overflow-x:auto;margin:16px 0 28px;position:relative}
+pre{background:var(--ink);color:#E9E4D8;font:13.5px/1.8 var(--mono);padding:24px 28px;overflow-x:auto;max-width:100%;margin:16px 0 28px;position:relative}
 pre .c{color:#8C877C}pre .k{color:#E08B7E}
 .copy{position:absolute;top:10px;right:10px;background:none;border:1px solid #555;color:#BDB7AA;font:11px var(--mono);padding:3px 10px;cursor:pointer;letter-spacing:.1em}
 .copy:hover{border-color:var(--zhu);color:#fff}
@@ -173,12 +178,12 @@ footer .sign img{width:44px;transform:rotate(-4deg)}
   border-radius:1px;transform:rotate(-8deg)}
 .s.reveal .no::before{opacity:0;transform:scale(2.6) rotate(-24deg);transition:opacity .25s .25s,transform .45s cubic-bezier(.3,1.7,.5,1) .25s}
 .s.reveal.on .no::before{opacity:1;transform:scale(1) rotate(-8deg)}
-.s.reveal .no b{opacity:0;filter:blur(6px);transition:opacity .9s .45s,filter .9s .45s}
-.s.reveal.on .no b{opacity:1;filter:none}
+.s.reveal .no h2{opacity:0;filter:blur(6px);transition:opacity .9s .45s,filter .9s .45s}
+.s.reveal.on .no h2{opacity:1;filter:none}
 .s.reveal .no::after{content:"";position:absolute;left:4px;top:26px;width:1px;height:0;background:var(--rule);transition:height 1.2s cubic-bezier(.7,0,.2,1) .5s}
 .s.reveal.on .no::after{height:64px}
 @media(max-width:720px){.s .no::after{display:none}}
-@media(prefers-reduced-motion:reduce){.s.reveal .no::before,.s.reveal .no b{opacity:1;filter:none;transform:rotate(-8deg);transition:none}}
+@media(prefers-reduced-motion:reduce){.s.reveal .no::before,.s.reveal .no h2{opacity:1;filter:none;transform:rotate(-8deg);transition:none}}
 
 /* ── 进入动效：风过 → 落印 → 揭纸 → 字从墨里显出来 ── */
 :root{--d:.15s}
@@ -210,12 +215,12 @@ html.intro #intro{display:grid;position:fixed;inset:0;z-index:50;background:var(
 .js .hero .mark path:nth-child(3){animation-delay:calc(var(--d) + 1.05s)}
 @media(prefers-reduced-motion:reduce){.js .hero h1 .ch,.js .rise,.js .hero::after{animation:none;opacity:1;transform:none;clip-path:none}}
 nav li.sep{border-left:1px solid var(--rule);padding-left:28px}
-nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}nav .snav a:hover{color:var(--zhu)}nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}.subnav{border-bottom:1px solid var(--rule)}.subnav .wrap{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--ink2);letter-spacing:.1em;padding-top:10px;padding-bottom:10px}.subnav a{border:0}.subnav a:hover{color:var(--zhu)}.subnav .sep{width:1px;align-self:stretch;background:var(--rule)}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}nav .snav a:hover{color:var(--zhu)}nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}nav .tools button:hover{border-color:var(--zhu);color:var(--zhu)}.subnav{border-bottom:1px solid var(--rule)}.subnav .wrap{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--ink2);letter-spacing:.1em;padding-top:10px;padding-bottom:10px}.subnav a{border:0}.subnav a:hover{color:var(--zhu)}.subnav .sep{width:1px;align-self:stretch;background:var(--rule)}
 </style>
 <script>(function(h){h.classList.add('js');try{if(!sessionStorage.cfIntro&&!matchMedia('(prefers-reduced-motion: reduce)').matches)void 0}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
-<nav><div class="wrap"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="on" href="../engines/">引擎</a><a class="" href="../lecture/">讲义</a><a class="" href="../eval/">评测</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div></div></nav><div class="subnav"><div class="wrap"><a href="#engine">引擎</a><a href="#list">清单</a><a href="#build">造法</a><a href="#use">安装</a><span class="sep" aria-hidden="true"></span><a href="../atoms/">原子库</a><a href="../articles/">范文</a><a href="../compare/">同题四体</a></div></div>
+<nav><div class="wrap"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="on" href="../engines/">引擎</a><a class="" href="../lecture/">讲义</a><a class="" href="../eval/">评测</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button id="night">夜读</button></div></div></nav><div class="subnav"><div class="wrap"><a href="#engine">引擎</a><a href="#list">清单</a><a href="#build">造法</a><a href="#use">安装</a><span class="sep" aria-hidden="true"></span><a href="../atoms/">原子库</a><a href="../articles/">范文</a><a href="../compare/">同题四体</a></div></div>
 
 <main class="wrap">
 
@@ -247,7 +252,7 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
 </header>
 
 <section class="s reveal" id="yuan">
-  <div class="no">风 一<b>何为采风</b></div>
+  <div class="no">风 一<h2>何为采风</h2></div>
   <div>
     <p class="lead">周代设采诗之官，行于四方，收集民歌，以<span class="zhu">观风俗，知得失</span>。《诗经》的「国风」，就是这样来的。</p>
     <p>古人采风，目的不在于把歌攒起来，而在于从歌里看出一地的规律。这个仓库做的是同一件事：从真实文本里，拆出一种文体的造法。</p>
@@ -256,7 +261,7 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
 </section>
 
 <section class="s reveal" id="engine">
-  <div class="no">风 二<b>一个引擎</b></div>
+  <div class="no">风 二<h2>一个引擎</h2></div>
   <div>
     <h3>一种文体，本质上是一套作者没说出来的操作规则。</h3>
     <p>写作课教你的「要有细节」「要克制」「要有网感」，是这些规则<b>被总结之后的样子</b>，不是它们运转的样子。引擎把它拆成三道，各管一段。</p>
@@ -286,7 +291,7 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
 </section>
 
 <section class="s reveal">
-  <div class="no">风 三<b>模板与引擎</b></div>
+  <div class="no">风 三<h2>模板与引擎</h2></div>
   <div>
     <table>
       <thead><tr><th></th><th>提示词模板</th><th>采风引擎</th></tr></thead>
@@ -303,7 +308,7 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
 </section>
 
 <section class="s reveal" id="list">
-  <div class="no">风 四<b>引擎清单</b></div>
+  <div class="no">风 四<h2>引擎清单</h2></div>
   <div>
     <h3>17 个引擎，分五种文体归属。</h3>
     <p>每个引擎都走同一份七节契约（<code>SPEC.md</code>）、都带 <code>test-prompts.json</code> 与可判定的断言。分级只有两种：<b>可用</b>（过契约、过断言、有完整产出）与<b>试用</b>（结构齐备，但样本与实战反馈还少）。卡上写的是这个引擎真正管的事，不是形容词。</p>
@@ -323,7 +328,7 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
           <span class="feng">社 论 之 风</span>
           <h4>人民日报评论</h4>
           <div class="slug">guanfang-writing</div>
-          <p>高位定调、历史纵深、四字格与排比递进、辩证回应。与官方体的边界写在能力边界里：要爆款、破圈用它；要庄重、可上头版用这个。</p>
+          <p>高位定调、历史纵深、四字格与排比递进、辩证回应。与浙江宣传体（官方体）的边界写在能力边界里：要爆款、破圈用浙江宣传体；要庄重、可上头版用这个。</p>
           <div class="use"><em>适用</em> 社论 · 评论员文章 · 人民时评</div>
         </article>
         <article class="card">
@@ -456,7 +461,7 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
           <span class="feng">规 矩 之 风</span>
           <h4>公文</h4>
           <div class="slug">gongwen-writing</div>
-          <p>对齐 GB/T 9704-2012 与 15 个法定文种。九步流程：需求澄清、文种判定、素材盘点、情境化语气、篇幅控制、规范结构、默念自查。不越位、不代决，只给写法。</p>
+          <p>对齐 GB/T 9704-2012 与 15 个法定文种。七步流程：需求澄清、文种判定、素材盘点、情境化语气、篇幅控制、规范结构、默念自查。不越位、不代决，只给写法。</p>
           <div class="use"><em>适用</em> 通知 · 报告 · 请示 · 函 · 会议纪要</div>
         </article>
       </div>
@@ -467,26 +472,26 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
 </section>
 
 <section class="s reveal" id="atoms">
-  <div class="no">风 五<b>原子总库</b></div>
+  <div class="no">风 五<h2>原子总库</h2></div>
   <div>
     <h3>17 个引擎不是 17 套话术，是同一批原子的不同排序。</h3>
     <p>把各引擎的原子表摊开对照，重复率比想象的高：鲁迅的「小处切入」、汪曾祺的「闲闲起笔」、脱口秀的「观察切口」、官方体的「场景钩」，做的是同一个动作——从一个极小、人人见过的东西切进去。于是有了跨引擎的<b>原子总库</b>：各引擎的原子文件保持原样，只在每个原子下加一行族标签，再按族汇总。</p>
     <p>族里记的是<b>通用定义</b>，引擎里记的是<b>变体差异</b>——同一个动作，鲁迅冷、汪曾祺闲、脱口秀要观众「对对对」。这就是这个仓库最重要的一句话：</p>
     <blockquote>不同作者 = 同一批原子的不同组合。<cite>— 风格不是另一套零件，是同一批零件的另一种顺序与密度</cite></blockquote>
     <div class="fams">
-      <span><b>小处起笔</b> 10</span><span><b>自嘲</b> 8</span><span><b>不收的收尾</b> 8</span><span><b>金句断语</b> 10</span><span><b>排比/三段</b> 6</span><span><b>分类拆解</b> 3</span><span><b>反转揭底</b> 6</span><span><b>换层级</b> 6</span><span><b>古今对照</b> 4</span><span><b>预设驳论</b> 6</span><span><b>数据压舱</b> 4</span><span><b>正经夸张</b> 10</span><span><b>比喻</b> 6</span><span><b>冷笔白描</b> 13</span><span><b>命名</b> 5</span><span><b>典型画像</b> 8</span><span><b>号召落点</b> 2</span><span><b>回环呼应</b> 4</span><span><b>独有（不计族）</b> 63</span>
+      <span><b>小处起笔</b> 10</span><span><b>自嘲</b> 8</span><span><b>不收的收尾</b> 8</span><span><b>金句断语</b> 10</span><span><b>排比/三段</b> 6</span><span><b>分类拆解</b> 3</span><span><b>反转揭底</b> 6</span><span><b>换层级</b> 6</span><span><b>古今对照</b> 4</span><span><b>预设驳论</b> 6</span><span><b>数据压舱</b> 4</span><span><b>正经夸张</b> 10</span><span><b>比喻</b> 6</span><span><b>冷笔白描</b> 13</span><span><b>命名</b> 5</span><span><b>典型画像</b> 8</span><span><b>号召落点</b> 2</span><span><b>回环呼应</b> 4</span><span><b>按语</b> 10</span><span><b>独有（不计族）</b> 63</span>
     </div>
     <ul class="chain">
-      <li>引擎里的原子总量 → <b>192 个</b>（17 个引擎）</li>
-      <li>已标族、汇入总库 → <b>192 个：19 族 + 63 个独有</b>（17 个引擎 + 按语族）</li>
+      <li>17 个引擎合计 <b>182 个</b>；加上按语·评点 10 个，总库 <b>192 个</b></li>
+      <li>已标族、汇入总库 → <b>192 个：19 族 + 63 个独有</b>（17 个引擎 + 按语·评点）</li>
     </ul>
     <p style="margin-top:20px">人读的汇总页是 <code>atoms/LIBRARY.md</code>，机器读的是 <code>atoms/index.json</code>。两边对不对得上不靠自觉：<code>lint_skill.py</code> 的 A1–A3 三条检查，族标签缺一行、与索引不一致、索引里有而原子文件里找不到，都会报错。</p>
-    <p style="color:var(--ink2);font-size:14.5px">「独有」不是一个族，是<b>47 个只在单一引擎出现的动作</b>——金庸的动作分镜、张爱玲的色彩点睛、李娟的天真视角都在这里。它们是总库的下一批候选：再有两个引擎用到同一个动作，就该给它一个族名。</p>
+    <p style="color:var(--ink2);font-size:14.5px">「独有」不是一个族，是<b>63 个只在单一引擎出现的动作</b>——金庸的动作分镜、张爱玲的色彩点睛、李娟的天真视角都在这里。它们是总库的下一批候选：再有两个引擎用到同一个动作，就该给它一个族名。</p>
   </div>
 </section>
 
 <section class="s reveal" id="build">
-  <div class="no">风 六<b>造一个引擎</b></div>
+  <div class="no">风 六<h2>造一个引擎</h2></div>
   <div>
     <h3>引擎不是攒出来的，是造出来的。</h3>
     <ol class="steps">
@@ -502,12 +507,12 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
 </section>
 
 <section class="s reveal" id="use">
-  <div class="no">风 七<b>安装与使用</b></div>
+  <div class="no">风 七<h2>安装与使用</h2></div>
   <div>
     <p><code>SKILL.md</code> + frontmatter 是通用格式。以 OpenClaw 为例：</p>
 <pre><button class="copy">COPY</button><span class="k">git</span> clone https://github.com/Greatbeing/writing-engines.git
 <span class="c"># 17 个引擎目录各自自包含，按需拷，也可以全拷</span>
-<span class="k">cp</span> -r writing-engines/*-writing ~/.openclaw/workspace/skills/</pre>
+<span class="k">cp</span> -r writing-engines/engines/*-writing ~/.openclaw/workspace/skills/</pre>
     <p>Claude Code 或其它支持 <code>SKILL.md</code> 的宿主：把引擎目录放进对应的 skills 路径即可。目录自包含，无代码依赖。</p>
     <p>一句话需求进，一篇文章出。写完可以自检：</p>
 <pre><button class="copy">COPY</button><span class="c"># 按引擎给一篇文章打 AI 味分</span>
@@ -520,7 +525,7 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
 </section>
 
 <section class="s reveal">
-  <div class="no">风 八<b>评测</b></div>
+  <div class="no">风 八<h2>评测</h2></div>
   <div>
     <p>评测流程已就位：盲评、按引擎打分、回归测试。但第一轮<b>还没跑</b>——首轮只排 3 个成熟引擎（三联体／官方体／特稿），其余 14 个尚未参评，所以现在没有任何「用了比不用好多少」的数字。</p>
     <div class="tbd">
@@ -528,14 +533,13 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
       <div><div class="v">17</div><div class="l">条 checker 回归断言</div></div>
       <div><div class="v">10</div><div class="l">项收录检查</div></div>
     </div>
-    <p>现在能看的是<a href="../compare/">同题四体</a>：5 道题、每题 4 版并排（裸模型 + 3 个引擎），同一份素材，唯一的变量是加载哪个引擎。<b>它说明差别存在，不说明差别显著</b>——显著性要等盲评。</p>
+    <p>现在能看的是<a href="../compare/">同题四体</a>：8 道题、每题 3–4 版并排（裸模型 + 2–3 个引擎，t13 为 4 个引擎），同一份素材，唯一的变量是加载哪个引擎。<b>它说明差别存在，不说明差别显著</b>——显著性要等盲评。</p>
     <p style="color:var(--ink2);font-size:14.5px">数字出来之前，这里不写形容词。结果会更新在 <a href="https://github.com/Greatbeing/writing-engines/blob/master/eval/RESULTS.md">eval/RESULTS.md</a>。</p>
   </div>
 </section>
 
 <footer>
   <div class="sign"><svg viewBox="0 0 96 56" width="48" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG</div>
-  <div>引擎代码与文档按 <a href="https://github.com/Greatbeing/writing-engines/blob/master/LICENSE">LICENSE</a> 授权；语料版权归原作者，详见 <a href="https://github.com/Greatbeing/writing-engines/blob/master/NOTICE.md">NOTICE.md</a>。</div>
 <a class="ensite" href="https://greatbeing.github.io/caifeng-en/" style="margin-left:auto;border:0;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ink2)">English site ↗</a></footer>
 
 </main>
@@ -543,6 +547,11 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}nav .snav 
 document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
   const t=b.parentElement.innerText.replace(/^COPY\n?/,'').replace(/^#.*\n/gm,'');
   navigator.clipboard.writeText(t.trim());b.textContent='COPIED';setTimeout(()=>b.textContent='COPY',1400)});
+/* 夜读：与其余页面共用 cf-read 偏好 */
+(()=>{const b=document.body,k='cf-read',n=document.getElementById('night');
+  try{const s=JSON.parse(localStorage.getItem(k)||'{}');if(s.night)b.classList.add('night');
+    if(n)n.onclick=()=>{const v=b.classList.toggle('night'),s2=JSON.parse(localStorage.getItem(k)||'{}');
+      s2.night=v;localStorage.setItem(k,JSON.stringify(s2))}}catch(e){}})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 

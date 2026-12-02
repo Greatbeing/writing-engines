@@ -7,10 +7,18 @@
 <div class="links"><a href="{ZH}daily/">Marking desk (Chinese) ↗</a><a href="{ZH}daily/gems.html">Sentences and lessons (Chinese) ↗</a></div></div></section>
 <section class="tool"><div class="k">02 · MACHINE</div><div>
 <h2>AI-flavor checker</h2><p>Scans for stock phrases, aphorism tone, stacked parallelism and internet slang, and scores each piece against its own engine&rsquo;s standard. The score is a threshold, not a verdict: passing only means no obvious machine flavor. Whether it is good still takes a human reader.</p>
-<span class="st">v0.2 · 16 calibrations</span>
+<span class="st">v0.2 · 17 calibrations</span>
 <div class="links"><a href="{GH}/blob/master/tools/ai-flavor-checker.py">Source ↗</a></div></div></section>
 <section class="tool"><div class="k">03 · HUMAN</div><div>
 <h2>Blind review</h2><p>For the same prompt, the engine version and the bare-model version are shuffled and handed to graders who are not told which is which, two graders per prompt. Win rates are judged with Wilson intervals; with too few samples, no conclusion is drawn.</p>
 <span class="st">Design and results in Chinese</span>
 <div class="links"><a href="{GH}/blob/master/eval/DESIGN.md">Design (Chinese) ↗</a><a href="{GH}/blob/master/eval/RESULTS.md">Results (Chinese) ↗</a></div></div></section>
+<section class="tool"><div class="k">04 · BUILD AN ENGINE</div><div>
+<h2>Style distillation</h2><p>Give it a dozen or so pieces by the same author and it drafts an engine: counts sentence lengths and punctuation, extracts atoms piece by piece, merges them across pieces, picks the countable fingerprints, and writes to the contract. How many pieces an atom appears in is counted by code, not reported by the model; an atom seen in only one piece is marked &ldquo;single-source, unverified&rdquo; and set aside. It does not write red lines&mdash;those are left to someone who knows the genre.</p>
+<span class="st">v0.1 · one existing engine back-tested each week</span>
+<div class="links"><a href="{GH}/blob/master/tools/distill.py">Source ↗</a><a href="{GH}/blob/master/CONTRIBUTING.md">How to submit ↗</a></div></div></section>
+<section class="tool"><div class="k">05 · DISSECT A STYLE</div><div>
+<h2>Cangjie</h2><p>The no-code version: paste in three or more pieces by the same author, and it extracts the writing moves they actually make, each with textual evidence and an exercise. When you want to submit, it generates an engine draft to SPEC.</p>
+<span class="st live">Evidence checkable word by word</span>
+<div class="links"><a href="{ZH}cangjie/">Enter Cangjie (Chinese) ↗</a><a href="{GH}/blob/master/cangjie/SKILL.md">SKILL.md ↗</a></div></div></section>
 </main>

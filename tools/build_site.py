@@ -46,12 +46,14 @@ def counts():
         atoms = 0
     days = [p for p in (DOCS / "daily").glob("20*.html")]
     try:
-        fl = [a.get("family") for a in j]
+        items = j if isinstance(j, list) else (j.get("atoms") or j.get("items") or [])
+        fl = [a.get("family") for a in items]
+        notes = sum(1 for a in items if a.get("engine") == "anyu")
         fams, uniq = len(set(fl) - {"独有"}), fl.count("独有")
     except Exception:
-        fams = uniq = 0
+        fams = uniq = notes = 0
     return dict(engines=len(engines), lectures=len(lectures), arts=len(arts), atoms=atoms, days=len(days),
-                fams=fams, uniq=uniq)
+                fams=fams, uniq=uniq, notes=notes, engatoms=atoms - notes)
 
 
 CSS = """
@@ -210,7 +212,7 @@ def home(c):
          "每一种文风背后，都有一套作者没说出口的规则。把它拆成可操作的原子，再装配成能直接用的引擎。",
          f"{c['engines']} 个引擎 · {c['atoms']} 个原子 · {c['arts']} 篇范文"),
         (1, "贰", "写作讲义", "教法", "lecture/",
-         "原子不是给机器背的。一讲一个手法：先看原文怎么做，再拆开为什么管用，最后自己动手写一遍。",
+         "原子不是给机器背的。一讲一个手法：先看原文怎么做，再拆开看为什么管用，最后自己动手写一遍。",
          f"{c['lectures']} 讲"),
         (2, "叁", "写作评测", "验法", "eval/",
          "写得好不好，不靠自夸。每天一篇，机检打回、评审逐条核对、改一句给你看——引擎和讲义管不管用，在这里见分晓。",
@@ -248,7 +250,7 @@ def eval_page(c):
 <div class="links"><a href="../daily/">进入批改台 →</a><a href="../daily/gems.html">句库与经验 →</a></div></div></section>
 <section class="tool"><div class="k">02 · 机器</div><div>
 <h2>AI 腔检查器</h2><p>扫描套话、金句腔、排比堆砌、网感词，按引擎各自的口径打分。分数是门槛，不是评价：过了只说明没有明显的机器味，好不好还得人看。</p>
-<span class="st">v0.2 · 16 档口径</span>
+<span class="st">v0.2 · 17 档口径</span>
 <div class="links"><a href="{GH}/blob/master/tools/ai-flavor-checker.py">源码 ↗</a></div></div></section>
 <section class="tool"><div class="k">03 · 人</div><div>
 <h2>盲评</h2><p>同一道题，引擎版与裸模型版打乱顺序交给评分者，不告诉谁是谁，每题两人。胜率用 Wilson 区间判定，样本不够就不下结论。</p>
@@ -296,11 +298,16 @@ def unify_nav(t):
     sub += ('<span class="sep" aria-hidden="true"></span>'
             '<a href="../atoms/">原子库</a><a href="../articles/">范文</a><a href="../compare/">同题四体</a>')
     new = (f'<nav><div class="wrap"><a class="brand" href="../">{ba.LOGO.format(w=26)}采风</a>'
-           f'{ba.site_nav("../")}</div></nav><div class="subnav"><div class="wrap">{sub}</div></div>')
+           f'{ba.site_nav("../")}<div class="tools"><button id="night">夜读</button></div></div></nav>'
+           f'<div class="subnav"><div class="wrap">{sub}</div></div>')
     t = re.sub(r"<nav>.*?</nav>", new, t, count=1, flags=re.S)
-    css = ("nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em}"
+    css = ("nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}"
            "nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}"
            "nav .snav a:hover{color:var(--zhu)}nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}"
+           "nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}"
+           "nav .tools button{border:1px solid var(--rule);background:none;color:inherit;"
+           "font:13px var(--sans);padding:3px 10px;cursor:pointer}"
+           "nav .tools button:hover{border-color:var(--zhu);color:var(--zhu)}"
            ".subnav{border-bottom:1px solid var(--rule)}.subnav .wrap{display:flex;gap:24px;flex-wrap:wrap;"
            "font-size:13px;color:var(--ink2);letter-spacing:.1em;padding-top:10px;padding-bottom:10px}"
            ".subnav a{border:0}.subnav a:hover{color:var(--zhu)}"
@@ -331,7 +338,10 @@ def main():
         (ROOT / "tools/templates/engines.html").read_text(encoding="utf-8")
             .replace("{N_ENGINES}", str(c["engines"]))
             .replace("{N_ATOMS}", str(c["atoms"]))
-            .replace("{N_FAMS}", str(c["fams"])), encoding="utf-8")
+            .replace("{N_FAMS}", str(c["fams"]))
+            .replace("{N_UNIQ}", str(c["uniq"]))
+            .replace("{N_ENGATOMS}", str(c["engatoms"]))
+            .replace("{N_NOTES}", str(c["notes"])), encoding="utf-8")
     if True:
         patch_engines()
         e = DOCS / "engines/index.html"

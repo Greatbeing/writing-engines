@@ -112,7 +112,7 @@ def main():
         content = (f'<article class="lec"><div class="sub">采风 · 写作讲义</div>'
                    f"<h1>{html.escape(title)}</h1><hr class=\"rule\">"
                    f'<div class="body">{body}</div></article>{pager}')
-        (OUT / f"{slug}.html").write_text(page(title + " · 采风写作讲义", content + f"<style>{CSS}</style>", "../"), encoding="utf-8")
+        (OUT / f"{slug}.html").write_text(page(title + " · 写作讲义", content + f"<style>{CSS}</style>", "../"), encoding="utf-8")
         one = re.search(r"^>\s*\*\*(.+?)\*\*", body_md_of(f), re.M)
         items.append((slug, title, (one.group(1) if one else "").strip()))
         print(f"  lecture/{slug}.html  {title}")
@@ -150,7 +150,7 @@ def main():
     _head = ba.ENTER_HEAD  # 只有目录页的 slogan 用毛笔字，加完即还原
     ba.ENTER_HEAD = _head + ('<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng'
                             '&display=swap" rel="stylesheet">')
-    (OUT / "index.html").write_text(page("写作讲义 · 采风", idx, "../"), encoding="utf-8")
+    (OUT / "index.html").write_text(page("写作讲义", idx, "../"), encoding="utf-8")
     ba.ENTER_HEAD = _head
     print(f"built {len(items)} lecture(s) + index")
 
