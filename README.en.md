@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.svg" width="220" alt="Caifeng">
+  <img src="docs/logo.svg" width="300" alt="Caifeng">
 </p>
 
 <h1 align="center">Caifeng · 采风</h1>
@@ -8,6 +8,10 @@
 <sub>采其风，得其法，自成一体。</sub></p>
 
 <p align="center">Behind every style is a set of rules nobody wrote down. We collect them and build engines out of them.</p>
+
+<p align="center"><b>Seventeen voices, installed in your AI.</b><br>
+Lu Xun's coldness, Eileen Chang's bite, Wang Zengqi's plainness, Wang Xiaobo's wryness —<br>
+all broken into executable parts: one line in, one finished piece out.</p>
 
 <p align="center">
   <a href="https://greatbeing.github.io/caifeng-en/">Website</a> ·

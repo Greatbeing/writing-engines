@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.svg" width="180" alt="采风">
+  <img src="docs/logo.svg" width="300" alt="采风">
 </p>
 
 <h1 align="center">采风 · Caifeng</h1>
@@ -7,7 +7,9 @@
 <p align="center"><b>采其风，得其法，自成一体。</b><br>
 <sub>Collect the style. Learn the method. Find your own.</sub></p>
 
-<p align="center">把名家的写法拆到「可以执行」的颗粒度，再装回成一台能写新文章的机器。</p>
+<p align="center"><b>17 种笔法，装进你的 AI。</b><br>
+鲁迅的冷、张爱玲的狠、汪曾祺的淡、王小波的贫——<br>
+都拆成了可执行的零件：给一句话，出一篇稿。</p>
 
 <p align="center">
   <a href="https://greatbeing.github.io/writing-engines/">官网</a> ·
@@ -51,7 +53,7 @@
 只有原子没有指纹，是无法自检的范文集；只有指纹没有原子，只能判卷不能写作；
 只剩红线，那就是提示词模板，绕一圈回到原点。
 
-## 17 种文风，装进你的 AI
+## 17 个引擎
 
 **个人笔法**——[鲁迅](engines/luxun-writing/SKILL.md) · [王小波](engines/wangxiaobo-writing/SKILL.md) ·
 [张爱玲](engines/zhangailing-writing/SKILL.md) · [李娟](engines/lijuan-writing/SKILL.md) ·
