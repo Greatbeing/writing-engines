@@ -71,29 +71,37 @@ but to let you write the passage only you could write.
 
 ## Engines
 
-| Engine | Genre | Distilled from | Atoms | Status |
-|---|---|---|---|---|
-| [`sanlian-writing`](sanlian-writing/SKILL.md) | Lived-in city observation (Sanlian Life Lab style, 三联生活实验室体) | 11 pieces (2024–2026) | 21 | Ready |
-| [`zhexuan-writing`](zhexuan-writing/SKILL.md) | Official commentary (Zhejiang Propaganda style, 浙江宣传体) | 10 pieces (analysis stored, originals not) | 12 | Ready |
-| [`feature-writing`](feature-writing/SKILL.md) | Profile features (*Renwu* magazine style, 《人物》杂志体) | 10 pieces (2020–2023) | 10 | Ready |
-| [`gongwen-writing`](gongwen-writing/SKILL.md) | Government official documents (GB/T 9704-2012, 15 statutory types, 公文) | 9 document-type templates | 9 | Ready |
-| [`sushi-writing`](sushi-writing/SKILL.md) | Su Shi-style vernacular essays (short prose and letters, 苏轼体) | 13 pieces (public domain) | 10 | Trial |
-| [`luxun-writing`](luxun-writing/SKILL.md) | Lu Xun-style essay (鲁迅体杂文) | 14 pieces (public domain) | 10 | Trial |
-| [`wangxiaobo-writing`](wangxiaobo-writing/SKILL.md) | Wang Xiaobo-style humorous argument (王小波体) | Analysis only (originals not stored) | 10 | Trial |
-| [`zhangailing-writing`](zhangailing-writing/SKILL.md) | Eileen Chang-style prose and fictional description (张爱玲体) | Analysis only (originals not stored) | 10 | Trial |
-| [`lijuan-writing`](lijuan-writing/SKILL.md) | Li Juan-style plain-sketch prose (李娟体) | Analysis only (originals not stored) | 10 | Trial |
-| [`yuhua-writing`](yuhua-writing/SKILL.md) | Yu Hua-style detached narration (余华体) | Analysis only (originals not stored) | 10 | Trial |
-| [`standup-writing`](standup-writing/SKILL.md) | Chinese stand-up comedy scripts (脱口秀稿) | Analysis only (originals not stored) | 10 | Trial |
-| [`versailles-writing`](versailles-writing/SKILL.md) | "Versailles" humblebrag (internet genre, 凡尔赛体) | Sentence-pattern analysis (no user posts collected) | 10 | Trial |
-| [`guanfang-writing`](guanfang-writing/SKILL.md) | *People's Daily* commentary (人民日报评论体) | Analysis only (originals not stored) | 10 | Trial |
-| [`wangzengqi-writing`](wangzengqi-writing/SKILL.md) | Wang Zengqi-style prose (汪曾祺体) | Analysis only (originals not stored) | 10 | Trial |
-| [`jinyong-writing`](jinyong-writing/SKILL.md) | Jin Yong-style wuxia narrative (金庸体) | Analysis only (originals not stored) | 10 | Trial |
-| [`acheng-writing`](acheng-writing/SKILL.md) | Ah Cheng-style plain-sketch narrative (阿城体) | Analysis only (originals not stored) | 10 | Trial |
-| [`mao-writing`](mao-writing/SKILL.md) | Mao Zedong-style argumentative prose (毛泽东文章体) | Analysis only (originals not stored) | 10 | Trial |
+**Four ready** — they pass the contract, pass assertions, and have complete output plus real-world feedback:
 
-There are two tiers: **4 ready** (lived-in / official / feature / official documents — they pass the
-contract, pass assertions, have complete output and real-world feedback) + **13 trial** (all seven
-sections in place, assertions runnable, but few samples and little feedback so far).
+| Engine | Genre | Distilled from | Atoms |
+|---|---|---|---|
+| [`sanlian-writing`](sanlian-writing/SKILL.md) | Lived-in city observation (Sanlian Life Lab style, 三联生活实验室体) | 11 pieces (2024–2026) | 21 |
+| [`zhexuan-writing`](zhexuan-writing/SKILL.md) | Official commentary (Zhejiang Propaganda style, 浙江宣传体) | Analysis only | 12 |
+| [`feature-writing`](feature-writing/SKILL.md) | Profile features (*Renwu* magazine style, 《人物》杂志体) | 10 pieces (2020–2023) | 10 |
+| [`gongwen-writing`](gongwen-writing/SKILL.md) | Government official documents (GB/T 9704-2012, 15 statutory types, 公文) | 9 document-type templates | 9 |
+
+**Thirteen on trial** — all seven sections in place, assertions runnable, but few samples and little feedback so far:
+
+| Engine | Genre | Distilled from | Atoms |
+|---|---|---|---|
+| [`sushi-writing`](sushi-writing/SKILL.md) | Su Shi-style vernacular essays (short prose and letters, 苏轼体) | 13 pieces (public domain) | 10 |
+| [`luxun-writing`](luxun-writing/SKILL.md) | Lu Xun-style essay (鲁迅体杂文) | 14 pieces (public domain) | 10 |
+| [`mao-writing`](mao-writing/SKILL.md) | Mao Zedong-style argumentative prose (毛泽东文章体) | Analysis only | 10 |
+| [`guanfang-writing`](guanfang-writing/SKILL.md) | *People's Daily* commentary (人民日报评论体) | Analysis only | 10 |
+| [`jinyong-writing`](jinyong-writing/SKILL.md) | Jin Yong-style wuxia narrative (金庸体) | Analysis only | 10 |
+| [`acheng-writing`](acheng-writing/SKILL.md) | Ah Cheng-style plain-sketch narrative (阿城体) | Analysis only | 10 |
+| [`yuhua-writing`](yuhua-writing/SKILL.md) | Yu Hua-style detached narration (余华体) | Analysis only | 10 |
+| [`lijuan-writing`](lijuan-writing/SKILL.md) | Li Juan-style plain-sketch prose (李娟体) | Analysis only | 10 |
+| [`wangzengqi-writing`](wangzengqi-writing/SKILL.md) | Wang Zengqi-style prose (汪曾祺体) | Analysis only | 10 |
+| [`zhangailing-writing`](zhangailing-writing/SKILL.md) | Eileen Chang-style prose and fictional description (张爱玲体) | Analysis only | 10 |
+| [`wangxiaobo-writing`](wangxiaobo-writing/SKILL.md) | Wang Xiaobo-style humorous argument (王小波体) | Analysis only | 10 |
+| [`standup-writing`](standup-writing/SKILL.md) | Chinese stand-up comedy scripts (脱口秀稿) | Analysis only | 10 |
+| [`versailles-writing`](versailles-writing/SKILL.md) | "Versailles" humblebrag (internet genre, 凡尔赛体) | Sentence-pattern analysis | 10 |
+
+"Analysis only" = only the technique breakdown is stored, never the original text. Public-domain works
+(Su Shi, Lu Xun) may keep originals; everything still in copyright keeps bibliographic metadata and
+technique mappings only — see [`sources/INDEX.md`](sources/INDEX.md).
+
 "Ready / trial" is an internal review label, not a ceiling on ability; once the blind evaluation runs,
 this tiering will be replaced by win rates.
 

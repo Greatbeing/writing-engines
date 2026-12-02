@@ -74,33 +74,37 @@
 
 ## 引擎清单
 
-| 引擎 | 文体 | 语料 | 原子 | 状态 |
-|---|---|---|---|---|
-| [`sanlian-writing`](sanlian-writing/SKILL.md) | 活人感城市观察文（三联生活实验室体） | 11 篇（2024–2026） | 21 | 可用 |
-| [`zhexuan-writing`](zhexuan-writing/SKILL.md) | 官方时评（浙江宣传体） | 拆解结论 | 12 | 可用 |
-| [`feature-writing`](feature-writing/SKILL.md) | 人物特稿（《人物》杂志体） | 10 篇（2020–2023） | 10 | 可用 |
-| [`gongwen-writing`](gongwen-writing/SKILL.md) | 党政机关公文（GB/T 9704-2012，15 个法定文种） | 9 个文种模板 | 9 | 可用 |
-| [`sushi-writing`](sushi-writing/SKILL.md) | 苏轼白话体随笔（散文小品＋尺牍） | 13 篇（公版） | 10 | 试用 |
-| [`luxun-writing`](luxun-writing/SKILL.md) | 鲁迅体白话杂文 | 14 篇（公版） | 10 | 试用 |
-| [`wangxiaobo-writing`](wangxiaobo-writing/SKILL.md) | 王小波体幽默说理杂文 | 拆解结论 | 10 | 试用 |
-| [`zhangailing-writing`](zhangailing-writing/SKILL.md) | 张爱玲体散文与小说描写 | 拆解结论 | 10 | 试用 |
-| [`lijuan-writing`](lijuan-writing/SKILL.md) | 李娟体散文白描 | 拆解结论 | 10 | 试用 |
-| [`yuhua-writing`](yuhua-writing/SKILL.md) | 余华体冷静叙事 | 拆解结论 | 10 | 试用 |
-| [`standup-writing`](standup-writing/SKILL.md) | 中文脱口秀稿 | 拆解结论 | 10 | 试用 |
-| [`versailles-writing`](versailles-writing/SKILL.md) | 凡尔赛体（网络文体，明贬暗褒） | 句式拆解 | 10 | 试用 |
-| [`guanfang-writing`](guanfang-writing/SKILL.md) | 人民日报评论体 | 拆解结论 | 10 | 试用 |
-| [`wangzengqi-writing`](wangzengqi-writing/SKILL.md) | 汪曾祺体散文 | 拆解结论 | 10 | 试用 |
-| [`jinyong-writing`](jinyong-writing/SKILL.md) | 金庸体武侠叙事 | 拆解结论 | 10 | 试用 |
-| [`acheng-writing`](acheng-writing/SKILL.md) | 阿城体白描叙事 | 拆解结论 | 10 | 试用 |
-| [`mao-writing`](mao-writing/SKILL.md) | 毛泽东文章体说理 | 拆解结论 | 10 | 试用 |
+**四个可用**——过契约、过断言、有完整产出、有实战反馈：
+
+| 引擎 | 文体 | 语料 | 原子 |
+|---|---|---|---|
+| [`sanlian-writing`](sanlian-writing/SKILL.md) | 活人感城市观察文（三联生活实验室体） | 11 篇（2024–2026） | 21 |
+| [`zhexuan-writing`](zhexuan-writing/SKILL.md) | 官方时评（浙江宣传体） | 拆解结论 | 12 |
+| [`feature-writing`](feature-writing/SKILL.md) | 人物特稿（《人物》杂志体） | 10 篇（2020–2023） | 10 |
+| [`gongwen-writing`](gongwen-writing/SKILL.md) | 党政机关公文（GB/T 9704-2012，15 个法定文种） | 9 个文种模板 | 9 |
+
+**十三个试用**——七节齐备、断言可跑，但样本与反馈还少：
+
+| 引擎 | 文体 | 语料 | 原子 |
+|---|---|---|---|
+| [`sushi-writing`](sushi-writing/SKILL.md) | 苏轼白话体随笔（散文小品＋尺牍） | 13 篇（公版） | 10 |
+| [`luxun-writing`](luxun-writing/SKILL.md) | 鲁迅体白话杂文 | 14 篇（公版） | 10 |
+| [`mao-writing`](mao-writing/SKILL.md) | 毛泽东文章体说理 | 拆解结论 | 10 |
+| [`guanfang-writing`](guanfang-writing/SKILL.md) | 人民日报评论体 | 拆解结论 | 10 |
+| [`jinyong-writing`](jinyong-writing/SKILL.md) | 金庸体武侠叙事 | 拆解结论 | 10 |
+| [`acheng-writing`](acheng-writing/SKILL.md) | 阿城体白描叙事 | 拆解结论 | 10 |
+| [`yuhua-writing`](yuhua-writing/SKILL.md) | 余华体冷静叙事 | 拆解结论 | 10 |
+| [`lijuan-writing`](lijuan-writing/SKILL.md) | 李娟体散文白描 | 拆解结论 | 10 |
+| [`wangzengqi-writing`](wangzengqi-writing/SKILL.md) | 汪曾祺体散文 | 拆解结论 | 10 |
+| [`zhangailing-writing`](zhangailing-writing/SKILL.md) | 张爱玲体散文与小说描写 | 拆解结论 | 10 |
+| [`wangxiaobo-writing`](wangxiaobo-writing/SKILL.md) | 王小波体幽默说理杂文 | 拆解结论 | 10 |
+| [`standup-writing`](standup-writing/SKILL.md) | 中文脱口秀稿 | 拆解结论 | 10 |
+| [`versailles-writing`](versailles-writing/SKILL.md) | 凡尔赛体（网络文体，明贬暗褒） | 句式拆解 | 10 |
 
 「拆解结论」= 只入库技法拆解，不收原文；公版作品（苏轼、鲁迅）可存原文，其余受版权保护的
 只留篇目元数据与技法映射，见 [`sources/INDEX.md`](sources/INDEX.md)。
 
-结构分两层：**4 个可用**（活人感／官方体／特稿／公文——过契约、过断言、有完整产出、
-有实战反馈）＋ **13 个试用**（七节齐备、断言可跑，但样本与反馈还少）。
 「可用／试用」是内部评审口径，不是能力上限；盲评一跑完，这个分级会换成胜率数字。
-
 17 个引擎共享一套结构契约（[`SPEC.md`](SPEC.md)），每个都带 `test-prompts.json` 与
 可判定的断言——引擎不是「看着像」，是「可以被检查」。
 
