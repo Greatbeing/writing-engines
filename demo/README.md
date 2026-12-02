@@ -14,7 +14,7 @@
 ## 已做的那一件：同题四体
 
 这一页已经做完了，不是计划：`demo/t01`、`t05`、`t07`、`t09`、`t10` 五个题目目录，
-每题四版（裸模型 / 活人感 / 官方体 / 特稿），由 `tools/build_compare.py` 生成为
+每题四版（裸模型 / 三联体 / 官方体 / 特稿），由 `tools/build_compare.py` 生成为
 `docs/compare/` 的对照页。上线地址：
 
 → https://greatbeing.github.io/writing-engines/compare/

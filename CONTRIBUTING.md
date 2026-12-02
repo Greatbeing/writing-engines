@@ -98,7 +98,7 @@ python3 tools/distill.py ... --from merge
 - 改完之后 `python3 tools/ai-flavor-checker.py --selftest` 的输出
 
 没有测试的调参 PR 会被关闭——不是不信任，是这东西已经在自相矛盾上栽过一次
-（v0.1 惩罚了活人感引擎自己要求的引号访谈）。
+（v0.1 惩罚了三联体引擎自己要求的引号访谈）。
 
 ## 四、不接受的东西
 

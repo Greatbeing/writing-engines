@@ -31,7 +31,7 @@
 
 | 你说 | 它做 |
 |---|---|
-| 「写篇讲通勤的公众号文，别像 AI 写的」 | 活人感：先给一个 30 字微电影，再上观点 |
+| 「写篇讲通勤的公众号文，别像 AI 写的」 | 三联体：先给一个 30 字微电影，再上观点 |
 | 「把这篇温吞的评论改出锋芒」 | 鲁迅体：小处切入，一句断语收刀 |
 | 「写个会议通知，走国标版式」 | 公文：15 个法定文种，直接出 GB/T 9704 版式 |
 | 「给这篇报道加一句有立场的按语」 | 按语：先接住原文，再翻一次 |
@@ -59,7 +59,7 @@
 [阿城](engines/acheng-writing/SKILL.md) · [金庸](engines/jinyong-writing/SKILL.md) ·
 [苏轼](engines/sushi-writing/SKILL.md)
 
-**媒体文体**——[活人感城市观察](engines/sanlian-writing/SKILL.md) ·
+**媒体文体**——[三联体](engines/sanlian-writing/SKILL.md) ·
 [人物特稿](engines/feature-writing/SKILL.md) · [人民日报评论](engines/guanfang-writing/SKILL.md) ·
 [官方时评](engines/zhexuan-writing/SKILL.md)
 

@@ -97,4 +97,4 @@ python tools/ai_flavor_checker.py --engine sanlian-writing \
 
 不用问，直接用（MIT，含商用），注明来源即可：
 
-> 技法参考：Greatbeing/writing-engines《活人感写作引擎》
+> 技法参考：Greatbeing/writing-engines《三联体写作引擎》

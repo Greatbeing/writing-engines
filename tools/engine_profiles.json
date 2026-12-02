@@ -3,9 +3,9 @@
   "default_profile": "generic",
   "_readme": [
     "penalty / reward 是 0.0-3.0 的乘数，乘在 ai-flavor-checker.py 的原始分项上。",
-    "把某个 penalty 设成 0.0 = 该文体里这个装置不算罪（例如活人感里的「不是A而是B」）。",
+    "把某个 penalty 设成 0.0 = 该文体里这个装置不算罪（例如三联体里的「不是A而是B」）。",
     "把某个 reward 设成 0.0 = 该文体不给这项加分（例如特稿不奖励口语词）。",
-    "pass_below 是各引擎自己的及格线。官方体自带书面腔，门槛必须比活人感宽，",
+    "pass_below 是各引擎自己的及格线。官方体自带书面腔，门槛必须比三联体宽，",
     "否则 feature-writing 红线第 6 条那种「总分≤30 才算过」的硬门槛会惩罚整个文体。",
     "改动这份文件后请跑：python3 tools/ai-flavor-checker.py --selftest"
   ],
@@ -29,7 +29,7 @@
       }
     },
     "sanlian-writing": {
-      "label": "活人感叙事（三联生活实验室体）",
+      "label": "三联体（三联生活实验室体）",
       "pass_below": 30,
       "_note": "引号访谈与「不是A而是B」是厂牌签名装置，必须奖励/豁免，不能扣分。",
       "penalty": {

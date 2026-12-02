@@ -15,7 +15,7 @@ from build_articles import page  # 复用文章页的外壳、配色与夜读
 OUT = ROOT / "docs" / "compare"
 VERSIONS = [  # 文件名, 标签, 副标, 是否引擎
     ("baseline.md",    "裸模型",   "不加载任何引擎", False),
-    ("sanlian.md", "城市之风", "活人感 · sanlian-writing", True),
+    ("sanlian.md", "城市之风", "三联体 · sanlian-writing", True),
     ("zhexuan.md",    "庙堂之风", "官方体 · zhexuan-writing", True),
     ("feature.md",     "人间之风", "特稿 · feature-writing", True),
     ("luxun.md",       "议论之风", "鲁迅体 · luxun-writing", True),

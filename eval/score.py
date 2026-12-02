@@ -36,7 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ENGINES = ["baseline", "sanlian-writing", "zhexuan-writing", "feature-writing"]
 LABELS = ["A", "B", "C", "D"]
-SHORT = {"baseline": "baseline", "sanlian-writing": "活人感",
+SHORT = {"baseline": "baseline", "sanlian-writing": "三联体",
          "zhexuan-writing": "官方体", "feature-writing": "特稿"}
 BORDA = {0: 4, 1: 3, 2: 2, 3: 1}   # 第 1 名 4 分，第 4 名 1 分
 
@@ -371,7 +371,7 @@ def render(res, resolved):
 # ---------------------------------------------------------------- 自检
 def selftest():
     """用可控假数据验证算术。三件事：胜率算对、ρ 算对、短板判读生效。"""
-    # 场景：活人感总是第 1，官方体第 2，特稿第 3，baseline 第 4
+    # 场景：三联体总是第 1，官方体第 2，特稿第 3，baseline 第 4
     key = {t: {"A": "sanlian-writing", "B": "zhexuan-writing",
                "C": "feature-writing", "D": "baseline"} for t in ("t01", "t02")}
     rows = [{"topic": t, "rater": "R1", "order": ["A", "B", "C", "D"], "note": ""}
@@ -404,7 +404,7 @@ def selftest():
     v = verdict({"sanlian-writing": rate_stat(18, 20),
                  "zhexuan-writing": rate_stat(2, 20),
                  "feature-writing": rate_stat(16, 20)},
-                {"活人感/官方体": sep_stat(16, 20)}, 0.6)
+                {"三联体/官方体": sep_stat(16, 20)}, 0.6)
     if "短板" not in v:
         print("[fail] 短板判读未触发（有引擎显著落后却给了整体通过的结论）")
         ok = False
@@ -430,7 +430,7 @@ def selftest():
         ok = False
 
     # H2：13/20（65%）区间跨 50%，不能算可区分
-    v_h2 = verdict({}, {"活人感/官方体": sep_stat(13, 20)}, 0.6)
+    v_h2 = verdict({}, {"三联体/官方体": sep_stat(13, 20)}, 0.6)
     if "H2 失败" not in v_h2:
         print(f"[fail] 65% 的引擎间差异被判成可区分了。输出：\n{v_h2}")
         ok = False

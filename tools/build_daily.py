@@ -36,7 +36,7 @@ ENGINE_CN = {
     "wangxiaobo-writing": "王小波体", "zhangailing-writing": "张爱玲体", "lijuan-writing": "李娟体",
     "yuhua-writing": "余华体", "standup-writing": "脱口秀体", "rmrb-writing": "人民日报体",
     "wangzengqi-writing": "汪曾祺体", "jinyong-writing": "金庸体", "mao-writing": "毛泽东体",
-    "human-voice-writing": "活人感体", "guanfang-writing": "官方体", "feature-writing": "特稿体",
+    "guanfang-writing": "官方体", "feature-writing": "特稿体",
     "gongwen-writing": "公文体", "zhexuan-writing": "哲选体",
 }
 

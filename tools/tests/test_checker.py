@@ -51,7 +51,7 @@ AI_LIKE = (
     "我们需要重新审视个体与系统之间的关系，从而在更高层面上实现对齐与赋能。"
 )
 
-# 引号访谈密集 + 不是A而是B 的活人感典型段落，用来验证「不能惩罚自家装置」
+# 引号访谈密集 + 不是A而是B 的三联体典型段落，用来验证「不能惩罚自家装置」
 HUMAN_VOICE_DEVICES = (
     "「我一个月工资七千，房租两千八。」沪漂零零后响响说，"
     "「剩下的钱，全花在让自己看起来不像打工人上。」"
@@ -78,13 +78,13 @@ class TestEngineAwareness(unittest.TestCase):
     """同一段文本，不同引擎应当给出不同的分。v0.1 在这里必然失败。"""
 
     def test_quote_and_formula_not_penalised_for_human_voice(self):
-        """活人感的引号访谈 + 不是A而是B，不能成为扣分项。"""
+        """三联体的引号访谈 + 不是A而是B，不能成为扣分项。"""
         hv = aifc.score_text(HUMAN_VOICE_DEVICES, PROFILES["sanlian-writing"])
         gen = aifc.score_text(HUMAN_VOICE_DEVICES, PROFILES["generic"])
-        # 同一段话，活人感引擎的判定必须比通用引擎更宽松（或至少不更严）
+        # 同一段话，三联体引擎的判定必须比通用引擎更宽松（或至少不更严）
         self.assertLessEqual(
             hv["total"], gen["total"] + 1e-9,
-            f"活人感引擎反而更严：hv={hv['total']} generic={gen['total']}",
+            f"三联体引擎反而更严：hv={hv['total']} generic={gen['total']}",
         )
         self.assertTrue(
             hv["passed"],
@@ -92,13 +92,13 @@ class TestEngineAwareness(unittest.TestCase):
         )
 
     def test_formula_penalty_exempted_only_where_declared(self):
-        """formula 权重：活人感/官方体为 0，特稿/通用 > 0。"""
+        """formula 权重：三联体/官方体为 0，特稿/通用 > 0。"""
         self.assertEqual(PROFILES["sanlian-writing"]["penalty"]["formula"], 0.0)
         self.assertEqual(PROFILES["zhexuan-writing"]["penalty"]["formula"], 0.0)
         self.assertGreater(PROFILES["feature-writing"]["penalty"]["formula"], 0.0)
 
     def test_official_body_threshold_is_wider(self):
-        """官方体自带书面腔：门槛必须比活人感宽，否则整文体被误杀。"""
+        """官方体自带书面腔：门槛必须比三联体宽，否则整文体被误杀。"""
         self.assertGreater(
             PROFILES["zhexuan-writing"]["pass_below"],
             PROFILES["sanlian-writing"]["pass_below"],

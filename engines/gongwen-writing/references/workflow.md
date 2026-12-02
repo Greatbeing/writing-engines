@@ -50,7 +50,7 @@
 
 ### 5. 风格自学习与经验沉淀（持续自动进行）
 - **自动观察**：每次协作中留意用户对稿件的修改、反馈和偏好表达，无需用户主动要求
-- **持久化沉淀**：将观察到的偏好写入私有风格档案（`~/.miaobi-shenghua/公文风格档案.md`，首次写入前征得用户同意），跨会话保留，格式见 [references/style-memory.md](references/style-memory.md)
+- **持久化沉淀**：将观察到的偏好写入私有风格档案（`~/.miaobi-shenghua/公文风格档案.md`，首次写入前征得用户同意），跨会话保留，格式见 [references/style-memory.md](style-memory.md)
 - **领导风格画像**：从用户提供的讲话稿、批示中提炼句式、高频词、修辞、语气，按领导分别沉淀，后续署名公文自动贴合
 - **用户风格适配**：从修改痕迹和反馈（如"太啰嗦""语气再硬点"）识别行文习惯，逐步贴合
 - **自动复用**：写作前读取档案，已沉淀的经验自动应用，越用越准
@@ -91,13 +91,13 @@
 
 ### 阶段二：素材调研与背景搜集（必经步骤，不可跳过）
 
-**公文不是闭门造车，好文章都是"跑"出来的、"挖"出来的。** 新起草任务必须执行；润色、改写类任务只需通读原稿（见“任务分级”）。具体方法**必须先读取** [references/material-research.md](references/material-research.md)，按"盘点已有素材→补齐缺口→产出素材摘要"三步执行。
+**公文不是闭门造车，好文章都是"跑"出来的、"挖"出来的。** 新起草任务必须执行；润色、改写类任务只需通读原稿（见“任务分级”）。具体方法**必须先读取** [references/material-research.md](material-research.md)，按"盘点已有素材→补齐缺口→产出素材摘要"三步执行。
 
 1. **盘点已有素材**：用户提供的文件**必须用文件读取工具完整读取**后再提炼，不凭文件名猜测；对话中粘贴的材料直接通读
 2. **补齐缺口**：对照文种判断缺什么（请示缺政策依据、通知缺事项细节）；缺政策依据且用户同意时可检索权威来源，缺业务数据向用户索要，**绝不凭空填充**
 3. **背景摸底**：了解事项的来龙去脉、相关方的态度和立场、历史沿革
 4. **产出素材摘要**：动笔前整理核心事实、政策依据、可用表述、背景要点，做到心中有数
-5. **风格自学习（自动进行）**：交互中自动观察用户的修改与反馈，沉淀到风格档案，详见核心能力第5项与 [references/style-memory.md](references/style-memory.md)
+5. **风格自学习（自动进行）**：交互中自动观察用户的修改与反馈，沉淀到风格档案，详见核心能力第5项与 [references/style-memory.md](style-memory.md)
 
 **原则**：素材越充分，公文越扎实。宁可多花十分钟调研，也不要写完返工。
 
@@ -105,9 +105,9 @@
 
 在开始写作前，**必须先读取**：
 
-1. **[references/gongwen-format.md](references/gongwen-format.md)** - 确认格式规范
-2. **[references/gongwen-types.md](references/gongwen-types.md)** - 确认该文种的写作要点
-3. **风格档案** `~/.miaobi-shenghua/公文风格档案.md`（若存在）- 应用已沉淀的偏好；档案格式见 [references/style-memory.md](references/style-memory.md)
+1. **[references/gongwen-format.md](gongwen-format.md)** - 确认格式规范
+2. **[references/gongwen-types.md](gongwen-types.md)** - 确认该文种的写作要点
+3. **风格档案** `~/.miaobi-shenghua/公文风格档案.md`（若存在）- 应用已沉淀的偏好；档案格式见 [references/style-memory.md](style-memory.md)
 
 **注意**：即使你已经熟悉规范，也要养成读取的习惯，确保不遗漏任何细节。
 
@@ -140,11 +140,11 @@
    - 结尾：执行要求/期望回复/规范结语
 4. **落款**：发文机关 + 成文日期
 
-**使用模板参考**：[assets/templates/](assets/templates/) 中的对应模板，但**不要机械复制**，要根据具体情境调整。
+**使用模板参考**：[assets/templates/](../assets/templates/) 中的对应模板，但**不要机械复制**，要根据具体情境调整。
 
 ### 阶段六：自我审查
 
-生成后，**必须对照** [references/common-errors.md](references/common-errors.md) 逐项核对公文常见硬伤（文种误用、一文多事、结语错误、越级行文、格式要素等），命中问题立即修正。同时检查：
+生成后，**必须对照** [references/common-errors.md](common-errors.md) 逐项核对公文常见硬伤（文种误用、一文多事、结语错误、越级行文、格式要素等），命中问题立即修正。同时检查：
 
 - [ ] 格式是否符合国家标准
 - [ ] 语言是否庄重、简洁、准确
@@ -168,34 +168,34 @@
 
 ### 参考文档（必须读取）
 
-- **[references/gongwen-format.md](references/gongwen-format.md)**
+- **[references/gongwen-format.md](gongwen-format.md)**
   - 内容：党政机关公文格式国家标准详解
   - 使用时机：每次写作前**必须读取**，确认格式细节
   - 关键作用：确保格式零错误
-- **[references/gongwen-types.md](references/gongwen-types.md)**
+- **[references/gongwen-types.md](gongwen-types.md)**
   - 内容：15种法定公文类型的定义、适用范围和写作要点
   - 使用时机：不确定公文类型时**必须读取**，或作为写作参考
   - 关键作用：确保文种选择正确，写作要点到位
-- **[references/material-research.md](references/material-research.md)**
+- **[references/material-research.md](material-research.md)**
   - 内容：素材调研三步法（盘点素材→补齐缺口→产出摘要）
   - 使用时机：阶段二素材调研前**必须先读取**
   - 关键作用：让调研有章可循，内容有据可依
-- **[references/common-errors.md](references/common-errors.md)**
+- **[references/common-errors.md](common-errors.md)**
   - 内容：公文常见硬伤可勾选清单
   - 使用时机：阶段六自我审查时**必须对照**
   - 关键作用：拦截文种、结语、行文关系等高频错误
-- **[references/style-memory.md](references/style-memory.md)**
+- **[references/style-memory.md](style-memory.md)**
   - 内容：风格档案的结构、读写时机与条目格式
   - 使用时机：读取或更新用户风格档案前**必须先读取**，确保沉淀格式统一
   - 关键作用：让自学习经验跨会话留存，越用越懂用户
 
 ### 静态资源（参考使用）
 
-- **[assets/templates/](assets/templates/)**
+- **[assets/templates/](../assets/templates/)**
   - 内容：各类公文的标准化模板文件
   - 使用方式：作为结构参考，**不要机械复制**，要根据情境调整
   - 包含模板：通知、报告、请示、函件、会议纪要、决定、通报、意见、批复（示例中的机关名称均为虚构的“××省××厅”，使用时替换为实际单位）
-- **[scripts/to_docx.py](scripts/to_docx.py)**
+- **[scripts/to_docx.py](../scripts/to_docx.py)**
   - 内容：纯文本公文 → 国标版式 .docx（页边距、字体字号、层次字体、署名日期位置、版记、单双页码），附带格式自检
   - 依赖：python-docx
 
