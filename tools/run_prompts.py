@@ -32,7 +32,7 @@ def check(a,text,res):
     return None,a.get('note','')
 
 def run(engine):
-    d=ROOT/engine;tp=d/'test-prompts.json'
+    d=ROOT/'engines'/engine;tp=d/'test-prompts.json'
     if not tp.exists(): print(f'== {engine}: 无 test-prompts.json');return 0
     j=json.loads(tp.read_text(encoding='utf-8'))
     if isinstance(j,list): j={'prompts':j}
@@ -51,6 +51,6 @@ def run(engine):
 def main(argv=None):
     a=sys.argv[1:] if argv is None else argv
     if not a: print(__doc__);return 2
-    engines=[p.parent.name for p in sorted(ROOT.glob('*-writing/test-prompts.json'))] if a[0]=='--all' else a
+    engines=[p.parent.name for p in sorted(ROOT.glob('engines/*-writing/test-prompts.json'))] if a[0]=='--all' else a
     f=sum(run(e) for e in engines);print(f'\n失败断言 {f} 条');return 1 if f else 0
 if __name__=='__main__': sys.exit(main())

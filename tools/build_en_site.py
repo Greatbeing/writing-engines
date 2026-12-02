@@ -123,7 +123,7 @@ def home_en(c):
 <section class="enb"><h2>Install</h2><div>
 <p>Each engine is a self-contained <code>SKILL.md</code> directory with no code dependencies. Copy it into your host&rsquo;s skills path (OpenClaw, Claude Code, or any host that reads <code>SKILL.md</code>).</p>
 <pre>git clone {GH}.git
-cp -r writing-engines/luxun-writing ~/.openclaw/workspace/skills/</pre>
+cp -r writing-engines/engines/luxun-writing ~/.openclaw/workspace/skills/</pre>
 <p><a href="{GH_EN}">Read the English README on GitHub ↗</a></p></div></section>
 </main>"""
 
@@ -184,7 +184,7 @@ def build_en_engines(c):
 <p><code>SKILL.md</code> with frontmatter is a common format. With OpenClaw:</p>
 <pre>git clone {GH}.git
 # each engine directory is self-contained: copy one, or all
-cp -r writing-engines/*-writing ~/.openclaw/workspace/skills/</pre>
+cp -r writing-engines/engines/*-writing ~/.openclaw/workspace/skills/</pre>
 <p>For Claude Code or any other host that reads <code>SKILL.md</code>, put the engine directory in its skills path. After writing, you can check the result:</p>
 <pre># score a piece for AI flavor against one engine
 python tools/ai-flavor-checker.py article.md --engine sanlian-writing

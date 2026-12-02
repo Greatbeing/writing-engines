@@ -109,7 +109,7 @@ def check_pending():
     """统计语料里还挂着「待核 / 未逐字核对」的篇目，提醒人工处理。"""
     n_unverified = 0
     files = []
-    for f in (ROOT).glob("*-writing/references/sources.md"):
+    for f in (ROOT).glob("engines/*-writing/references/sources.md"):
         t = f.read_text(encoding="utf-8")
         if "未逐字核对" in t or "待核" in t:
             n_unverified += 1

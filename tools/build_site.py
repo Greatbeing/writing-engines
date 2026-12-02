@@ -36,7 +36,7 @@ def mark(only=None, w=120):
 
 
 def counts():
-    engines = sorted(p.parent.name for p in ROOT.glob("*-writing/SKILL.md"))
+    engines = sorted(p.parent.name for p in ROOT.glob("engines/*-writing/SKILL.md"))
     lectures = sorted((DOCS / "lecture").glob("[0-9][0-9].html"))
     arts = [p for p in (DOCS / "articles").glob("*.html") if p.name != "index.html" and p.stat().st_size > 2000]
     try:
@@ -329,6 +329,7 @@ def main():
     (DOCS / "engines").mkdir(exist_ok=True)
     (DOCS / "engines/index.html").write_text(
         (ROOT / "tools/templates/engines.html").read_text(encoding="utf-8")
+            .replace("{N_ENGINES}", str(c["engines"]))
             .replace("{N_ATOMS}", str(c["atoms"]))
             .replace("{N_FAMS}", str(c["fams"])), encoding="utf-8")
     if True:

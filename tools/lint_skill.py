@@ -185,7 +185,7 @@ def lint_engine(engine_dir, strict=False):
         # 三个合法的解析位置：引擎目录下、引擎的 references/ 下、仓库根下。
         # 最后一个是必须的——sources/INDEX.md 是全库共享的语料索引；
         # 中间那个是为了容忍正文里写简称（`case-studies.md` 指 references/case-studies.md）。
-        cands = [engine_dir / ref, engine_dir / "references" / ref, ROOT / ref]
+        cands = [engine_dir / ref, engine_dir / "references" / ref, ROOT / ref, ROOT / "engines" / ref]
         if not any(c.exists() for c in cands):
             issues.append(Issue("E11", "error", f"SKILL.md 引用的路径不存在：{ref}"))
     # 一个引擎没有完整产出示例，等于「只给了方法没给标准」——写出来的人无法自比。
@@ -272,7 +272,7 @@ def atom_family_lint():
             elif index[aid]["family"] != fam:
                 issues.append(Issue("A2", "error",
                                     f"{aid} 族「{fam}」≠ index.json「{index[aid]['family']}」"))
-    for f in sorted(ROOT.glob("*-writing/references/atom-ops.md")):
+    for f in sorted(ROOT.glob("engines/*-writing/references/atom-ops.md")):
         scan_ops(f, f.parts[-3].replace("-writing", ""))
     corpus = ROOT / "atoms" / "anyu.md"   # 不挂引擎的一族：按语（来自《念楼学短》评点）
     if corpus.exists():
@@ -308,11 +308,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     if args.all:
-        targets = [p.parent for p in sorted(ROOT.glob("*/SKILL.md"))]
+        targets = [p.parent for p in sorted(ROOT.glob("engines/*-writing/SKILL.md"))]
     elif args.repo:
         targets = []
     elif args.engines:
-        targets = [ROOT / e for e in args.engines]
+        targets = [ROOT / "engines" / e for e in args.engines]
     else:
         ap.print_help()
         return 2

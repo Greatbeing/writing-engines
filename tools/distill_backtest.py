@@ -28,14 +28,14 @@ REPORT = ROOT / "eval" / "distill-backtest.md"
 
 
 def human_atoms(engine):
-    t = (ROOT / engine / "references" / "atom-ops.md").read_text(encoding="utf-8")
+    t = (ROOT / "engines" / engine / "references" / "atom-ops.md").read_text(encoding="utf-8")
     return [re.sub(r"^[A-Z]?\d+[\.、]\s*", "", h).strip()
             for h in re.findall(r"^##\s+(.+)$", t, re.M)]
 
 
 def pick_next():
     done = set(re.findall(r"^### \S+ · (\S+-writing)", REPORT.read_text(encoding="utf-8"), re.M)) if REPORT.exists() else set()
-    engines = sorted(p.parent.name for p in ROOT.glob("*-writing/references/atom-ops.md")
+    engines = sorted(p.parent.name for p in ROOT.glob("engines/*-writing/references/atom-ops.md")
                      if len(list(p.parent.glob("examples/*.md"))) >= 3)
     todo = [e for e in engines if e not in done]
     return (todo or engines)[0]
@@ -49,7 +49,7 @@ def main(argv=None):
     engine = pick_next() if a.next or not a.engine else a.engine
     bt = "bt-" + engine
     print(f"回测 {engine}")
-    r = subprocess.run([sys.executable, str(HERE / "distill.py"), "--corpus", str(ROOT / engine / "examples"),
+    r = subprocess.run([sys.executable, str(HERE / "distill.py"), "--corpus", str(ROOT / "engines" / engine / "examples"),
                         "--engine", bt, "--label", engine], capture_output=True, text=True,
                        encoding="utf-8", errors="ignore")
     print(r.stdout[-1500:])
@@ -72,7 +72,7 @@ def main(argv=None):
     ok = sum(x["status"] == "交叉验证" for x in got)
 
     line = [f"\n### {dt.date.today()} · {engine}\n\n",
-            f"- 语料：自家 examples/（{len(list((ROOT / engine / 'examples').glob('*.md')))} 篇）\n",
+            f"- 语料：自家 examples/（{len(list((ROOT / 'engines' / engine / 'examples').glob('*.md')))} 篇）\n",
             f"- 工具抽出 {len(got)} 个（交叉验证 {ok}）；人工 {len(human)} 个\n",
             f"- **召回 {len(matched)}/{len(human)} = {recall:.0%}**\n",
             f"- 抽到：{'、'.join(matched) or '无'}\n",

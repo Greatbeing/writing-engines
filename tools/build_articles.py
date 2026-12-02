@@ -182,7 +182,7 @@ def page(title, body, rel, reader=False):
 def collect():
     arts = []
     for eng, (feng, kind, short) in ENGINES.items():
-        for k, f in enumerate(sorted((ROOT / eng / "examples").glob("*.md")), 1):
+        for k, f in enumerate(sorted((ROOT / "engines" / eng / "examples").glob("*.md")), 1):
             text = f.read_text(encoding="utf-8")
             # 有些稿子开头有一行 "> 示范稿…" 说明，标题不在第一行，
             # 所以用 MULTILINE 找第一个一级标题，而不是只看行首

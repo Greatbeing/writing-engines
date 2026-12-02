@@ -54,7 +54,7 @@
 ### 浙江宣传（10 篇，未入库）→ `zhexuan-writing`
 
 官方体引擎的语料不在本仓库，也不建议入库（政务文本的转载风险高于媒体文本）。
-`zhexuan-writing/references/case-studies.md` 保留的是**拆解结论**
+`engines/zhexuan-writing/references/case-studies.md` 保留的是**拆解结论**
 （原子链还原 + 爆款规律），不是原文。篇目在 SKILL.md 里点了名：
 《小镇做题家》《人民至上》《长征》两篇、《圣黛 CP》《大人感》《直播间孝子贤孙》等。
 
@@ -74,8 +74,8 @@
 
 ```bash
 # 仓库已 gitignore 这些路径，放进去不会被提交
-mkdir -p feature-writing/references/sources/local
-mkdir -p sanlian-writing/references/sources/local
+mkdir -p engines/feature-writing/references/sources/local
+mkdir -p engines/sanlian-writing/references/sources/local
 
 # 按 INDEX 的篇名自行取得 10 篇 + 11 篇，命名规范：
 #   媒体-YYYY-MM-DD-标题.txt
@@ -87,7 +87,7 @@ mkdir -p sanlian-writing/references/sources/local
 
 ```bash
 python tools/ai_flavor_checker.py --engine sanlian-writing \
-  sanlian-writing/references/sources/local/*.txt
+  engines/sanlian-writing/references/sources/local/*.txt
 ```
 
 预期：11 篇三联全部 < 30 分。这是 checker 的**最重要的校准断言**——
