@@ -1,18 +1,30 @@
 <p align="center">
-  <img src="docs/logo.svg" width="240" alt="Caifeng">
+  <img src="docs/logo.svg" width="220" alt="Caifeng">
 </p>
 
 <h1 align="center">Caifeng · 采风</h1>
 
-<p align="center">[简体中文](README.md) · English</p>
-
 <p align="center"><b>Collect the style. Learn the method. Find your own.</b><br>
 <sub>采其风，得其法，自成一体。</sub></p>
 
-<p align="center">Behind every style is a set of rules nobody wrote down. We collect them and build engines out of them.<br>
-<a href="https://greatbeing.github.io/writing-engines/en/">Website</a> · writing-engines</p>
+<p align="center">Behind every style is a set of rules nobody wrote down. We collect them and build engines out of them.</p>
+
+<p align="center">
+  <a href="https://greatbeing.github.io/caifeng-en/">Website</a> ·
+  <a href="README.md">简体中文</a> ·
+  English
+</p>
+
+<p align="center"><sub>17 writing engines · 192 atoms · 19 families · 63 unique</sub></p>
 
 > In one line: **a template makes you sound like it; an engine means you don't have to.**
+
+<p align="center">
+  <img src="assets/atoms-network.png" width="860" alt="Atom network: the outer ring is the styles, the inner ring is the shared technique families, and the threads are the same technique running through different styles">
+</p>
+
+<p align="center"><sub>The interactive figure on the site's atom library page: the outer ring is each style, the inner ring the shared technique families.<br>
+Threads are the same technique running through different styles; the 63 points with no thread are techniques each style keeps to itself.</sub></p>
 
 ---
 
@@ -88,7 +100,7 @@ this tiering will be replaced by win rates.
 All 17 engines share one structural contract ([`SPEC.md`](SPEC.md)), and each ships a `test-prompts.json`
 with decidable assertions — an engine isn't something that "looks right", it's something that "can be checked".
 
-## Atom library: 182 atoms (18 families + 63 unique)
+## Atom library: 192 atoms (19 families + 63 unique)
 
 Lay the atom tables of all 17 engines side by side and the overlap is higher than you'd expect: Lu Xun's
 "start from a small thing", Wang Zengqi's "open idly", stand-up's "observational hook", the official
@@ -96,15 +108,26 @@ style's "scene hook" — they are the same move. Hence a cross-engine atom libra
 ([`atoms/LIBRARY.md`](atoms/LIBRARY.md), machine-readable version
 [`atoms/index.json`](atoms/index.json)):
 
-- **182 atoms** across the engines (17 engines: lived-in 21, official 12, feature 10, official documents 9, 10 each for the rest)
-- Tagged and merged into the library: **182 — 18 families, plus 63 unique** (all 17 engines covered; the 19 atoms of `feature-writing` and `gongwen-writing` are included)
-- Families hold the **general definition**; engines hold the **variant differences**
+| | Count |
+|---|---|
+| Contributed by the 17 engines | 182 |
+| Contributed by the *anyu* family (attached to no engine; distilled from the 500-odd commentaries in *Nianlou Xueduan*) | 10 |
+| **Total** | **192** |
+
+Of those 192, **129 fall into 19 families** — the same move in different styles — and **63 are "unique"**:
+seen in one place only, with no counterpart found elsewhere. Families hold the **general definition**;
+engines hold the **variant differences**.
 
 In one line: **different authors = different combinations of the same atoms.** A style isn't a different
-set of parts; it's the same parts in another order and density. Each engine's atom files stay as they
-are, with one added line `**族**：X` (family: X); checks A1–A3 in `tools/lint_skill.py` verify that family
-tags match the index — a missing line, a mismatch, or an index entry with no atom file all raise errors.
-This isn't a documentation convention; it's an executable check.
+set of parts; it's the same parts in another order and density.
+
+Each engine's atom files stay as they are, with one added line `**族**：X` (family: X); checks A1–A3 in
+`tools/lint_skill.py` verify that family tags match the index — a missing line, a mismatch, or an index
+entry with no atom file all raise errors. This isn't a documentation convention; it's an executable check.
+
+> The *anyu* family is the exception: it serves no engine. It is the craft of "adding one line of your own
+> after someone else's text", for book reviews, commentary, editor's notes and notebooks. See
+> [`atoms/anyu.md`](atoms/anyu.md). The site shows it alongside the 17 engines, so the figure reads 18 in total.
 
 ## Teaching layer: from recognizing atoms to finding your own
 
@@ -122,23 +145,11 @@ The `SKILL.md` + frontmatter format is generic; OpenClaw is used as the example 
 
 ```bash
 git clone https://github.com/Greatbeing/writing-engines.git
-cp -r writing-engines/sanlian-writing \
-      writing-engines/zhexuan-writing \
-      writing-engines/feature-writing \
-      writing-engines/gongwen-writing \
-      writing-engines/sushi-writing \
-      writing-engines/luxun-writing \
-      writing-engines/wangxiaobo-writing \
-      writing-engines/zhangailing-writing \
-      writing-engines/lijuan-writing \
-      writing-engines/yuhua-writing \
-      writing-engines/standup-writing \
-      writing-engines/guanfang-writing \
-      writing-engines/wangzengqi-writing \
-      writing-engines/jinyong-writing \
-      writing-engines/mao-writing \
-      ~/.openclaw/workspace/skills/
+cp -r writing-engines/*-writing ~/.openclaw/workspace/skills/
 ```
+
+`*-writing` covers all 17 engines. To install Cangjie as well, add one line:
+`cp -r writing-engines/cangjie ~/.openclaw/workspace/skills/`.
 
 Claude Code or any other host that supports `SKILL.md`: put the engine directories in the matching
 skills path. Each directory is self-contained with no code dependencies — copy it in and it works.
@@ -156,7 +167,7 @@ One-line request in, one piece out. Each engine carries its own trigger phrases 
 | *People's Daily* commentary | Editorials / commentator articles / *People's* commentary, "raising the stance" of a piece | Official documents, essays, features, impersonating a *People's Daily* byline |
 | Lu Xun-style | Essays / short commentary / social criticism, sharpening a lukewarm opinion piece | Official commentary, relaxed essays, pastiche of Republican-era prose |
 
-The other 9 engines each carry trigger phrases and "not applicable" routing in the `description` of their
+The other 11 engines each carry trigger phrases and "not applicable" routing in the `description` of their
 `SKILL.md` (3–4 trigger branches, one not-applicable route). These rows aren't the full list — just the
 most common cases to start with.
 
@@ -247,18 +258,19 @@ Done:
 
 - [x] 17 engines (lived-in 21 atoms / official 12 / feature 10 / official documents 9 / 10 each for the rest)
 - [x] Engine contract `SPEC.md` + compliance checker (E1–E11 + A1–A3)
-- [x] Cross-engine atom library `atoms/`: 182 atoms (18 families + 63 unique), family tags guarded by lint
+- [x] Cross-engine atom library `atoms/`: 192 atoms (19 families + 63 unique), family tags guarded by lint
 - [x] checker v0.2 (per-engine scoring) + regression tests (18 assertions)
 - [x] Full checker calibration (21 originals as negative samples: "the original must clear its own engine's bar")
 - [x] Toolchain: `lint_skill` / `run_prompts` / `build_articles` / `build_compare` / `check_quotes`
 - [x] Same-prompt, four-style demo (5 prompts × 4 versions, `docs/compare/`) — a showcase, not an evaluation
+- [x] First piece of the teaching layer: [`learn/`](learn/README.md) — three learning tracks, 12 recognition exercises, 8 imitations,
+      4 combination exercises, diagnostic tool `tools/diagnose.py` (exercise evaluation and iteration data still to come)
+- [x] The site: engine pages, 22 lectures, an evaluation page, and the interactive atom network
 
 Not done:
 
-- [ ] **First round of `eval` blind evaluation** ← the only thing currently in progress (3 engines, not 17)
+- [ ] **First round of `eval` blind evaluation** ← the current focus (3 engines, not 17)
 - [ ] Extend blind evaluation to 17 engines (including cross-family comparison: how the same atom family behaves in different genres)
-- [x] First piece of the teaching layer: [`learn/`](learn/README.md) — three learning tracks, 12 recognition exercises, 8 imitations,
-      4 combination exercises, diagnostic tool `tools/diagnose.py` (exercise evaluation and iteration data still to come)
 - [ ] Source verification: quotations in the engines for in-copyright authors — Jin Yong, Yu Hua, Li Juan, Eileen Chang, Wang Xiaobo,
       Wang Zengqi, Mao's Selected Works and others — are all "not verified word for word"; `tools/check_quotes.py` can only catch fabrication within the material, not against the originals
 
