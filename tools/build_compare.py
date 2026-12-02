@@ -110,7 +110,7 @@ def build(tid, topic, folder):
     content = f"""<style>{CSS}</style>
 <section class="cmp"><h1>{html.escape(topic.get("title") or ("同题四体 · " + tid))}</h1>
 <p class="q">{html.escape(topic['prompt'])}</p>
-<details class="mat"><summary>四个版本拿到的同一份素材（合成，人物虚构）</summary><ul>{mats}</ul></details>
+<details class="mat"><summary>{len(cols)} 个版本拿到的同一份素材（合成，人物虚构）</summary><ul>{mats}</ul></details>
 <div class="tabs">{''.join(tabs)}</div>
 <div class="grid" style="--n:{len(cols)}">{''.join(cols)}</div></section>
 {how_html(tid, topic)}
