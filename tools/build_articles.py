@@ -148,9 +148,6 @@ def site_nav(rel):
     sec = SECTION if SECTION is not None else _SEC_BY_CALLER.get(Path(sys.argv[0]).stem)
     items = "".join(f'<a class="{"on" if s == sec else ""}" href="{rel}{h}">{n}</a>' for s, n, h in SITE_NAV)
     return (f'<div class="snav">{items}'
-            f'<a class="lang" href="{EN_SITE}" hreflang="en" title="English site" '
-            'style="border:0;color:var(--ink2);opacity:.7;font:400 12px var(--mono);'
-            'letter-spacing:.14em">EN</a>'
             '<a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div>')
 
 
