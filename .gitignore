@@ -40,3 +40,7 @@ drafts/daily/_rev_usr.txt
 .secrets.env
 # 蒸馏草稿（含证据片段，人工审过再挪出）
 drafts/distill/
+
+# 内部战略与经营文档：只留本地，不公开发布
+STRATEGY.md
+STRATEGY*.md
