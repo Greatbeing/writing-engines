@@ -45,7 +45,8 @@ CSS = """
 .col .stat{font:12px var(--mono);color:var(--ink2);padding-bottom:14px;border-bottom:1px dashed var(--rule);margin-bottom:18px}
 .col .body{font-size:15.5px;line-height:1.95}
 .col .body h1{font:600 1.25em/1.5 var(--serif);margin:0 0 1em}
-.col .body h2{font-size:1.05em}
+.col .body h2{font:600 1.25em/1.5 var(--serif);margin:0 0 1em}
+.col .body h3{font-size:1.05em}
 .col .fold{position:relative;max-height:30em;overflow:hidden}
 .col .fold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5em;background:linear-gradient(transparent,var(--paper))}
 .col.open .fold{max-height:none}.col.open .fold::after{display:none}
@@ -116,7 +117,7 @@ def build(tid, topic, folder):
 {how_html(tid, topic)}
 <script>{JS}</script>"""
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{tid}.html").write_text(page(f"同题四体 · {tid}", content, "../"), encoding="utf-8")
+    (OUT / f"{tid}.html").write_text(page(f"同题四体 · {tid}", content, "../", desc=(topic.get("prompt") or "")[:110]), encoding="utf-8")
     return len(cols)
 
 
@@ -143,7 +144,7 @@ def main():
 <div class="warn"><b>这是展示，不是评测。</b>{total} 篇产出说明差别存在，但没有说明差别是否显著、
 是否稳定。显著性要靠盲评（<a href="https://github.com/Greatbeing/writing-engines/blob/master/eval/DESIGN.md">eval/DESIGN.md</a>），
 目前尚未运行。</div></section>"""
-    (OUT / "index.html").write_text(page("同题四体", idx, "../"), encoding="utf-8")
+    (OUT / "index.html").write_text(page("同题四体", idx, "../", desc="同一道题，不同引擎各写一版，与裸模型对照：风格差异一眼可辨。"), encoding="utf-8")
     print(f"built {len(built)} compare page(s) + index")
 
 

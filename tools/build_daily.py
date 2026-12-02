@@ -340,7 +340,8 @@ def main():
         used.add(slug)
         (OUT / f"{slug}.html").write_text(
             page(run.get("title", date) + " · 批改台", day_page(date, run, review, proc, gems, lesson)
-                 + f"<style>{CSS}</style>", "../"), encoding="utf-8")
+                 + f"<style>{CSS}</style>", "../",
+                 desc=f"批改台 {date}：{ENGINE_CN.get(run.get('engine'), run.get('engine') or '')} 日稿，机检与评审记录。"), encoding="utf-8")
         n = len((proc or {}).get("attempts") or [])
         one = f"{ENGINE_CN.get(run.get('engine'), run.get('engine'))}"
         if n:
@@ -357,7 +358,7 @@ def main():
            '这里不只放成品：每一稿为什么被打回、评审挑出哪一句、改完学到什么，都摊开给你看。</p>'
            '<div class="tabs"><a href="gems.html">句库与经验</a><a href="../lecture/">讲义</a></div>'
            + ("".join(items) or '<p class="empty">还没有每日稿。</p>') + "</section>")
-    (OUT / "index.html").write_text(page("采风 · 批改台", idx + f"<style>{CSS}</style>", "../"), encoding="utf-8")
+    (OUT / "index.html").write_text(page("采风 · 批改台", idx + f"<style>{CSS}</style>", "../", desc="批改台：每天一篇引擎稿，机检打回、评审核对，全程留档。"), encoding="utf-8")
 
     gl = "".join(
         f'<div class="gem-card"><q>{esc(g["text"])}</q>'
@@ -376,7 +377,7 @@ def main():
           + (gl or '<p class="empty">还没有够格的句子。</p>')
           + f'<h2 id="lessons" style="font:600 20px var(--serif);margin:44px 0 6px">经验库　<span class="stars">{len(lessons)}</span></h2>'
           + (ll or '<p class="empty">还没有。</p>') + "</section>")
-    (OUT / "gems.html").write_text(page("句库与经验 · 采风", gp + f"<style>{CSS}</style>", "../"), encoding="utf-8")
+    (OUT / "gems.html").write_text(page("句库与经验 · 采风", gp + f"<style>{CSS}</style>", "../", desc="从每日批改里提炼出的句库与经验。"), encoding="utf-8")
     print(f"built daily: {len(items)} day(s), {len(all_gems)} gem(s), {len(lessons)} lesson(s)")
 
 

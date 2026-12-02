@@ -25,12 +25,14 @@ body.night .s p,body.night .card p{color:#D8D2C6}
 body.night .card:hover{background:#26241F}
 body.night code{background:#2A2824}
 body.night pre{background:#111;color:#E9E4D8}
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
 ::selection{background:var(--zhu);color:var(--paper)}
 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
 a:hover{border-color:var(--zhu)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
 nav{position:sticky;top:0;z-index:5;background:rgba(245,241,232,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:24px}
 nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
 nav .brand img{width:20px;height:20px}
 nav ul{display:flex;gap:28px;list-style:none;font-size:13px;color:var(--ink2);letter-spacing:.1em}
@@ -487,8 +489,7 @@ nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-lef
       <li>17 个引擎合计 <b>182 个</b>；加上按语·评点 10 个，总库 <b>192 个</b></li>
       <li>已标族、汇入总库 → <b>192 个：19 族 + 63 个独有</b>（17 个引擎 + 按语·评点）</li>
     </ul>
-    <p style="margin-top:20px">人读的汇总页是 <code>atoms/LIBRARY.md</code>，机器读的是 <code>atoms/index.json</code>。两边对不对得上不靠自觉：<code>lint_skill.py</code> 的 A1–A3 三条检查，族标签缺一行、与索引不一致、索引里有而原子文件里找不到，都会报错。</p>
-    <p style="color:var(--ink2);font-size:14.5px">「独有」不是一个族，是<b>63 个只在单一引擎出现的动作</b>——金庸的动作分镜、张爱玲的色彩点睛、李娟的天真视角都在这里。它们是总库的下一批候选：再有两个引擎用到同一个动作，就该给它一个族名。</p>
+        <p style="color:var(--ink2);font-size:14.5px">「独有」不是一个族，是<b>63 个只在单一引擎出现的动作</b>——金庸的动作分镜、张爱玲的色彩点睛、李娟的天真视角都在这里。它们是总库的下一批候选：再有两个引擎用到同一个动作，就该给它一个族名。</p>
   </div>
 </section>
 

@@ -136,7 +136,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     ba.SECTION = "eval"
     (OUT / "index.html").write_text(
-        ba.page("仓颉 · 把风格拆成能重排的字", f"<style>{CSS}</style>" + body, "../"),
+        ba.page("仓颉 · 把风格拆成能重排的字", f"<style>{CSS}</style>" + body, "../", desc="仓颉：给不写代码的人——贴三篇文章，拆出作者真正在做的写作动作。"),
         encoding="utf-8")
     print("built cangjie page")
 

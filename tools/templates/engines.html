@@ -25,12 +25,14 @@ body.night .s p,body.night .card p{color:#D8D2C6}
 body.night .card:hover{background:#26241F}
 body.night code{background:#2A2824}
 body.night pre{background:#111;color:#E9E4D8}
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
 ::selection{background:var(--zhu);color:var(--paper)}
 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
 a:hover{border-color:var(--zhu)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
 nav{position:sticky;top:0;z-index:5;background:rgba(245,241,232,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:24px}
 nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
 nav .brand img{width:20px;height:20px}
 nav ul{display:flex;gap:28px;list-style:none;font-size:13px;color:var(--ink2);letter-spacing:.1em}
@@ -507,14 +509,13 @@ html.intro #intro{display:grid;position:fixed;inset:0;z-index:50;background:var(
     <p>族里记的是<b>通用定义</b>，引擎里记的是<b>变体差异</b>——同一个动作，鲁迅冷、汪曾祺闲、脱口秀要观众「对对对」。这就是这个仓库最重要的一句话：</p>
     <blockquote>不同作者 = 同一批原子的不同组合。<cite>— 风格不是另一套零件，是同一批零件的另一种顺序与密度</cite></blockquote>
     <div class="fams">
-      <span><b>小处起笔</b> 10</span><span><b>自嘲</b> 8</span><span><b>不收的收尾</b> 8</span><span><b>金句断语</b> 10</span><span><b>排比/三段</b> 6</span><span><b>分类拆解</b> 3</span><span><b>反转揭底</b> 6</span><span><b>换层级</b> 6</span><span><b>古今对照</b> 4</span><span><b>预设驳论</b> 6</span><span><b>数据压舱</b> 4</span><span><b>正经夸张</b> 10</span><span><b>比喻</b> 6</span><span><b>冷笔白描</b> 13</span><span><b>命名</b> 5</span><span><b>典型画像</b> 8</span><span><b>号召落点</b> 2</span><span><b>回环呼应</b> 4</span><span><b>按语</b> 10</span><span><b>独有（不计族）</b> 63</span>
+      <span><b>小处起笔</b> 10</span><span><b>自嘲</b> 8</span><span><b>不收的收尾</b> 8</span><span><b>金句断语</b> 10</span><span><b>排比/三段</b> 6</span><span><b>分类拆解</b> 3</span><span><b>反转揭底</b> 6</span><span><b>换层级</b> 6</span><span><b>古今对照</b> 4</span><span><b>预设驳论</b> 6</span><span><b>数据压舱</b> 4</span><span><b>正经夸张</b> 10</span><span><b>比喻</b> 6</span><span><b>冷笔白描</b> 13</span><span><b>命名</b> 5</span><span><b>典型画像</b> 8</span><span><b>号召落点</b> 2</span><span><b>回环呼应</b> 4</span><span><b>按语</b> 10</span><span><b>独有（不计族）</b> {N_UNIQ}</span>
     </div>
     <ul class="chain">
       <li>17 个引擎合计 <b>{N_ENGATOMS} 个</b>；加上按语·评点 {N_NOTES} 个，总库 <b>{N_ATOMS} 个</b></li>
       <li>已标族、汇入总库 → <b>{N_ATOMS} 个：{N_FAMS} 族 + {N_UNIQ} 个独有</b>（17 个引擎 + 按语·评点）</li>
     </ul>
-    <p style="margin-top:20px">人读的汇总页是 <code>atoms/LIBRARY.md</code>，机器读的是 <code>atoms/index.json</code>。两边对不对得上不靠自觉：<code>lint_skill.py</code> 的 A1–A3 三条检查，族标签缺一行、与索引不一致、索引里有而原子文件里找不到，都会报错。</p>
-    <p style="color:var(--ink2);font-size:14.5px">「独有」不是一个族，是<b>{N_UNIQ} 个只在单一引擎出现的动作</b>——金庸的动作分镜、张爱玲的色彩点睛、李娟的天真视角都在这里。它们是总库的下一批候选：再有两个引擎用到同一个动作，就该给它一个族名。</p>
+        <p style="color:var(--ink2);font-size:14.5px">「独有」不是一个族，是<b>{N_UNIQ} 个只在单一引擎出现的动作</b>——金庸的动作分镜、张爱玲的色彩点睛、李娟的天真视角都在这里。它们是总库的下一批候选：再有两个引擎用到同一个动作，就该给它一个族名。</p>
   </div>
 </section>
 

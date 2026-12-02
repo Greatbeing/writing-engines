@@ -29,7 +29,7 @@ TIER_NOTE = {
     "签名": "某位作者的标志动作。学来理解与欣赏，初学不建议直接模仿。",
 }
 
-# 18 家的颜色：都压在纸墨这一路上——灰、赭、靛、苔，不出现荧光色。
+# 17 家引擎 + 按语·评点的颜色：都压在纸墨这一路上——灰、赭、靛、苔，不出现荧光色。
 # 位置本身已经分开了簇，颜色只是第二重线索，所以允许彼此接近。
 COLORS = {
     "luxun-writing": "#2B2926",
@@ -229,7 +229,7 @@ def main():
                    f'<span>族 · {esc(it["family"])}</span></div><div class="body">{body}</div></article>'
                    '<div class="pager" style="max-width:36em;margin:0 auto;padding:0 24px 56px">'
                    '<a href="index.html">← 原子库</a></div>')
-        html = page(f"{it['name']} · 原子库", content + f"<style>{CSS}</style>", "../")
+        html = page(f"{it['name']} · 原子库", content + f"<style>{CSS}</style>", "../", desc=(it.get("one") or "")[:120])
         (OUT / f"{slug(it['id'])}.html").write_text(html, encoding="utf-8")
 
     # ---- 网络图数据与脚本 ----
@@ -293,8 +293,9 @@ def main():
                f'<p>{len(items)} 个原子 · 核心 {cnt["核心"]} · 常用 {cnt["常用"]} · 签名 {cnt["签名"]}。'
                '每个原子都有一页讲透：它是什么、为什么管用、用过头会怎样、什么时候别用，以及一道五分钟的练习。</p></div>'
                f'<div class="filt">{filt}</div>{"".join(sec)}</main>')
+    net_desc = f'{st["atoms"]} 个原子、{st["families"]} 个族、{st["private"]} 个独有：跨引擎原子总库，附可交互的关系网络图。'
     t = page("原子库", content + f'<style>{CSS}{NET_CSS}</style><script>{JS}</script>'
-             f'<script src="graph.js"></script><script src="network.js"></script>', "../")
+             f'<script src="graph.js"></script><script src="network.js"></script>', "../", desc=net_desc)
     (OUT / "index.html").write_text(t, encoding="utf-8")
     print(f"built atoms: {len(items)} atom page(s); tiers {cnt}; engines {len(engs)}; "
           f"network {st['atoms']}+{st['families']} nodes, {st['shared']} threads")

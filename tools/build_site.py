@@ -52,7 +52,12 @@ def counts():
         fams, uniq = len(set(fl) - {"独有"}), fl.count("独有")
     except Exception:
         fams = uniq = notes = 0
-    return dict(engines=len(engines), lectures=len(lectures), arts=len(arts), atoms=atoms, days=len(days),
+    try:
+        _prof = json.loads((ROOT / "tools/engine_profiles.json").read_text(encoding="utf-8"))
+        checkers = len([k for k in _prof.get("profiles", {}) if str(k).endswith("-writing")])
+    except Exception:
+        checkers = 0
+    return dict(engines=len(engines), lectures=len(lectures), arts=len(arts), atoms=atoms, days=len(days), checkers=checkers,
                 fams=fams, uniq=uniq, notes=notes, engatoms=atoms - notes)
 
 
@@ -250,7 +255,7 @@ def eval_page(c):
 <div class="links"><a href="../daily/">进入批改台 →</a><a href="../daily/gems.html">句库与经验 →</a></div></div></section>
 <section class="tool"><div class="k">02 · 机器</div><div>
 <h2>AI 腔检查器</h2><p>扫描套话、金句腔、排比堆砌、网感词，按引擎各自的口径打分。分数是门槛，不是评价：过了只说明没有明显的机器味，好不好还得人看。</p>
-<span class="st">v0.2 · 17 档口径</span>
+<span class="st">v0.2 · 覆盖 {c['checkers']} 个引擎</span>
 <div class="links"><a href="{GH}/blob/master/tools/ai-flavor-checker.py">源码 ↗</a></div></div></section>
 <section class="tool"><div class="k">03 · 人</div><div>
 <h2>盲评</h2><p>同一道题，引擎版与裸模型版打乱顺序交给评分者，不告诉谁是谁，每题两人。胜率用 Wilson 区间判定，样本不够就不下结论。</p>
@@ -326,12 +331,14 @@ def main():
     c = counts()
     ba.SECTION = ""
     (DOCS / "index.html").write_text(
-        page("采其风，得其法，自成一体", f"<style>{CSS}{INTRO_CSS}{ATOM_CSS}</style>" + INTRO_HTML + home(c) + f"<script>{ATOM_JS}</script>", ""),
+        page("采其风，得其法，自成一体", f"<style>{CSS}{INTRO_CSS}{ATOM_CSS}</style>" + INTRO_HTML + home(c) + f"<script>{ATOM_JS}</script>", "",
+         desc="采风：把名家文风拆成原子、讲成课、用评测验证——目的不是让你像谁，是让你写出自己的风格。"),
         encoding="utf-8")
     ba.SECTION = "eval"
     (DOCS / "eval").mkdir(exist_ok=True)
     (DOCS / "eval/index.html").write_text(
-        page("写作评测", f"<style>{CSS}</style>" + eval_page(c), "../"), encoding="utf-8")
+        page("写作评测", f"<style>{CSS}</style>" + eval_page(c), "../",
+         desc="写作评测：批改台、AI 腔检查器、盲评体系——引擎和讲义管不管用，拿结果验。"), encoding="utf-8")
     # 引擎页由模板（原首页）生成，每次重建都从模板开始，保证幂等
     (DOCS / "engines").mkdir(exist_ok=True)
     (DOCS / "engines/index.html").write_text(
