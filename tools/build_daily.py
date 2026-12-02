@@ -263,7 +263,7 @@ def day_page(date, run, review, proc, gems, lesson):
 
     # 二、终稿
     parts.append("<h2>二、终稿</h2>")
-    art = ROOT / run.get("file", "")
+    art = _resolve(run.get("file", ""))
     if art.exists():
         body = markdown.markdown(strip_head(art.read_text(encoding="utf-8")))
         if gems:
@@ -274,7 +274,7 @@ def day_page(date, run, review, proc, gems, lesson):
 
     # 三、评改
     parts.append("<h2>三、评改</h2>")
-    fix = best_fix(ROOT / review["file"]) if review and review.get("file") else None
+    fix = best_fix(_resolve(review["file"])) if review and review.get("file") else None
     if fix:
         parts.append(f'<div class="fix{" patch" if fix[2] == "指纹修补" else ""}"><div class="lab">改前</div>'
                      f'<div class="before">{esc(fix[0])}</div>'
@@ -282,7 +282,7 @@ def day_page(date, run, review, proc, gems, lesson):
                      f'<div class="after">{esc(fix[1])}</div>'
                      + ('<div class="note">这条只为补齐风格指纹，句子本身没有变好——仅作参考。</div>' if fix[2] == "指纹修补" else "")
                      + '</div>')
-    rb = review_body(ROOT / review["file"]) if review and review.get("file") else ""
+    rb = review_body(_resolve(review["file"])) if review and review.get("file") else ""
     parts.append(f'<div class="rev">{rb}</div>' if rb else '<p class="empty">评审尚未完成。</p>')
 
     # 四、这一课
@@ -299,12 +299,40 @@ def day_page(date, run, review, proc, gems, lesson):
     return "".join(parts)
 
 
+def _resolve(rel):
+    """引擎搬家后的兼容：旧路径 <eng>-writing/... 找不到时改试 engines/<eng>-writing/..."""
+    if not rel:
+        return ROOT
+    direct = ROOT / rel
+    if direct.exists():
+        return direct
+    head, _, tail = rel.partition("/")
+    if head.endswith("-writing"):
+        moved = ROOT / "engines" / head / tail
+        if moved.exists():
+            return moved
+    return direct
+
+
 def main():
     st = load_state()
     runs = sorted(st.get("runs", []), key=lambda r: r.get("date", ""), reverse=True)
     reviews = st.get("reviews", [])
     all_gems = st.get("gems", [])
     lessons = st.get("lessons", [])
+    missing = []
+    for r in runs:
+        if r.get("file") and not _resolve(r["file"]).exists():
+            missing.append(r.get("file"))
+    for r in reviews:
+        if r.get("file") and not _resolve(r["file"]).exists():
+            missing.append(r.get("file"))
+    if missing:
+        print(f"!! {len(missing)} 个日稿源文件缺失，拒绝重建以免覆盖线上内容：")
+        for m_ in missing[:5]:
+            print("   ", m_)
+        raise SystemExit(1)
+
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.html"):
         old.unlink()
