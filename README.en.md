@@ -7,28 +7,24 @@
 <p align="center"><b>Collect the style. Learn the method. Find your own.</b><br>
 <sub>采其风，得其法，自成一体。</sub></p>
 
-<p align="center">Behind every style is a set of rules nobody wrote down. We collect them and build engines out of them.</p>
+<p align="center"><sub><a href="README.md">中文</a> ｜ English</sub></p>
+
+<p align="center">
+  <a href="https://greatbeing.github.io/caifeng-en/"><img src="assets/atoms-network.png" width="860" alt="Atom network: the outer ring is the styles, the inner ring is the shared technique families, and the threads are the same technique running through different styles"></a>
+</p>
+
+<p align="center"><sub>The interactive figure on the site's atom library page · click to open it live<br>
+Threads are the same technique running through different styles; the 63 points with no thread are techniques each style keeps to itself.</sub></p>
 
 <p align="center"><b>Seventeen voices, installed in your AI.</b><br>
 Lu Xun's coldness, Eileen Chang's bite, Wang Zengqi's plainness, Wang Xiaobo's wryness —<br>
 all broken into executable parts: one line in, one finished piece out.</p>
 
-<p align="center">
-  <a href="https://greatbeing.github.io/caifeng-en/">Website</a> ·
-  <a href="README.md">简体中文</a> ·
-  English
-</p>
-
 <p align="center"><sub>17 writing engines · 192 atoms · 19 families · 63 unique</sub></p>
 
 > In one line: **a template makes you sound like it; an engine means you don't have to.**
 
-<p align="center">
-  <img src="assets/atoms-network.png" width="860" alt="Atom network: the outer ring is the styles, the inner ring is the shared technique families, and the threads are the same technique running through different styles">
-</p>
-
-<p align="center"><sub>The interactive figure on the site's atom library page: the outer ring is each style, the inner ring the shared technique families.<br>
-Threads are the same technique running through different styles; the 63 points with no thread are techniques each style keeps to itself.</sub></p>
+<p align="center">Behind every style is a set of rules nobody wrote down. We collect them and build engines out of them.</p>
 
 ---
 

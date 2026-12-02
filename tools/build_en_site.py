@@ -50,7 +50,9 @@ def en_shell(t, rel, enrel, zh_href, on=""):
     items = [("engines", "Engines", "engines/"), ("atoms", "Atoms", "atoms/"), ("articles", "Articles", "articles/"),
              ("lectures", "Lectures", "lectures/"), ("eval", "Evaluation", "eval/")]
     nav = "".join(f'<a class="{"on" if k == on else ""}" href="{nr}{h}">{n}</a>' for k, n, h in items)
-    t = re.sub(r'<div class="snav">.*?</div>', lambda m: f'<div class="snav">{nav}<a href="{GH}">GitHub ↗</a></div>',
+    t = re.sub(r'<div class="snav">.*?</div>', lambda m: f'<div class="snav">{nav}<a class="lang" href="{ZH}" hreflang="zh-CN" title="中文站" '
+             'style="border:0;color:var(--ink2);opacity:.7;font:400 12px var(--mono);letter-spacing:.14em">中文</a>'
+             f'<a href="{GH}">GitHub ↗</a></div>',
                t, count=1, flags=re.S)
     t = t.replace(">夜读</button>", ">Night</button>").replace('aria-label="夜读"', 'aria-label="Night"')
     t = t.replace(ba.EN_SITE_LINK, "")

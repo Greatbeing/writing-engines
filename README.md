@@ -7,23 +7,19 @@
 <p align="center"><b>采其风，得其法，自成一体。</b><br>
 <sub>Collect the style. Learn the method. Find your own.</sub></p>
 
+<p align="center"><sub>中文 ｜ <a href="README.en.md">English</a></sub></p>
+
+<p align="center">
+  <a href="https://greatbeing.github.io/writing-engines/"><img src="assets/atoms-network.png" width="840" alt="原子总库：外圈是各家文风，内圈是公共手法族，丝线是同一套手法在不同文风里的走线"></a>
+</p>
+
+<p align="center"><sub>未连丝线的 63 个点，是各家私有的手法 · 点图打开可交互版本</sub></p>
+
 <p align="center"><b>17 种笔法，装进你的 AI。</b><br>
 鲁迅的冷、张爱玲的狠、汪曾祺的淡、王小波的贫——<br>
 都拆成了可执行的零件：给一句话，出一篇稿。</p>
 
-<p align="center">
-  <a href="https://greatbeing.github.io/writing-engines/">官网</a> ·
-  <a href="README.en.md">English</a> ·
-  <a href="https://greatbeing.github.io/caifeng-en/">English site ↗</a>
-</p>
-
 > **模板让你像它，引擎让你不必像它。**
-
-<p align="center">
-  <img src="assets/atoms-network.png" width="840" alt="原子总库：外圈是各家文风，内圈是公共手法族，丝线是同一套手法在不同文风里的走线">
-</p>
-
-<p align="center"><sub>未连丝线的 63 个点，是各家私有的手法。</sub></p>
 
 ---
 
