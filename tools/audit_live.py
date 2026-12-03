@@ -35,17 +35,27 @@ DEFAULT_BASE = "https://greatbeing.github.io/writing-engines/"
 UA = "caifeng-audit/1.0 (+https://github.com/Greatbeing/writing-engines)"
 
 
-def fetch(url, timeout=25):
-    """返回 (状态码, 最终 URL, 正文, 响应头)。失败时状态码为 0。"""
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = r.read().decode("utf-8", "replace")
-            return r.status, r.geturl(), body, dict(r.headers)
-    except urllib.error.HTTPError as e:
-        return e.code, url, "", dict(e.headers or {})
-    except Exception as e:  # noqa: BLE001
-        return 0, url, f"[{type(e).__name__}: {e}]", {}
+def fetch(url, timeout=25, retries=2):
+    """返回 (状态码, 最终 URL, 正文, 响应头)。失败时状态码为 0。
+
+    8 路并发抓 316 页时 GitHub Pages 偶发超时——那种失败重试一次就好，
+    不能当成页面问题报出来。
+    """
+    last = (0, url, "", {})
+    for i in range(retries + 1):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                body = r.read().decode("utf-8", "replace")
+                return r.status, r.geturl(), body, dict(r.headers)
+        except urllib.error.HTTPError as e:
+            # 4xx/5xx 是真问题，不重试
+            return e.code, url, "", dict(e.headers or {})
+        except Exception as e:  # noqa: BLE001
+            last = (0, url, f"[{type(e).__name__}: {e}]", {})
+            if i < retries:
+                time.sleep(1.5 * (i + 1))
+    return last
 
 
 def local_pages():
@@ -68,6 +78,20 @@ def audit_page(base, rel):
     if status != 200:
         issues.append(f"HTTP {status}")
         return rel, url, status, final, issues, {}
+
+    # 跳转页（meta refresh + noindex）是极简页面，本来就不该有 description、
+    # viewport、canonical——报了就是噪声。只验它能不能跳。
+    if re.search(r'<meta\s+http-equiv="refresh"', body) or \
+       re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', body):
+        tgt = re.search(r'http-equiv="refresh"\s+content="[^;]*;\s*url=([^"]+)"', body)
+        if tgt:
+            inner = resolve(base, rel, tgt.group(1).strip())
+            st, _f, _b, _h = fetch(base + inner)
+            if st != 200:
+                issues.append(f"跳转目标 {inner} 返回 {st}")
+        else:
+            issues.append("标了 noindex 却没有跳转目标")
+        return rel, url, status, final, issues, {"meta": {}, "links": []}
 
     if final.rstrip("/") != url.rstrip("/") and final != url:
         # GitHub Pages 会给目录 URL 加尾斜杠，属正常
