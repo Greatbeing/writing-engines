@@ -631,11 +631,15 @@
     };
   }
 
-  // 17 家口径全打一遍。
+  // 17 家口径各量一遍，给出「这家有多合你的胃口」。
   //
-  // 不能按 total（罚分）排：干净稿子在很多口径下都是 0，三家并列 0 毫无信息。
-  // 改成「胃口吻合度」= 你拿到的加分 / 这家能给满的加分。
-  // 它回答的是「你的文字里有多少正好是它要的」，不是「你像谁」。
+  // 试过两个更简单的口径，都不行（tools/affinity-spread.js 量过 71 篇）：
+  //   · 只按罚分排：干净稿子在多家都是 0 分，并列没信息
+  //   · 拿到的加分 ÷ 这家能给满的加分：只有 3 个维度、权重只分五档，
+  //     92% 的稿子前三名有并列
+  // 现在用「加权后的净余量」= 罚分 − 加分（各家自己的权重），
+  // 6 个罚分维度全是连续量，区分度够。越低＝越合这家胃口。
+  // 它量的是装置对不对胃口，不是「你像谁」——相似度得靠人读。
   function engineAffinity(text, data) {
     var m = measure(text);
     if (!m.chars) return [];
@@ -644,22 +648,26 @@
     Object.keys(data.profiles).forEach(function (key) {
       if (key === 'generic') return;
       var p = data.profiles[key];
-      var rew = 0, maxRew = 0;
-      Object.keys(REWARD_CAPS).forEach(function (k) {
-        var w = (p.reward && p.reward[k] !== undefined) ? p.reward[k] : 1.0;
-        rew += raw[k] * w;
-        maxRew += REWARD_CAPS[k] * w;
+      var pen = 0, rew = 0;
+      Object.keys(CAPS).forEach(function (k) {
+        pen += raw[k] * ((p.penalty && p.penalty[k] !== undefined) ? p.penalty[k] : 1.0);
       });
-      if (maxRew <= 0) return;
-      var r = scoreProfile(raw, p);
+      Object.keys(REWARD_CAPS).forEach(function (k) {
+        rew += raw[k] * ((p.reward && p.reward[k] !== undefined) ? p.reward[k] : 1.0);
+      });
       out.push({
-        key: key, label: p.label, total: r.total, pass_below: p.pass_below,
-        passed: r.passed, affinity: rew / maxRew
+        key: key, label: p.label,
+        margin: pen - rew, total: scoreProfile(raw, p).total,
+        pass_below: p.pass_below
       });
     });
-    out.sort(function (a, b) {
-      if (Math.abs(b.affinity - a.affinity) > 1e-9) return b.affinity - a.affinity;
-      return a.total - b.total;
+    out.sort(function (a, b) { return a.margin - b.margin; });
+    // 同分标记：并列的三家其实没有高下，页面要如实说，不能排出一个假名次
+    var top = out.slice(0, 3);
+    var tied = top.length > 1 && Math.abs(top[0].margin - top[top.length - 1].margin) < 0.05;
+    out.forEach(function (e, i) {
+      e.rank = i;
+      e.tied = tied && i < 3;
     });
     return out;
   }

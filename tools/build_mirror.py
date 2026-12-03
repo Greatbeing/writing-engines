@@ -392,16 +392,21 @@ JS = r"""
     // 离谁最近
     var rank=Core.engineAffinity(text,D);
     if(rank.length){
-      h.push('<h2 class="h2b">你离谁最近<em>17 家口径，按「你的文字里有多少是它要的」排</em></h2><div class="rank">');
+      var anyTied=rank.slice(0,3).some(function(e){return e.tied});
+      h.push('<h2 class="h2b">你离谁最近<em>17 家口径各量一遍，余量越低越合胃口</em></h2><div class="rank">');
       rank.slice(0,3).forEach(function(e,i){
-        h.push('<div><span class="no">'+(i+1)+'</span><span class="lb">'+esc(e.label)
+        h.push('<div><span class="no">'+(anyTied?'=':(i+1))+'</span><span class="lb">'+esc(e.label)
           +'<span style="color:var(--ink2);font:11.5px var(--mono);margin-left:8px">'+esc(e.key)+'</span></span>'
-          +'<span class="sc">吻合 '+Math.round(e.affinity*100)+'%</span></div>');
+          +'<span class="sc">余量 '+e.margin.toFixed(1)+'</span></div>');
       });
       h.push('</div>');
-      h.push('<p class="privacy">吻合度＝你拿到的加分 ÷ 这家能给满的加分。'
-        +'它量的是<b>装置</b>（口语、具体数字、对话引号）对不对胃口，'
-        +'<b>不是</b>「你像谁」——风格相似度得靠人读。</p>');
+      if(anyTied){
+        h.push('<p class="privacy" style="color:var(--zhu)">这三家余量相同，分不出高下——'
+          +'余量只由六类罚分和三类加分算出，区分度有限。</p>');
+      }
+      h.push('<p class="privacy">余量＝按这家的权重算出的罚分减加分。它量的是<b>装置</b>'
+        +'（口语、具体数字、对话引号、句长、排比）对不对胃口，<b>不是</b>「你像谁」'
+        +'——风格相似度得靠人读。</p>');
     }
 
     h.push('<div class="note"><p><b>这不是评分。</b>它只数表层证据——首句长短、数字、引号、'

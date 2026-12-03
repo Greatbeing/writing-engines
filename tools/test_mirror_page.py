@@ -124,6 +124,7 @@ def main(argv=None):
     must(out.count('class="gap"') == 3, f"缺口卡不是 3 张（{out.count('class=\"gap\"')}）")
     must("这不是评分" in out, "缺底部的边界说明")
     must("你像谁" in out, "缺「不是像谁」的说明")
+    must("余量" in out, "缺「离谁最近」的余量数值")
     must("不估" in out, "没有标出不可判定的族")
     must("这一族要什么" in out, "缺口卡没给族定义")
     must("<b>0</b> 字" not in out, "字数没更新")
