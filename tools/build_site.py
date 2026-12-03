@@ -72,6 +72,11 @@ CSS = """
   margin:34px 0 22px;white-space:nowrap}
 .h-hero .rule{width:48px;height:1px;background:var(--ink);margin:0 0 22px}
 .h-hero .sub{font:400 16px/2.05 var(--serif);color:var(--ink2);max-width:25em}
+.h-hero .cta{display:inline-block;margin-top:26px;font:600 14.5px/1 var(--sans);letter-spacing:.16em;
+  color:#F7F4EC;background:var(--ink);padding:14px 28px;border-radius:1px;text-decoration:none;
+  transition:background .18s}
+.h-hero .cta:hover{background:var(--zhu)}
+.h-hero .cta-note{font:400 12.5px/1.8 var(--sans);color:var(--ink2);margin:12px 0 0}
 .h-hero .mk{width:100%;max-width:340px;justify-self:center;align-self:center}
 .mk path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw 1.4s cubic-bezier(.6,0,.2,1) forwards}
 .mk path:nth-child(2){animation-delay:.25s}.mk path:nth-child(3){animation-delay:.5s}
@@ -232,7 +237,9 @@ def home(c):
 <section class="h-hero"><div><h1><span>采其风，</span><span>得其法，</span><span class="last">自成一体。</span></h1>
 <p class="en">Collect the style · Learn the method · Find your own</p>
 <div class="rule"></div>
-<p class="sub">采风是一个教人写作的项目。先把名家的文风拆成原子，再把原子讲成课，最后用评测验证——目的不是让你像谁，是让你写出自己的风格。</p></div>
+<p class="sub">采风是一个教人写作的项目。先把名家的文风拆成原子，再把原子讲成课，最后用评测验证——目的不是让你像谁，是让你写出自己的风格。</p>
+<a class="cta" href="mirror/">照见你的文风 →</a>
+<p class="cta-note">贴一段你写的东西，30 秒看到你已经会什么、最缺什么。不联网，不上传。</p></div>
 {ATOM_SVG}</section>
 <section class="doors">{d}</section>
 <section class="loop"><h3>三件事，<br>是同一件事的三步。</h3>

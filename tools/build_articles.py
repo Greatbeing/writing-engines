@@ -140,8 +140,10 @@ ENTER_JS = """
 
 SECTION = None  # 由 build_site 显式设置；其余脚本按调用者文件名推断
 _SEC_BY_CALLER = {"build_articles": "engines", "build_compare": "engines", "build_atoms": "engines",
-                  "build_lecture": "lecture", "build_daily": "eval"}
-SITE_NAV = [("engines", "引擎", "engines/"), ("lecture", "讲义", "lecture/"), ("eval", "评测", "eval/")]
+                  "build_lecture": "lecture", "build_daily": "eval", "build_mirror": "mirror"}
+# 体检放第一位：它是入口，其余三个是它背后的东西（STRATEGY.md 三、哑铃）
+SITE_NAV = [("mirror", "体检", "mirror/"), ("engines", "引擎", "engines/"),
+            ("lecture", "讲义", "lecture/"), ("eval", "评测", "eval/")]
 
 
 def site_nav(rel):

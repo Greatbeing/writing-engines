@@ -494,7 +494,9 @@ def detect_ring(ctx):
     terms = []
     for m in RE_QUOTE.finditer(ctx["flat"]):
         terms.append(m.group(1) or m.group(2))
-    shared = [t for t in set(terms) if len(t) >= 2 and t in head and t in tail]
+    # 用 dict.fromkeys 保序：原来用 set()，迭代顺序随哈希种子变，
+    # 同一篇稿子两次运行会报出不同的术语。
+    shared = [t for t in dict.fromkeys(terms) if len(t) >= 2 and t in head and t in tail]
     if shared:
         return 3, [f"首尾同现的术语「{shared[0]}」"], (
             "族定义＝前文元素后文再响；表层证据＝同一引号术语在首尾两段都出现")
@@ -527,6 +529,10 @@ RULES = [
     ("号召落点", detect_call),
     ("回环呼应", detect_ring),
 ]
+
+# 有规则、因而可判定的族。SHARED_FAMILIES 里其余各族（目前只有「按语」）
+# 没有可靠的表层特征，既不进「命中」也不进「最缺」。
+DETECTABLE = {fam for fam, _ in RULES}
 
 
 # ---------------------------------------------------------------- 诊断
@@ -583,8 +589,12 @@ def diagnose(path, engine=None):
             found[fam] = {"score": score, "evidence": evidence, "basis": basis}
 
     # 缺口：族内原子数（跨引擎通用度的代理）× 未命中强度
+    # 只算有规则的族。「按语」没有可判定的表层特征，若一并参与排序，
+    # 它会因为永远「未检出」而常年霸占第一名——不能把没找过的东西算成缺。
     missing = []
     for fam in SHARED_FAMILIES:
+        if fam not in DETECTABLE:
+            continue
         s = found.get(fam, {}).get("score", 0)
         gap = FAMILY_COUNT[fam] * (3 - s)
         if gap > 0:
@@ -599,7 +609,8 @@ def diagnose(path, engine=None):
         "scores": scores,
         "found": found,
         "missing": missing,
-        "family_total": len(SHARED_FAMILIES),
+        "family_total": len(DETECTABLE),
+        "undetectable": [f for f in SHARED_FAMILIES if f not in DETECTABLE],
     }
 
 
