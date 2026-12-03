@@ -221,7 +221,7 @@ def home(c):
          f"{c['lectures']} 讲"),
         (2, "叁", "写作评测", "验法", "eval/",
          "写得好不好，不靠自夸。每天一篇，机检打回、评审逐条核对、改一句给你看——引擎和讲义管不管用，在这里见分晓。",
-         f"批改台 {c['days']} 天 · 盲评待开跑"),
+         f"批改台 {c['days']} 天 · 两轮盲评已出结论"),
     ]
     d = "".join(
         f'<a class="door" href="{href}"><span class="no">{no}</span>{mark(i, 96)}'
@@ -249,6 +249,10 @@ def eval_page(c):
     return f"""<main class="ev">{mark(2, 110)}
 <h1>写作评测</h1>
 <p class="lead">引擎说自己能写出某种风格，讲义说某个手法管用——这些话都要拿结果来验。评测分三层：每天的批改，机器的初筛，人的盲评。</p>
+<section class="tool"><div class="k">00 · 已验证</div><div>
+<h2>讲透文档管不管用：两轮盲评，45 篇稿子</h2><p>讲义不只是讲出来就算了。我们拿三个手法做了两轮盲评：读过讲透文档的稿子 18 次判断赢了 18 次；再拆开「知道手法名」与「读全文」两个变量，看清楚进步到底来自哪一半。写作者和评分者都是 AI 子代理，没有人类参与——这条限制我们写在最前面，结论、数据、局限一次摊开。</p>
+<span class="st live">已出结果</span>
+<div class="links"><a href="report.html">看完整结论 →</a></div></div></section>
 <section class="tool"><div class="k">01 · 每天</div><div>
 <h2>批改台</h2><p>写作端每天用一个引擎写一篇；没过机检的稿子打回重写，过了的交给评审逐条核对风格要点、挑出最该改的一句、提炼一条经验。全程留档，落选稿也能展开看。</p>
 <span class="st live">运行中 · {c['days']} 天</span>
