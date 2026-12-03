@@ -158,17 +158,24 @@ EN_SITE_LINK = (f'<a class="ensite" href="{EN_SITE}" style="margin-left:auto;bor
                 'letter-spacing:.12em;color:var(--ink2)">English site ↗</a>')
 
 
+SITE_ORIGIN = "https://greatbeing.github.io/writing-engines"
+
+
 def page(title, body, rel, reader=False, desc=None):
     tools = ('<div class="tools"><button data-fs="-1" aria-label="缩小字号">A−</button>'
              '<button data-fs="1" aria-label="放大字号">A＋</button>'
              '<button id="night" aria-label="夜读">夜读</button>'
              '</div>') if reader else \
             '<div class="tools"><button id="night">夜读</button></div>'
+    # og:* 与 canonical 由 seal_seo() 在全站构建完后按**实际文件路径**回填：
+    # page() 的调用点只知道 rel（相对前缀），不知道自己是哪个文件，
+    # 靠栈帧猜不可靠；事后按路径补，100% 对得上。
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · 采风</title>
 {f'<meta name="description" content="{html.escape(desc)}">' if desc else ''}
+<!--SEO-->
 <link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

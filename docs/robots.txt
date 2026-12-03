@@ -1,0 +1,5 @@
+# 采风 · writing-engines
+User-agent: *
+Allow: /
+
+Sitemap: https://greatbeing.github.io/writing-engines/sitemap.xml
