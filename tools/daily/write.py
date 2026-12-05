@@ -63,7 +63,8 @@ def save_state(st):
 
 
 def engines():
-    return sorted(p.name for p in ROOT.iterdir() if p.is_dir() and p.name.endswith("-writing"))
+    d = ROOT / "engines"
+    return sorted(p.name for p in d.iterdir() if p.is_dir() and p.name.endswith("-writing")) if d.is_dir() else []
 
 
 def pass_below(engine):
@@ -82,13 +83,13 @@ def pick_engine(st, force=None):
 
 
 def skill_body(engine):
-    text = (ROOT / engine / "SKILL.md").read_text(encoding="utf-8")
+    text = (ROOT / "engines" / engine / "SKILL.md").read_text(encoding="utf-8")
     return re.sub(r"^---\n.*?\n---\n", "", text, flags=re.S).strip()
 
 
 def existing_titles(engine, st=None, days=30):
     titles = []
-    for f in sorted((ROOT / engine / "examples").glob("*.md")):
+    for f in sorted((ROOT / "engines" / engine / "examples").glob("*.md")):
         t = f.read_text(encoding="utf-8")
         m = re.search(r"^#\s+(.+)$", t, re.M)
         titles.append(m.group(1).strip() if m else f.stem)
@@ -280,7 +281,7 @@ def main():
             return 2
         title_m = re.search(r"^#\s+(.+)$", text, re.M)
         title = title_m.group(1).strip() if title_m else "(无标题)"
-        path = ROOT / engine / "examples" / f"{slug(title, today)}.md"
+        path = ROOT / "engines" / engine / "examples" / f"{slug(title, today)}.md"
         path.write_text(text + ("" if text.endswith("\n") else "\n"), encoding="utf-8")
         bad = judge(text, engine)
         score = check_score(engine, path)
@@ -300,7 +301,7 @@ def main():
                             encoding="utf-8")
 
     # 清掉这一轮所有落选稿，只留最终稿
-    for f in (ROOT / engine / "examples").glob(f"{today}-*.md"):
+    for f in (ROOT / "engines" / engine / "examples").glob(f"{today}-*.md"):
         if not winner or f != winner[0]:
             f.unlink()
             print(f"  清理 {f.name}")

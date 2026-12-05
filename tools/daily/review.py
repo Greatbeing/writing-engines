@@ -58,7 +58,7 @@ def save_state(st):
 
 def fingerprints(engine):
     """只取 SKILL.md 里「风格指纹」一节 —— 评审要对照的就是它。"""
-    text = (ROOT / engine / "SKILL.md").read_text(encoding="utf-8")
+    text = (ROOT / "engines" / engine / "SKILL.md").read_text(encoding="utf-8")
     m = re.search(r"^##\s*风格指纹.*?$(.*?)(?=^##\s|\Z)", text, re.M | re.S)
     return (m.group(1).strip() if m else "(该引擎未列出风格指纹)")
 

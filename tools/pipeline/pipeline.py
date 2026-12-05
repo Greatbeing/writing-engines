@@ -246,7 +246,7 @@ def do_review(d, meta):
 def do_publish(d, meta):
     text = last_draft(d, meta)
     title = (re.search(r"^#\s+(.+)$", text, re.M) or [None, meta["topic"]])[1].strip()
-    dst = ROOT / meta["engine"] / "examples" / f"{W.slug(title, meta['id'][:10])}.md"
+    dst = ROOT / "engines" / meta["engine"] / "examples" / f"{W.slug(title, meta['id'][:10])}.md"
     dst.write_text(text, encoding="utf-8")
     r = W.sh([sys.executable, "tools/build_articles.py"], timeout=600)
     if r.returncode != 0:

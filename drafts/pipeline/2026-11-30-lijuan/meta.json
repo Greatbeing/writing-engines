@@ -1,33 +1,33 @@
 {
-  "id": "2026-11-30-lijuan",
-  "engine": "lijuan-writing",
-  "topic": "空调外机上来了只流浪猫妈妈，叼来四只崽，我每天趴窗当特务偷窥，最后不得不卷纸箱、上手当了一回猫界搬运工，全程被猫妈妈在旁监工",
-  "angle": "城市空调外机上，一只猫妈妈下崽，我作为人类不得不介入，全程被猫监工",
-  "status": "published",
-  "version": 1,
-  "created": "2026-11-30T10:06:18",
-  "history": [
-    "v1 撰稿 checker=0.0",
-    "v1 评审 4/5 → approved",
-    "发布"
-  ],
-  "updated": "2026-12-02T01:01:50",
-  "checker": 0.0,
-  "reviews": [
-    {
-      "version": 1,
-      "readability": 4,
-      "most_like": "妈在厨房切菜，刀落案板的声儿响：「又趴窗户上？那猫不还得自己养？你还想接屋里来？」",
-      "least_like": "我后来查书，那是友好的信号。",
-      "fix_from": "我后来查书，那是友好的信号。",
-      "fix_to": "母猫尾巴竖着，尖儿微微弯，盯着我看完，又转回去舔崽儿。",
-      "stars": 4,
-      "note": "两处解释欲稍重，其余极像人话。",
-      "lesson": "动物细节只写当下所见，绝不事后补课解释。",
-      "gem": "",
-      "gem_why": ""
-    }
-  ],
-  "published": "lijuan-writing/examples/2026-11-30-空调外机上的产房.md",
-  "title": "空调外机上的产房"
+ "id": "2026-11-30-lijuan",
+ "engine": "lijuan-writing",
+ "topic": "空调外机上来了只流浪猫妈妈，叼来四只崽，我每天趴窗当特务偷窥，最后不得不卷纸箱、上手当了一回猫界搬运工，全程被猫妈妈在旁监工",
+ "angle": "城市空调外机上，一只猫妈妈下崽，我作为人类不得不介入，全程被猫监工",
+ "status": "published",
+ "version": 1,
+ "created": "2026-11-30T10:06:18",
+ "history": [
+  "v1 撰稿 checker=0.0",
+  "v1 评审 4/5 → approved",
+  "发布"
+ ],
+ "updated": "2026-12-02T01:01:50",
+ "checker": 0.0,
+ "reviews": [
+  {
+   "version": 1,
+   "readability": 4,
+   "most_like": "妈在厨房切菜，刀落案板的声儿响：「又趴窗户上？那猫不还得自己养？你还想接屋里来？」",
+   "least_like": "我后来查书，那是友好的信号。",
+   "fix_from": "我后来查书，那是友好的信号。",
+   "fix_to": "母猫尾巴竖着，尖儿微微弯，盯着我看完，又转回去舔崽儿。",
+   "stars": 4,
+   "note": "两处解释欲稍重，其余极像人话。",
+   "lesson": "动物细节只写当下所见，绝不事后补课解释。",
+   "gem": "",
+   "gem_why": ""
+  }
+ ],
+ "published": "engines/lijuan-writing/examples/2026-11-30-空调外机上的产房.md",
+ "title": "空调外机上的产房"
 }
