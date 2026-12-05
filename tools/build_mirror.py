@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成风格体检网页（docs/mirror/）。
+"""生成风格体检网页（docs/eval/mirror/，挂在评测线下）。
 
 设计约束（见 STRATEGY.md 抓手一）：
   · 纯静态，不上传正文、不建账号、无 API、零边际成本
@@ -20,7 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-OUT = ROOT / "docs" / "mirror"
+OUT = ROOT / "docs" / "eval" / "mirror"
 CONSTS_PATH = HERE / "mirror-consts.json"
 
 sys.path.insert(0, str(HERE))
@@ -383,7 +383,7 @@ JS = r"""
           +((D.familyEngines[fam]||[]).length)+' 家引擎用到 · '+(s?'仅弱证据':'未检出')+'</span></h3>');
         if(rep.one) h.push('<p><b>这一族要什么：</b>'+esc(rep.one)+'</p>');
         if(rep.practice) h.push('<p class="ex">练：'+esc(rep.practice)+'</p>');
-        if(rep.id) h.push('<p><a href="../atoms/'+esc(rep.id)+'.html">看 '+esc(rep.name||rep.id)
+        if(rep.id) h.push('<p><a href="../../atoms/'+esc(rep.id)+'.html">看 '+esc(rep.name||rep.id)
           +' 的原文示范与自查 →</a></p>');
         h.push('</div>');
       });
@@ -453,11 +453,35 @@ def render_page():
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(
-        page("风格体检 · 照见你的文风", body, "../",
+        page("风格体检 · 照见你的文风", body, "../../",
              desc="贴一段三百字以上的中文散文或随笔，30 秒看到你的文风指纹：已经在做哪些动作、最缺的三个、AI 腔有多重、最顺哪几家口径。全程在浏览器里算，不上传正文。"),
         encoding="utf-8")
-    print(f"built docs/mirror/index.html（{len(consts)} 组常量，{len(data['profiles'])} 份口径，"
+    print(f"built docs/eval/mirror/index.html（{len(consts)} 组常量，{len(data['profiles'])} 份口径，"
           f"{len(data['reps'])} 个族有代表原子）")
+
+
+def write_redirect():
+    """旧地址 docs/mirror/ → docs/eval/mirror/ 的跳转页。
+
+    体检从独立导航位挪到评测线下后，老书签和已收录的搜索结果不该 404。
+    noindex + meta refresh，与 build_articles 的文章跳转页同一做法。
+    """
+    old = ROOT / "docs" / "mirror"
+    old.mkdir(parents=True, exist_ok=True)
+    stub = (
+        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+        '<title>跳转 · 采风</title>'
+        '<meta http-equiv="refresh" content="0; url=../eval/mirror/">'
+        '<meta name="robots" content="noindex">'
+        '<style>body{background:#F5F1E8;color:#1A1A1A;'
+        'font:16px/1.9 -apple-system,"PingFang SC",sans-serif;'
+        'display:grid;place-items:center;height:100vh;margin:0}'
+        'a{color:#B23A2B}</style></head><body>'
+        '<p>风格体检已挪到评测线下：<a href="../eval/mirror/">继续 →</a></p>'
+        '<script>location.replace("../eval/mirror/")</script></body></html>'
+    )
+    (old / "index.html").write_text(stub, encoding="utf-8")
+    print("built docs/mirror/index.html（跳转 → eval/mirror/）")
 
 
 def main(argv=None):
@@ -468,6 +492,7 @@ def main(argv=None):
         print(f"wrote {CONSTS_PATH.relative_to(ROOT)}")
         return 0
     render_page()
+    write_redirect()
     return 0
 
 

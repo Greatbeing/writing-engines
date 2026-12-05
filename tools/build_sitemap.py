@@ -30,7 +30,7 @@ PRIORITY_DIR = "0.8"
 PRIORITY_HUB = "0.9"
 PRIORITY_PAGE = "0.6"
 
-HUBS = {"index.html", "mirror/index.html", "engines/index.html",
+HUBS = {"index.html", "eval/mirror/index.html", "engines/index.html",
         "lecture/index.html", "eval/index.html", "atoms/index.html",
         "articles/index.html", "daily/index.html"}
 
