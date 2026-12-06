@@ -64,7 +64,7 @@ def local_pages():
 
 KEY_PAGES = [
     "index.html", "eval/mirror/index.html", "engines/index.html",
-    "lecture/index.html", "eval/index.html", "eval/report.html",
+    "lecture/index.html", "eval/index.html", "lecture/report.html",
     "daily/index.html", "daily/gems.html", "atoms/index.html",
     "articles/index.html", "compare/index.html", "cangjie/index.html",
 ]

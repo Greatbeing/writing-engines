@@ -253,27 +253,23 @@ def eval_page(c):
 <h2>风格体检</h2><p>贴一段你写的散文或随笔，30 秒照见你的文风：已经在做哪些动作、最缺的三个、AI 腔有多重、最顺哪几家口径。全程在你自己的浏览器里算，不上传正文、不建账号。</p>
 <span class="st live">已上线</span>
 <div class="links"><a href="mirror/">进入体检 →</a></div></div></section>
-<section class="tool"><div class="k">01 · 已验证</div><div>
-<h2>讲透文档管不管用：两轮盲评，45 篇稿子</h2><p>讲义不只是讲出来就算了。我们拿三个手法做了两轮盲评：读过讲透文档的稿子 18 次判断赢了 18 次；再拆开「知道手法名」与「读全文」两个变量，看清楚进步到底来自哪一半。写作者和评分者都是 AI 子代理，没有人类参与——这条限制我们写在最前面，结论、数据、局限一次摊开。</p>
-<span class="st live">已出结果</span>
-<div class="links"><a href="report.html">看完整结论 →</a></div></div></section>
-<section class="tool"><div class="k">02 · 每天</div><div>
+<section class="tool"><div class="k">01 · 每天</div><div>
 <h2>批改台</h2><p>写作端每天用一个引擎写一篇；没过机检的稿子打回重写，过了的交给评审逐条核对风格要点、挑出最该改的一句、提炼一条经验。全程留档，落选稿也能展开看。</p>
 <span class="st live">运行中 · {c['days']} 天</span>
 <div class="links"><a href="../daily/">进入批改台 →</a><a href="../daily/gems.html">句库与经验 →</a></div></div></section>
-<section class="tool"><div class="k">03 · 机器</div><div>
+<section class="tool"><div class="k">02 · 机器</div><div>
 <h2>AI 腔检查器</h2><p>扫描套话、金句腔、排比堆砌、网感词，按引擎各自的口径打分。分数是门槛，不是评价：过了只说明没有明显的机器味，好不好还得人看。</p>
 <span class="st">v0.2 · 覆盖 {c['checkers']} 个引擎</span>
 <div class="links"><a href="{GH}/blob/master/tools/ai-flavor-checker.py">源码 ↗</a></div></div></section>
-<section class="tool"><div class="k">04 · 人</div><div>
+<section class="tool"><div class="k">03 · 人</div><div>
 <h2>盲评</h2><p>同一道题，引擎版与裸模型版打乱顺序交给评分者，不告诉谁是谁，每题两人。胜率用 Wilson 区间判定，样本不够就不下结论。</p>
 <span class="st{' live' if ran else ''}">{'已出结果' if ran else '尚未开跑 · 结果页如实留空'}</span>
 <div class="links"><a href="{GH}/blob/master/eval/DESIGN.md">设计 ↗</a><a href="{GH}/blob/master/eval/RESULTS.md">结果 ↗</a></div></div></section>
-<section class="tool"><div class="k">05 · 造引擎</div><div>
+<section class="tool"><div class="k">04 · 造引擎</div><div>
 <h2>风格蒸馏</h2><p>把同一位作者的十几篇文章交给它，拆出一份引擎草稿：统计句长与标点，逐篇抽原子，跨篇归并，挑可数的指纹，按契约成稿。一个原子出现在几篇里，由代码数，不由模型报；只见于一篇的，标「单源待验证」另放。红线它不写，留给懂这个文体的人。</p>
 <span class="st">v0.1 · 每周回测一个现有引擎</span>
 <div class="links"><a href="{GH}/blob/master/tools/distill.py">源码 ↗</a><a href="{GH}/blob/master/CONTRIBUTING.md#三用蒸馏工具提交新引擎">怎么提交 ↗</a></div></div></section>
-<section class="tool"><div class="k">06 · 拆风格</div><div>
+<section class="tool"><div class="k">05 · 拆风格</div><div>
 <h2>仓颉</h2><p>不写代码也能用的版本：贴进同一位作者的三篇以上文章，拆出他真正在做的写作动作，每个配原文证据和一道练习。想提交时，再按 SPEC 生成引擎草稿。</p>
 <span class="st live">证据逐字可核</span>
 <div class="links"><a href="../cangjie/">进入仓颉 →</a><a href="{GH}/blob/master/cangjie/SKILL.md">SKILL.md ↗</a></div></div></section>

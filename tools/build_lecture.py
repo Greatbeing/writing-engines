@@ -75,6 +75,11 @@ CSS = """
 .item .one{color:var(--ink2);font-size:14.5px;margin-top:6px}
 .foot{max-width:820px;margin:0 auto;padding:0 32px 64px;font-size:13px;color:var(--ink2)}
 .foot .box{border-top:1px solid var(--zhu);padding-top:14px;max-width:64px}
+.evd{max-width:820px;margin:0 auto;padding:0 32px 44px}
+.evd h2{font:600 20px/1.6 var(--serif);letter-spacing:.04em;margin:0 0 10px}
+.evd p{font:400 15px/1.9 var(--sans);color:var(--ink2);margin:0 0 16px;max-width:46em}
+.evd-link{display:inline-block;font:600 14px/1 var(--sans);letter-spacing:.1em;color:#F7F4EC;background:var(--ink);padding:11px 22px;border-radius:1px;text-decoration:none}
+.evd-link:hover{background:var(--zhu)}
 .homework{background:#EFE9DC;border-left:2px solid var(--zhu);padding:4px 20px 6px;margin:10px 0 26px}
 .homework p{margin:10px 0}
 .homework ol,.homework ul{margin:8px 0 10px 1.3em}
@@ -145,6 +150,11 @@ def main():
         '<span class="sub">不是人人都当作家，是人人都不怕提笔。</span></p>'
         '</div><div class="lh-r"><p class="slogan">照见你的文风</p></div></header>'
         + lst + '</section>'
+        + '<section class="evd"><h2>这套教法管不管用？</h2>'
+        + '<p>我们拿三个手法做了两轮盲评（45 篇稿子）：读过讲透文档的稿子 18 次判断赢了 18 次；'
+        + '再拆开「知道手法名」与「读全文」两个变量，看清进步到底来自哪一半。结论、数据、局限一次摊开——'
+        + '包括「写作者和评分者都是 AI 子代理、没有人类参与」这条最大的限制。</p>'
+        + '<a class="evd-link" href="report.html">看完整实验报告 →</a></section>'
         + '<div class="foot"><div class="box"></div><p>'
         + "三季共" + cn(len(items)) + "讲。每讲五节——一个动作、名家怎么写、AI 写成什么样、改一遍、你的练习。"
         + "讲义只教动作，不代写。</p></div>"

@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_articles as ba  # noqa: E402
 from build_articles import page, ROOT  # noqa: E402
 
-OUT = ROOT / "docs" / "eval"
+OUT = ROOT / "docs" / "lecture"
 
 CSS = """
 .rep{max-width:720px;margin:0 auto;padding:56px 28px 40px}
@@ -109,12 +109,12 @@ def main():
         body = body + LINKS
 
     content = (
-        '<article class="rep"><div class="sub">采风 · 写作评测</div>'
+        '<article class="rep"><div class="sub">采风 · 写作讲义</div>'
         "<h1>我们做了个实验：把技法讲透，写作会变好吗？</h1><hr class=\"rule\">"
         f'<div class="body">{body}</div></article>'
         f"<style>{CSS}</style>"
     )
-    ba.SECTION = "eval"
+    ba.SECTION = "lecture"
     (OUT / "report.html").write_text(
         page(
             "我们做了个实验：把技法讲透，写作会变好吗？",
@@ -124,8 +124,32 @@ def main():
         ),
         encoding="utf-8",
     )
-    print("built docs/eval/report.html")
+    print("built docs/lecture/report.html")
+
+
+def write_redirect():
+    """旧地址 docs/eval/report.html → docs/lecture/report.html 的跳转页。
+
+    教学有效性实验从评测线挪到讲义线后，老链接不该 404。
+    """
+    old = ROOT / "docs" / "eval"
+    old.mkdir(parents=True, exist_ok=True)
+    stub = (
+        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+        '<title>跳转 · 采风</title>'
+        '<meta http-equiv="refresh" content="0; url=../lecture/report.html">'
+        '<meta name="robots" content="noindex">'
+        '<style>body{background:#F5F1E8;color:#1A1A1A;'
+        'font:16px/1.9 -apple-system,"PingFang SC",sans-serif;'
+        'display:grid;place-items:center;height:100vh;margin:0}'
+        'a{color:#B23A2B}</style></head><body>'
+        '<p>这篇实验报告已挪到讲义线下：<a href="../lecture/report.html">继续阅读 →</a></p>'
+        '<script>location.replace("../lecture/report.html")</script></body></html>'
+    )
+    (old / "report.html").write_text(stub, encoding="utf-8")
+    print("built docs/eval/report.html（跳转 → lecture/report.html）")
 
 
 if __name__ == "__main__":
     main()
+    write_redirect()
