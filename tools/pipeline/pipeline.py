@@ -154,7 +154,8 @@ def write_with_gate(engine, user, skill=None):
 
 def draft_prompt(meta):
     return (f"用“{meta['engine']}”写一篇中文文章。题目方向：{meta['topic']}。切口：{meta['angle']}。\n"
-            "正文 1000–1400 汉字；第一行 `# 标题`；结尾另起一行 `> 综合创作。`；不点名真人真品牌。中文引号用全角双引号 “ ”，不用「」。只输出文章。")
+            "正文 1000–1400 汉字；第一行 `# 标题`；结尾另起一行 `> 综合创作。`；不点名真人真品牌。"
+            "中文引号用全角双引号 “ ”，不用「」。只输出文章。")
 
 
 def do_draft(d, meta):
@@ -170,13 +171,57 @@ def do_draft(d, meta):
     print(f"[撰稿] {meta['id']} v1 checker={sc}")
 
 
+def _review_comment(d, meta):
+    """取回上一版评审的评语正文（去掉 JSON 块），给修改环节当上下文。
+
+    原来的修改提示词只喂 least_like + fix_to + note 三个字段，评语里
+    「从哪一段开始结构坍塌」这种关键判断全丢了，模型只能盲改。
+    """
+    p = d / f"review-v{meta['version']}.md"
+    if not p.exists():
+        return ""
+    t = p.read_text(encoding="utf-8")
+    t = re.split(r"```json", t)[0]
+    return re.sub(r"\s+", " ", t).strip()[:400]
+
+
 def do_revise(d, meta):
     rv = meta["reviews"][-1]
     prev = last_draft(d, meta)
-    user = (f"下面是你的稿子和评审意见。只按意见改，保留题目、结构和语气，不要另起一篇。\n\n"
-            f"评审：读下去意愿 {rv.get('readability')}/5。最不像作者的地方：{rv.get('least_like')}\n"
-            f"建议修改：{rv.get('fix_from')} → {rv.get('fix_to')}\n其他：{rv.get('note', '')}\n\n"
-            f"{NO_PADDING}\n\n原稿：\n---\n{prev}\n---\n输出修改后的完整文章。")
+    stars = int(rv.get("stars") or 3)
+    keep = str(rv.get("most_like") or "").strip()
+    kill = str(rv.get("least_like") or "").strip()
+    lesson = str(rv.get("lesson") or "").strip()
+    fix_from = str(rv.get("fix_from") or "").strip()
+    fix_to = str(rv.get("fix_to") or "").strip()
+    note = str(rv.get("note") or "").strip()
+    comment = _review_comment(d, meta)
+    n_prev = W.chars_of(prev)
+
+    user = (
+        f"上一版被评 {stars}/5。要改到 4 分以上才能发，所以这一稿必须动真格。\n\n"
+        f"【评审评语】\n{comment or '（无）'}\n\n"
+        f"【必须保留】全文最好的一句，改完必须还在（可微调）：\n{keep or '（评审没指定）'}\n\n"
+        f"【必须消失】评审点名最差的一段，改完不许再出现：\n{kill or '（评审没指定）'}\n\n"
+        f"【照这个改】{fix_from} → {fix_to}\n\n"
+        f"【一条铁律】{lesson or '（无）'}\n\n"
+        f"【评审总结】{note or '（无）'}\n\n"
+        "改法，按顺序做：\n"
+        "1. 先判断评审说的是“某几句不好”还是“结构有问题”。是后者就重排结构——"
+        "题目可以留，但段落顺序和推进方式不要照抄上一版。\n"
+        "2. 解释性、感悟性、总结性的段落要**换掉**，不是删掉了事："
+        "拿掉之后必须有一个具体场景、动作或对话顶上。\n"
+        "3. 硬指标：正文 850–2200 汉字，门禁卡这一条。删多了就补到 900 以上——"
+        "只许用新的具体内容补，不许用形容词、排比、感叹凑字数。\n"
+        f"4. 同一个意思只说一遍。上一版 {n_prev} 字，这一版不要明显更长。\n"
+        f"{NO_PADDING}\n\n"
+        f"原稿：\n---\n{prev}\n---\n\n"
+        "格式（机械门禁的硬要求，少一条就被打回重写）：\n"
+        "· 第一行是 `# 标题`，标题可微调措辞，但这一行必须有；\n"
+        "· 结尾另起一行 `> 综合创作。`；\n"
+        "· 正文 850–2200 汉字。\n"
+        "输出修改后的完整文章。"
+    )
     text, sc = write_with_gate(meta["engine"], user)
     if not text:
         meta["status"] = "rejected"; meta["history"].append("修改稿未过机械门禁")
@@ -186,7 +231,7 @@ def do_revise(d, meta):
     meta.update(status="drafted", checker=sc)
     meta["history"].append(f"v{meta['version']} 修改 checker={sc}")
     save(d, meta)
-    print(f"[修改] {meta['id']} v{meta['version']}")
+    print(f"[修改] {meta['id']} v{meta['version']}（{stars}/5 → 目标 4+）")
 
 
 # ---------- 3. 评审 ----------
