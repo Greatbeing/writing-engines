@@ -3,16 +3,17 @@
   "engine": "standup-writing",
   "topic": "凌晨三点被智能音箱叫醒，它听错打呼噜下单了五十斤猫砂，我跟客服解释半天对方坚持问：\"先生，这是您第六次复购，要不要办会员？\"",
   "angle": "智能家居比我更懂我的\"消费能力\"，却不懂我的人设崩塌。",
-  "status": "approved",
+  "status": "published",
   "version": 2,
   "created": "2026-12-06T09:00:48",
   "history": [
     "v1 撰稿 checker=0.0",
     "v1 评审 2/5 → reviewed",
     "v2 按评审意见重写：删注水，改 act-out 收尾",
-    "v2 评审 4/5 → approved"
+    "v2 评审 4/5 → approved",
+    "发布"
   ],
-  "updated": "2026-12-06T09:43:31",
+  "updated": "2026-12-06T09:46:59",
   "checker": 0.0,
   "reviews": [
     {
@@ -41,5 +42,7 @@
       "gem": "",
       "gem_why": ""
     }
-  ]
+  ],
+  "published": "engines/standup-writing/examples/2026-12-06-凌晨三点的猫砂订单.md",
+  "title": "凌晨三点的猫砂订单"
 }
