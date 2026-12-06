@@ -107,6 +107,7 @@ def do_topic(engine=None, tag=None):
 {W.skill_body(engine)[:1500]}
 
 标准：这位作者真的会写的题；有具体场景和人；不追热点、不写真人真品牌。
+中文引号用全角双引号 “ ”，不用「」。
 避开：{"；".join(avoid[-30:]) or "无"}
 
 输出 ```json {{"candidates":["..","..",".."],"pick":"..","angle":"一句话切口","why":"为什么适合这个引擎"}}```""")
@@ -153,7 +154,7 @@ def write_with_gate(engine, user, skill=None):
 
 def draft_prompt(meta):
     return (f"用“{meta['engine']}”写一篇中文文章。题目方向：{meta['topic']}。切口：{meta['angle']}。\n"
-            "正文 1000–1400 汉字；第一行 `# 标题`；结尾另起一行 `> 综合创作。`；不点名真人真品牌。只输出文章。")
+            "正文 1000–1400 汉字；第一行 `# 标题`；结尾另起一行 `> 综合创作。`；不点名真人真品牌。中文引号用全角双引号 “ ”，不用「」。只输出文章。")
 
 
 def do_draft(d, meta):
