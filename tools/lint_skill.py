@@ -277,7 +277,7 @@ def atom_family_lint():
     corpus = ROOT / "atoms" / "anyu.md"   # 不挂引擎的一族：按语（来自《念楼学短》评点）
     if corpus.exists():
         scan_ops(corpus, "anyu")
-    hv = ROOT / "sanlian-writing" / "references" / "atoms.md"
+    hv = ROOT / "engines" / "sanlian-writing" / "references" / "atoms.md"
     if hv.exists():
         for line in hv.read_text(encoding="utf-8").splitlines():
             m = re.match(r"^\| (\d+) \|", line)

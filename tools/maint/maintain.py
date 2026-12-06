@@ -97,7 +97,10 @@ def check_links():
             t = p.read_text(encoding="utf-8")
         except OSError:
             continue
-        for href in re.findall(r'href="([^"#?]+\.html)"', t):
+        # 只扫渲染出来的 HTML：<script> 里的 JS 模板串（href="../atoms/'+id+'.html"）
+        # 不是真链接，扫进去就是假阳性
+        vis = re.sub(r"(?s)<script.*?</script>|<style.*?</style>|<!--.*?-->", "", t)
+        for href in re.findall(r'href="([^"#?]+\.html)"', vis):
             if href.startswith(("http", "//")):
                 continue
             if not (p.parent / href).exists():
@@ -180,7 +183,9 @@ def mode_build_zh():
     for gen in ("tools/build_articles.py", "tools/build_compare.py",
                 "tools/build_daily.py", "tools/build_lecture.py",
                 "tools/build_atoms.py", "tools/build_cangjie.py",
-                "tools/build_site.py"):
+                "tools/build_pilot_report.py", "tools/build_mirror.py",
+                "tools/build_site.py", "tools/seal_seo.py",
+                "tools/build_sitemap.py"):
         r = sh([sys.executable, gen])
         log.append(f"- `{gen}` → {'ok' if r.returncode == 0 else 'FAIL'}"
                    + ("" if r.returncode == 0 else f"：{(r.stderr or '')[-200:]}"))
