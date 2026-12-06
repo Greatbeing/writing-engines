@@ -3,7 +3,7 @@
   "engine": "sanlian-writing",
   "topic": "公司楼下那家“只做早八人生意”的豆浆店，老板娘记得所有人的‘少糖去冰’",
   "angle": "用一家只营业三小时的早餐店，切开都市打工人‘被记住’的微小渴望与体面感",
-  "status": "approved",
+  "status": "published",
   "version": 2,
   "created": "2026-12-06T08:40:19",
   "history": [
@@ -11,9 +11,10 @@
     "v1 撰稿 checker=0.0（人工补稿）",
     "v1 评审 3/5 → reviewed",
     "v2 按评审意见重写：抽象结论换成场景、台词去掉配合感",
-    "v2 评审 5/5 → approved"
+    "v2 评审 5/5 → approved",
+    "发布"
   ],
-  "updated": "2026-12-06T09:01:53",
+  "updated": "2026-12-06T09:04:27",
   "checker": 0.0,
   "reviews": [
     {
@@ -42,5 +43,7 @@
       "gem": "它不是一家更会做生意的店，而是一家更会认人的店。",
       "gem_why": "不是A而是B结构，从前文所有细节里长出的结论句。"
     }
-  ]
+  ],
+  "published": "engines/sanlian-writing/examples/2026-12-06-只开三小时的豆浆店-记得每个人的少糖去冰.md",
+  "title": "只开三小时的豆浆店，记得每个人的少糖去冰"
 }
