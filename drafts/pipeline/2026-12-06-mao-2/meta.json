@@ -3,14 +3,15 @@
   "engine": "mao-writing",
   "topic": "老小区加装电梯，一楼和六楼的心病怎么解？",
   "angle": "用一楼和高层老人的真实冲突，把“公共利益”拆成采光、房价、出行三笔账，再谈怎么各让一步",
-  "status": "approved",
+  "status": "published",
   "version": 1,
   "created": "2026-12-06T11:22:08",
   "history": [
     "v1 撰稿 checker=0.0",
-    "v1 评审 4/5 → approved"
+    "v1 评审 4/5 → approved",
+    "发布"
   ],
-  "updated": "2026-12-06T11:54:08",
+  "updated": "2026-12-06T11:59:25",
   "checker": 0.0,
   "reviews": [
     {
@@ -26,5 +27,7 @@
       "gem": "存折上的数字，不能一句“大局”就抹了",
       "gem_why": "将抽象利益转化为具体物，击中痛点且克制"
     }
-  ]
+  ],
+  "published": "engines/mao-writing/examples/2026-12-06-一楼和六楼的账-该怎么算.md",
+  "title": "一楼和六楼的账，该怎么算？"
 }
