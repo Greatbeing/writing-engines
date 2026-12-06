@@ -3,14 +3,15 @@
   "engine": "luxun-writing",
   "topic": "论“存了等于会了” —— 收藏夹里的‘预备役’人生",
   "angle": "把‘收藏/点赞/转发’这三键，当成现代版的‘买书如山倒，读书如抽丝’的 indulgence certificate（赎罪券），剖析‘囤积替代行动’如何成为缓解焦虑的安慰剂。",
-  "status": "approved",
+  "status": "published",
   "version": 1,
   "created": "2026-12-06T08:10:58",
   "history": [
     "v1 撰稿 checker=2.6",
-    "v1 评审 4/5 → approved"
+    "v1 评审 4/5 → approved",
+    "发布"
   ],
-  "updated": "2026-12-06T08:26:23",
+  "updated": "2026-12-06T08:30:00",
   "checker": 2.6,
   "reviews": [
     {
@@ -26,5 +27,7 @@
       "gem": "",
       "gem_why": ""
     }
-  ]
+  ],
+  "published": "engines/luxun-writing/examples/2026-12-06-收藏夹里的-预备役-人生.md",
+  "title": "收藏夹里的“预备役”人生"
 }

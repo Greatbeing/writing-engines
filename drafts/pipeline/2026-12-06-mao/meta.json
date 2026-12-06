@@ -3,14 +3,15 @@
   "engine": "mao-writing",
   "topic": "社区食堂从“红火”到“冷清”只用了三个月：运营团队忽略了老人的“面子账”",
   "angle": "把“服务老人”拆解成“给台阶下、算细账、留熟人”，才能把食堂开下去",
-  "status": "reviewed",
-  "version": 1,
+  "status": "drafted",
+  "version": 2,
   "created": "2026-12-06T08:11:13",
   "history": [
     "v1 撰稿 checker=0.0",
-    "v1 评审 2/5 → reviewed"
+    "v1 评审 2/5 → reviewed",
+    "v2 修改 checker=0.0"
   ],
-  "updated": "2026-12-06T08:27:43",
+  "updated": "2026-12-06T08:31:23",
   "checker": 0.0,
   "reviews": [
     {
