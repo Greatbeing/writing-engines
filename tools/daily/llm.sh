@@ -19,7 +19,9 @@ fi
 BASE="${MAGPIE_BASE:-http://127.0.0.1:3425/v1}"
 MODEL="${LLM_MODEL:-group/daily}"
 CONNECT_TIMEOUT="${LLM_CONNECT_TIMEOUT:-30}"
-READ_TIMEOUT="${LLM_READ_TIMEOUT:-600}"
+# 单次生成的上限。系统提示加了六条失分点后变长，生成更慢，600s 不够。
+# 这个值必须小于 write.py 里 call_llm 的外层超时（1500s），否则内层先被杀。
+READ_TIMEOUT="${LLM_READ_TIMEOUT:-900}"
 
 if [ -n "${MAGPIE_GATEWAY_KEY:-}" ]; then
   exec python3 - "$SYS" "$USR" "$BASE" "$MODEL" "${MAGPIE_GATEWAY_KEY}" \
@@ -39,7 +41,10 @@ body = json.dumps(payload).encode()
 url = base.rstrip("/") + "/chat/completions"
 
 last = None
-for attempt in range(1, 4):
+# 重试交给上层（pipeline 的 write_with_gate 会带反馈重写）。
+# 这里多试 3 次，最坏是 3×630s≈1905s，会把外层 1500s 直接撞死；
+# 而且失败信息不带进下一篇，重试意义不大。这里只试 1 次，明确报错。
+for attempt in range(1, 2):
     req = urllib.request.Request(url, data=body, headers={
         "Content-Type": "application/json",
         "Authorization": "Bearer " + key,
@@ -51,9 +56,8 @@ for attempt in range(1, 4):
         sys.exit(0)
     except Exception as exc:                       # noqa: BLE001
         last = exc
-        print(f"[llm] 第 {attempt} 次失败：{type(exc).__name__}: {exc}", file=sys.stderr)
-        time.sleep(5 * attempt)
-print(f"[llm] magpie 调用连续失败：{last}", file=sys.stderr)
+        print(f"[llm] 失败：{type(exc).__name__}: {exc}", file=sys.stderr)
+print(f"[llm] magpie 调用失败：{last}", file=sys.stderr)
 sys.exit(4)
 PY
 fi

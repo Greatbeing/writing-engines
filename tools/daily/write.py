@@ -140,27 +140,6 @@ def sys_prompt(engine, issues=None):
 
 逐条自检时，每一项都要落在指纹写的区间内：**没超，也要有。**
 
-## 六条失分点：来自本项目真实评审记录
-
-下面六条不是理论，是把 13 篇稿子的评审意见（“最不像作者的一句”“一句话总结”）
-归并出来的，按出现频率排。写之前先过一遍，写完了再对一遍。
-
-1. **动作名不许进正文。** “小处切入”“揭底一句”“结尾回扣”这类词是给你选动作用的标签。
-   写进文章里，等于把说明书直接交给读者——这是最常被抓的一条。
-   正文里不许出现任何手法名、步骤名、结构名。
-2. **解释不出口。** 道理、原理、心理活动不要让叙述者自己讲出来。
-   把想说的换成：他手上的动作、他嘴里的话、他眼前的东西。
-   反例：“大脑分泌多巴胺，颁给你一张今日已上进的通行证。”
-   正例：“凌晨两点，手机还亮着，拇指往下划。”
-3. **不写小结句。** “这说明”“这就是第一个问题”“原来”“说白了”——
-   这类句子后面跟着的，多半是把刚写过的再说一遍。删掉，读者自己能接上。
-4. **不用泛指。** 不写“有的地方”“很多人”“当代年轻人”。
-   写具体的人、具体的数字、具体的场景；虚构可以，含糊不行。
-5. **结尾不升华。** 不排比、不总结、不给方案、不喊话。
-   停在一个动作、一句对话、一个画面上。
-6. **后半段别注水。** 同一个意思只说一遍。写到后半程觉得没料了，
-   就把篇幅砍到够用的地方，不要靠重复和感悟撑到字数。
-
 ## 标点
 
 中文引号一律用全角双引号 “ ”，**不要用「」『』**。
@@ -202,14 +181,23 @@ def expand_prompt(engine, avoid, prev, chars):
 """
 
 
-def call_llm(sysf, usrf):
-    r = sh([str(ROOT / "tools" / "daily" / "llm.sh"), str(sysf), str(usrf)], timeout=900)
+def call_llm(sysf, usrf, timeout=1500):
+    """调用模型。超时不抛异常，返回空串让上层重试。
+
+    超时值的来历：llm.sh 内部自己重试 3 次，每次读超时 600s + 连接 30s，
+    最坏 ~1905s。原来这里写 900s，比内层上限还小，于是每次都在内层还没
+    放弃时先把它杀掉，TimeoutExpired 一路把整条流水线打崩。
+    现在外层给到 1500s（覆盖单次最长生成 + 余量），并且捕获超时：
+    模型慢是常态，不该等于流程崩溃。
+    """
+    try:
+        r = sh([str(ROOT / "tools" / "daily" / "llm.sh"), str(sysf), str(usrf)], timeout=timeout)
+    except subprocess.TimeoutExpired:
+        print(f"[llm] 超时（>{timeout}s），本轮放弃这次调用", file=sys.stderr)
+        return ""
     if r.returncode != 0:
         raise RuntimeError(f"模型调用失败（{r.returncode}）：{(r.stderr or '').strip()[:500]}")
-    out = r.stdout.strip()
-    if not out:
-        raise RuntimeError("模型返回空")
-    return out
+    return r.stdout.strip()
 
 
 def check_score(engine, path):

@@ -19,7 +19,9 @@ EnvironmentFile=-$HOME/.dsh/.env
 ExecStart=/bin/bash -lc "cd $H && git pull -q --rebase --autostash origin master && $PY -u tools/pipeline/pipeline.py $a"
 StandardOutput=append:$H/drafts/daily/logs/pipe-$n.out
 StandardError=append:$H/drafts/daily/logs/pipe-$n.err
-TimeoutStartSec=5400
+# 一轮 step 最多推进 2 篇，每篇最多 3 次生成，单次生成上限 1500s（call_llm），
+# 最坏 ~9000s。原来 5400s 会在最慢的情况下被 systemd 杀掉，跑了一半不留痕。
+TimeoutStartSec=10800
 EOF
   { echo "[Timer]"; for c in "$@"; do echo "OnCalendar=$c"; done; echo "Persistent=true"; echo "[Install]"; echo "WantedBy=timers.target"; } >"$U/writing-pipe-$n.timer"
   systemctl --user daemon-reload; systemctl --user enable --now "writing-pipe-$n.timer"; echo "installed $n"

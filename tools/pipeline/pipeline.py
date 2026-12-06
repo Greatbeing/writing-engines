@@ -134,12 +134,20 @@ def do_topic(engine=None, tag=None):
 
 
 # ---------- 2. 撰稿 / 4. 修改 ----------
-def write_with_gate(engine, user, skill=None):
-    """撰稿并过机械门禁（字数/违禁词/checker）；最多 3 稿。"""
+def write_with_gate(engine, user, skill=None, max_tries=3):
+    """撰稿并过机械门禁（字数/违禁词/checker）；最多 max_tries 稿。
+
+    模型超时（返回空串）算「这一轮没结果」，不算「稿子不合格」：
+    再重试只会把 25 分钟的等待乘以 3，所以直接放弃本轮。
+    没过的稿子留着状态不变，下一轮定时器会再试。
+    """
     system = W.sys_prompt(engine) if skill is None else W.sys_prompt(engine).replace(W.skill_body(engine), skill)
     fb = ""
-    for _ in range(3):
+    for _ in range(max_tries):
         text = llm(system, user + fb)
+        if not text:
+            print("[撰稿] 模型超时或返回空，放弃本轮", file=sys.stderr)
+            return None, None
         bad = W.judge(text, engine)
         tmp = WORK / "probe.md"
         tmp.write_text(text, encoding="utf-8")
@@ -207,20 +215,14 @@ def do_revise(d, meta):
         f"【一条铁律】{lesson or '（无）'}\n\n"
         f"【评审总结】{note or '（无）'}\n\n"
         "改法，按顺序做：\n"
-        "1. 先判断评审说的是“某几句不好”还是“结构有问题”。是后者就重排结构——"
+        "1. 先判断评审说的是「某几句不好」还是「结构有问题」。是后者就重排结构——"
         "题目可以留，但段落顺序和推进方式不要照抄上一版。\n"
-        "2. 解释性、感悟性、总结性的段落要**换掉**，不是删掉了事："
-        "拿掉之后必须有一个具体场景、动作或对话顶上。\n"
-        "3. 硬指标：正文 850–2200 汉字，门禁卡这一条。删多了就补到 900 以上——"
-        "只许用新的具体内容补，不许用形容词、排比、感叹凑字数。\n"
+        "2. 删掉所有解释性、感悟性、总结性的段落。上一版失分基本都在这类段落上。\n"
+        "3. 删完篇幅会掉，用**新的具体场景、动作或对话**补回来；"
+        "不许用形容词、排比、感叹凑字数。\n"
         f"4. 同一个意思只说一遍。上一版 {n_prev} 字，这一版不要明显更长。\n"
         f"{NO_PADDING}\n\n"
-        f"原稿：\n---\n{prev}\n---\n\n"
-        "格式（机械门禁的硬要求，少一条就被打回重写）：\n"
-        "· 第一行是 `# 标题`，标题可微调措辞，但这一行必须有；\n"
-        "· 结尾另起一行 `> 综合创作。`；\n"
-        "· 正文 850–2200 汉字。\n"
-        "输出修改后的完整文章。"
+        f"原稿：\n---\n{prev}\n---\n输出修改后的完整文章。"
     )
     text, sc = write_with_gate(meta["engine"], user)
     if not text:
@@ -404,19 +406,31 @@ def commit(msg):
 
 
 def step(batch=None):
-    """撰稿端：推进所有能推进的稿子；在途稿不足 batch 就补新题（引擎互不相同）。"""
+    """撰稿端：推进所有能推进的稿子；在途稿不足 batch 就补新题（引擎互不相同）。
+
+    逐篇 try/except：一篇文章出错（模型超时、输出无法解析）不该拖垮整批。
+    失败只记录，状态不变，下一轮定时器会再试。
+    """
     batch = BATCH if batch is None else batch
     live = [(d, m) for d, m in pieces() if m["status"] not in ("published", "rejected")]
     while len(live) < batch:
-        d, m = do_topic()
+        try:
+            d, m = do_topic()
+        except Exception as exc:                       # noqa: BLE001
+            print(f"[选题] 失败，跳过：{type(exc).__name__}: {exc}", file=sys.stderr)
+            break
         live.append((d, m))
     for d, m in live:
-        if m["status"] == "topic":
-            do_draft(d, m)
-        elif m["status"] == "reviewed":
-            do_revise(d, m)
-        elif m["status"] == "approved":
-            do_publish(d, m)
+        try:
+            if m["status"] == "topic":
+                do_draft(d, m)
+            elif m["status"] == "reviewed":
+                do_revise(d, m)
+            elif m["status"] == "approved":
+                do_publish(d, m)
+        except Exception as exc:                       # noqa: BLE001
+            print(f"[撰稿] {m.get('id')} 失败，跳过：{type(exc).__name__}: {exc}", file=sys.stderr)
+            continue
     commit("pipeline: 撰稿端推进")
 
 
@@ -435,7 +449,11 @@ def review_all(stale_hours=0):
                 age = 0
             if age < stale_hours:
                 continue
-        do_review(d, m)
+        try:
+            do_review(d, m)
+        except Exception as exc:                       # noqa: BLE001
+            print(f"[评审] {m.get('id')} 失败，跳过：{type(exc).__name__}: {exc}", file=sys.stderr)
+            continue
         n += 1
     if n:
         commit("pipeline: 评审端推进")
