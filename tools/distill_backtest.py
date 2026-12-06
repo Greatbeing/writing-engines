@@ -35,8 +35,8 @@ def human_atoms(engine):
 
 def pick_next():
     done = set(re.findall(r"^### \S+ · (\S+-writing)", REPORT.read_text(encoding="utf-8"), re.M)) if REPORT.exists() else set()
-    engines = sorted(p.parent.name for p in ROOT.glob("engines/*-writing/references/atom-ops.md")
-                     if len(list(p.parent.glob("examples/*.md"))) >= 3)
+    engines = sorted(p.parent.parent.name for p in ROOT.glob("engines/*-writing/references/atom-ops.md")
+                     if len(list(p.parent.parent.glob("examples/*.md"))) >= 3)
     todo = [e for e in engines if e not in done]
     return (todo or engines)[0]
 
