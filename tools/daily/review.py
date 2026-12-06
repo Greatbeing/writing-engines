@@ -9,7 +9,7 @@
   drafts/daily/reviews/YYYY-MM-DD.md   人读的评审
   drafts/daily/state.json 的 reviews[]  机读记录（分数、结论）
 
-判据：拿该引擎 SKILL.md 的「风格指纹」逐条核对，给 1–5 分。
+判据：拿该引擎 SKILL.md 的“风格指纹”逐条核对，给 1–5 分。
   ≥4  合格
    3   勉强（指出必须改的一句）
   ≤2  不合格（评审里标红，并在 state 里标记 needs_fix，供人决定是否撤稿）
@@ -31,7 +31,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(os.environ.get("WRITING_HOME", Path(__file__).resolve().parents[2])).resolve()
-# 提示词临时文件放在仓库外：它包含整份 SKILL.md，放在仓库内会被 lint 的「语料全文」规则误判
+# 提示词临时文件放在仓库外：它包含整份 SKILL.md，放在仓库内会被 lint 的“语料全文”规则误判
 WORK = Path(tempfile.mkdtemp(prefix="writing-daily-"))
 DAILY = ROOT / "drafts" / "daily"
 STATE = DAILY / "state.json"
@@ -57,7 +57,7 @@ def save_state(st):
 
 
 def fingerprints(engine):
-    """只取 SKILL.md 里「风格指纹」一节 —— 评审要对照的就是它。"""
+    """只取 SKILL.md 里“风格指纹”一节 —— 评审要对照的就是它。"""
     text = (ROOT / "engines" / engine / "SKILL.md").read_text(encoding="utf-8")
     m = re.search(r"^##\s*风格指纹.*?$(.*?)(?=^##\s|\Z)", text, re.M | re.S)
     return (m.group(1).strip() if m else "(该引擎未列出风格指纹)")
@@ -70,7 +70,7 @@ def score(engine, path):
 
 
 def extract_issues(review):
-    """从「指纹逐条核对」表里抽出判为“不过”的那些项，供写作端下次自查。"""
+    """从“指纹逐条核对”表里抽出判为“不过”的那些项，供写作端下次自查。"""
     issues = []
     for line in review.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -81,10 +81,10 @@ def extract_issues(review):
 
 
 def extract_gems(review, article):
-    """从评审里取「惊艳句」与「这一课」。
+    """从评审里取“惊艳句”与“这一课”。
 
     惊艳句必须逐字出现在原文里（防止评审改写或编造），每篇最多 2 句，8–80 字。
-    这一课 ≤60 字，写「无」或空即不收。
+    这一课 ≤60 字，写“无”或空即不收。
     """
     def section(name):
         m = re.search(rf"^##\s*{name}\s*\n(.*?)(?=^##\s|\Z)", review, re.S | re.M)
@@ -94,7 +94,7 @@ def extract_gems(review, article):
     sec = section("惊艳句")
     if sec and not re.fullmatch(r"[（(]?无[)）。.]?", sec):
         for m in re.finditer(r"^>\s*(.+?)\s*$\n+(?:理由[：:]\s*(.+))?", sec, re.M):
-            text = m.group(1).strip().strip("「」“”\"")
+            text = m.group(1).strip().strip("“”“”\"")
             why = (m.group(2) or "").strip()
             if 8 <= len(text) <= 80 and text in article and len(gems) < 2:
                 gems.append({"text": text, "why": why})
@@ -139,7 +139,7 @@ def main():
         "你是一位严苛的中文文学编辑。只输出评审本身，不要寒暄。"
         "评审要具体到句子，不说‘结构不错’这类空话。",
         encoding="utf-8")
-    usrf.write_text(f"""请评审下面这篇文章。它由「{engine}」引擎生成。
+    usrf.write_text(f"""请评审下面这篇文章。它由“{engine}”引擎生成。
 
 引擎要求的风格指纹（逐条核对，每条给 过 / 不过 / 部分）：
 {fingerprints(engine)}
@@ -163,17 +163,17 @@ def main():
 原句：（逐字引出）
 改法：（改后的整句）
 类型：改写 或 指纹修补
-（「改写」= 让这句话本身更好：更具体、更准、更有画面或节奏；「指纹修补」= 只为补齐某条指纹而加词，如句首加口语词。
-优先给「改写」；只有全文确实挑不出可改写的句子时才给「指纹修补」，并如实标注。
+（“改写”= 让这句话本身更好：更具体、更准、更有画面或节奏；“指纹修补”= 只为补齐某条指纹而加词，如句首加口语词。
+优先给“改写”；只有全文确实挑不出可改写的句子时才给“指纹修补”，并如实标注。
 禁止为凑指标往好句子里硬塞词。）
 
 ## 惊艳句
 （从原文中逐字摘出，最多 2 句；格式：`> 原句` 下一行 `理由：……`。
 标准极高：必须同时满足——①读到会停下来重读；②换一个字就变差；③不是套话、不是金句腔、不是排比；④离开上下文单独拿出来仍然成立。
-宁缺毋滥：大多数文章一句都没有，没有就只写「无」。）
+宁缺毋滥：大多数文章一句都没有，没有就只写“无”。）
 
 ## 这一课
-（一条可复用的写作经验，一句话，≤60 字，必须是能照着做的动作，如「写一个地方只写一样东西」；不许写道理和感悟。没有够格的就写「无」。）
+（一条可复用的写作经验，一句话，≤60 字，必须是能照着做的动作，如“写一个地方只写一样东西”；不许写道理和感悟。没有够格的就写“无”。）
 
 ## 评分
 X / 5（只给数字）

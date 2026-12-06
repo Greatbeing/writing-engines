@@ -3,10 +3,10 @@
  * 结构即论点：
  *   外环 17 个引擎 + 按语·评点，各自带一圈原子（花瓣）；
  *   内环 19 个族，按成员方位排好序，丝线从外环的原子拉向内环的族；
- *   63 个「独有」原子没有丝线——那是各家私有的手法，一眼能看出来。
+ *   63 个“独有”原子没有丝线——那是各家私有的手法，一眼能看出来。
  *
  * 所以这张图讲的是：外环是各家，内环是公共手法，中间的丝线是同一套动作在不同文风里的走线。
- * 动效走「墨在纸上洇开」：引擎先落墨，原子自各家渗出，族从中心飞出成环，最后丝线缝合。
+ * 动效走“墨在纸上洇开”：引擎先落墨，原子自各家渗出，族从中心飞出成环，最后丝线缝合。
  */
 (function () {
   'use strict';
@@ -298,7 +298,7 @@
 
     /* 复位：位置先落在目标上，动画从引擎处开始。
        普通 resize 不重排，只换目标位，让节点自己滑过去——
-       否则手机地址栏一收一放，整张图会「塌」回引擎再散开。 */
+       否则手机地址栏一收一放，整张图会“塌”回引擎再散开。 */
     if (reinit !== false) {
       engineNodes.forEach(function (e) { e.x = e.tx; e.y = e.ty; e.vx = e.vy = 0; });
       atomNodes.forEach(function (a) {
@@ -373,7 +373,7 @@
     L.forEach(function (lk) {
       var s = lk.s, t = lk.t;
       /* 最后缝合：族落位之后丝线才一段段接上；朱红的公共走线再慢半拍，
-         让「私有的先静、公共的后连」这个次序看得出来 */
+         让“私有的先静、公共的后连”这个次序看得出来 */
       var stitch = reduce ? 1 : eased((el - (t.span >= 5 ? 1.34 : 1.18)) / 0.55);
       var vis = Math.min(s.appear, t.appear) * stitch;
       if (vis <= 0.01) return;
@@ -404,7 +404,7 @@
     });
     ctx.globalAlpha = 1;
 
-    /* 朱红走线上的墨滴：手法从一家流向公共的族，让「流动」看得见。
+    /* 朱红走线上的墨滴：手法从一家流向公共的族，让“流动”看得见。
        低端设备（帧耗时持续超预算）自动省掉这一层，丝线本身不受影响。 */
     if (!reduce && !perf.low) {
       var flow = eased((el - 1.9) / 0.8);
@@ -914,7 +914,7 @@
     window.addEventListener('pointerup', onUp);
     cv.addEventListener('click', onClick);
     cv.addEventListener('pointerleave', function (ev) {
-      /* 指针移进面板里的「查看讲透」链接时不算离开画布，
+      /* 指针移进面板里的“查看讲透”链接时不算离开画布，
          否则链接会在点中它之前消失 */
       if (panel && ev.relatedTarget && panel.contains(ev.relatedTarget)) return;
       hover = null; showPanel(sel, true); repaint();

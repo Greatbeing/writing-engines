@@ -1,6 +1,6 @@
 # 原子操作详解（公文）
 
-本文件只登记原子编号与族标签，供原子总库与 lint A1–A3 对照；手法正文以 SKILL.md「原子」1–9 为准，讲透见 atoms/explain/gongwen-writing.md。
+本文件只登记原子编号与族标签，供原子总库与 lint A1–A3 对照；手法正文以 SKILL.md“原子”1–9 为准，讲透见 atoms/explain/gongwen-writing.md。
 
 ---
 

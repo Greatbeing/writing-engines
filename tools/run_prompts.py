@@ -7,7 +7,7 @@
 
 支持断言：checker_max / min_chars / length_max / no_regex / any_regex / count_min / count_max；
 manual 只列出不判定。字数口径统一用 checker 的 chars（去 markdown 标记、去空白后的字符数，
-含标点），与 ai-flavor-checker 报告的「规模」一致。
+含标点），与 ai-flavor-checker 报告的“规模”一致。
 退出码：0 全过，1 有失败，2 参数错。
 """
 import importlib.util,json,re,sys

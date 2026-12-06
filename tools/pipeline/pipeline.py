@@ -11,14 +11,14 @@
                                              ↘ rejected
 每一步都只看 meta.json 的状态推进，所以任一台机器挂了，另一台下次接着跑。
 
-评审标准（取代旧的「指纹逐条打勾」）：
+评审标准（取代旧的“指纹逐条打勾”）：
   1. 读者会不会读下去（1–5）
   2. 最像这位作者的一处、最不像的一处（各引一句）
   3. 只改一处：原句 → 改句
-  指纹只作证据，不计分。禁止「为了凑指纹而加词」的建议。
+  指纹只作证据，不计分。禁止“为了凑指纹而加词”的建议。
 
 引擎迭代（evolve，每周一次/引擎）：
-  汇总该引擎近期评审里「最不像」的句子 → 让模型给 SKILL.md 提一处修改 →
+  汇总该引擎近期评审里“最不像”的句子 → 让模型给 SKILL.md 提一处修改 →
   同一选题用旧版、新版各写一篇 → 评审人盲比（顺序随机）→
   新版赢且 lint 通过才落盘，否则只留提案记录。
 
@@ -50,7 +50,7 @@ WORK = Path(tempfile.mkdtemp(prefix="writing-pipe-"))
 MAX_REVISE = 2
 PASS_STARS = 4
 
-NO_PADDING = ("禁止的建议：为了让某条风格指纹「出现」而往句子里加词（例如在句首加「说白了」）。"
+NO_PADDING = ("禁止的建议：为了让某条风格指纹“出现”而往句子里加词（例如在句首加“说白了”）。"
               "指纹是这位作者的自然倾向，不是配额。好的修改只会让句子更像人话、更准。")
 
 
@@ -101,7 +101,7 @@ def do_topic(engine=None, tag=None):
     engine = engine or pick_engine()
     avoid = W.existing_titles(engine) + [m.get("topic", "") for _, m in pieces()]
     out = llm("你是一位资深选题编辑。只输出 JSON。",
-              f"""为写作引擎「{engine}」出 3 个选题，再自己挑最好的一个。
+              f"""为写作引擎“{engine}”出 3 个选题，再自己挑最好的一个。
 
 引擎文档摘要：
 {W.skill_body(engine)[:1500]}
@@ -152,7 +152,7 @@ def write_with_gate(engine, user, skill=None):
 
 
 def draft_prompt(meta):
-    return (f"用「{meta['engine']}」写一篇中文文章。题目方向：{meta['topic']}。切口：{meta['angle']}。\n"
+    return (f"用“{meta['engine']}”写一篇中文文章。题目方向：{meta['topic']}。切口：{meta['angle']}。\n"
             "正文 1000–1400 汉字；第一行 `# 标题`；结尾另起一行 `> 综合创作。`；不点名真人真品牌。只输出文章。")
 
 
@@ -194,7 +194,7 @@ REVIEW_SYS = ("你是一位严苛的中文文学编辑，替读者把关。判�
 
 
 def review_text(engine, text):
-    out = llm(REVIEW_SYS, f"""评审这篇「{engine}」引擎写的文章。
+    out = llm(REVIEW_SYS, f"""评审这篇“{engine}”引擎写的文章。
 
 作者风格参考（只作证据，不逐条打分）：
 {W.skill_body(engine)[:2000]}
@@ -208,12 +208,12 @@ def review_text(engine, text):
 ```json
 {{"readability":1-5,"most_like":"最像作者的一句（原文）","least_like":"最不像作者/最像AI的一句（原文）",
 "fix_from":"要改的原句","fix_to":"改后的句子","stars":1-5,"note":"一句话",
-"lesson":"一条能直接拿去用的做法（祈使句，≤40字，如「写人物先写他手上的活，别先写心情」）；只讲道理、抽不出就空字符串",
+"lesson":"一条能直接拿去用的做法（祈使句，≤40字，如“写人物先写他手上的活，别先写心情”）；只讲道理、抽不出就空字符串",
 "gem":"全文最值得重读的一句原文，逐字摘；没有就空字符串",
 "gem_why":"这一句为什么经得起重读（≤30字，说手法不说感想）"}}
 ```
 stars：5 可以署名发表；4 小瑕疵可发；3 要改；≤2 题或结构有问题。
-lesson 收「怎么做」，不收「要有感染力」这类道理；gem 宁缺毋滥，多数文章一句都没有。""")
+lesson 收“怎么做”，不收“要有感染力”这类道理；gem 宁缺毋滥，多数文章一句都没有。""")
     j = json_block(out)
     j["text"] = out
     return j
@@ -223,7 +223,7 @@ def do_review(d, meta):
     body = last_draft(d, meta)
     rv = review_text(meta["engine"], body)
     # 句库只要原文里真有的句子：模型摘错一个字就丢掉，不修
-    gem = str(rv.get("gem") or "").strip().strip("「」\"'“”")
+    gem = str(rv.get("gem") or "").strip().strip("“”\"'“”")
     if not gem or gem not in body.replace("\n", ""):
         rv["gem"], rv["gem_why"] = "", ""
     rv["lesson"] = str(rv.get("lesson") or "").strip()[:80]
@@ -273,12 +273,12 @@ def evolve(engine=None, dry=False):
     rs = cands.get(eng, [])
     evidence = "\n".join(f"- {r.get('stars')}/5 最不像：{r.get('least_like')}｜建议：{r.get('fix_to')}" for r in rs[-8:])
     intel = PIPE / "_intel" / f"{eng}.md"
-    if intel.exists():  # 外部情报：对标账号新文章里「引擎没写到的新手法」
+    if intel.exists():  # 外部情报：对标账号新文章里“引擎没写到的新手法”
         evidence += "\n\n外部对标文章拆解（节选）：\n" + intel.read_text(encoding="utf-8")[-3000:]
     old = W.skill_body(eng)
-    prop = llm("你是写作引擎的维护者。只输出 JSON。" + NO_PADDING, f"""下面是引擎「{eng}」的 SKILL.md 和近期评审证据。
+    prop = llm("你是写作引擎的维护者。只输出 JSON。" + NO_PADDING, f"""下面是引擎“{eng}”的 SKILL.md 和近期评审证据。
 找出证据背后最常见的一个病根，给 SKILL.md 提**一处**修改（新增或替换一段，≤200 字）。
-不要加配额式规则（「至少出现 N 次」）；写成作者的做法和理由。
+不要加配额式规则（“至少出现 N 次”）；写成作者的做法和理由。
 
 证据：
 {evidence or '（无）'}
@@ -309,8 +309,8 @@ SKILL.md：
     if a and b:
         flip = random.random() < 0.5
         x, y = (b, a) if flip else (a, b)
-        out = llm(REVIEW_SYS, f"两篇同题文章，哪篇更值得读完、更像「{eng}」的作者？\n\n【甲】\n{x}\n\n【乙】\n{y}\n\n"
-                              "先写 100 字理由，最后一行只写「甲」或「乙」。")
+        out = llm(REVIEW_SYS, f"两篇同题文章，哪篇更值得读完、更像“{eng}”的作者？\n\n【甲】\n{x}\n\n【乙】\n{y}\n\n"
+                              "先写 100 字理由，最后一行只写“甲”或“乙”。")
         pick = out.strip().splitlines()[-1]
         new_won = ("甲" in pick) == flip
         winner, verdict = ("new" if new_won else "old"), out
@@ -375,7 +375,7 @@ def step(batch=None):
 
 
 def review_all(stale_hours=0):
-    """评审所有待评稿。stale_hours>0 时只评「放了超过这么久还没人评」的稿子——
+    """评审所有待评稿。stale_hours>0 时只评“放了超过这么久还没人评”的稿子——
     评审机不在线时由撰稿机兜底，评审机回来照常评新的，不会重复。"""
     now = dt.datetime.now()
     n = 0

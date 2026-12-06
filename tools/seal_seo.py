@@ -46,7 +46,7 @@ def seal_one(p: Path) -> tuple[bool, str]:
     if not m:
         return False, "无 <title>"
     title = m.group(1).strip()
-    # title 里已经带了「 · 采风」后缀，og:title 用原样
+    # title 里已经带了“ · 采风”后缀，og:title 用原样
     d = RE_DESC.search(t)
     desc = d.group(1) if d else ""
     url = canon_for(rel)

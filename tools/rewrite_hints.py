@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""行级改写建议：把「你这篇 72 分」变成「第 3 句，这五个字删掉」。
+"""行级改写建议：把“你这篇 72 分”变成“第 3 句，这五个字删掉”。
 
 用法：
     python tools/rewrite_hints.py 稿子.md
@@ -10,12 +10,12 @@
 
 为什么要有这一步
 ----------------
-ai-flavor-checker 会告诉你「AI 味 72 分，硬档命中 3 处」。对一个想学写作的人，
+ai-flavor-checker 会告诉你“AI 味 72 分，硬档命中 3 处”。对一个想学写作的人，
 这句话没有用——他不知道是哪三处，也不知道改成什么。
 
 这个脚本做两件事：
 1. **定位**：每个问题落到具体句子、具体字。
-2. **给改法**：每条规则都写明「为什么」和「怎么改」，并给一个只改这一句的示例。
+2. **给改法**：每条规则都写明“为什么”和“怎么改”，并给一个只改这一句的示例。
 
 白名单原则：只处理清单里列出的规则。没命中的句子一个字都不动，
 不重排段落，不改结构。改写建议是**建议**，不自动写回原文件。
@@ -38,7 +38,7 @@ _spec.loader.exec_module(aifc)
 
 # ---------------------------------------------------------------- 规则表
 # 每条规则：{id, 检测函数, 为什么, 怎么改, 示例}
-# 示例一律是「只改这一句」的最小改动，不是重写。
+# 示例一律是“只改这一句”的最小改动，不是重写。
 
 HARD_REPLACE = {
     "赋能": "帮上忙／起到作用", "抓手": "办法／切入点", "闭环": "完整走完一遍",
@@ -72,10 +72,10 @@ def hint_hard(sent):
     ws = hits_in(sent, aifc.HARD_OFFICIAL)
     if not ws:
         return None
-    reps = [f"「{w}」→ {HARD_REPLACE.get(w, '换成一个具体的动作或事实')}" for w in ws]
+    reps = [f"“{w}”→ {HARD_REPLACE.get(w, '换成一个具体的动作或事实')}" for w in ws]
     return {
         "rule": "硬档黑话",
-        "why": "这类词不是错字，是「看起来像结论，其实什么都没说」。出现即扣。",
+        "why": "这类词不是错字，是“看起来像结论，其实什么都没说”。出现即扣。",
         "how": "要么换成具体动作，要么整句删掉——多数情况下删掉后句子更清楚。",
         "detail": reps,
     }
@@ -83,7 +83,7 @@ def hint_hard(sent):
 
 def hint_soft(sent):
     ws = hits_in(sent, aifc.SOFT_OFFICIAL)
-    # 「这一」后接量词时是指示代词，不是连接词，不提示（与 checker 同一规则）
+    # “这一”后接量词时是指示代词，不是连接词，不提示（与 checker 同一规则）
     if "这一" in ws and aifc.RE_YIZHE_DEMON.search(sent):
         rest = [w for w in ws if w != "这一"]
         ws = rest
@@ -91,9 +91,9 @@ def hint_soft(sent):
         return None
     return {
         "rule": "连接词偏多",
-        "why": "「因此／然而／此外」本身合法，密度高说明句子之间靠连接词撑着，不是靠内容衔接。",
+        "why": "“因此／然而／此外”本身合法，密度高说明句子之间靠连接词撑着，不是靠内容衔接。",
         "how": "删掉连接词，让两句话直接并排；读者读得懂逻辑，就不需要路标。",
-        "detail": [f"「{w}」→ 试着删掉，看句意是否还成立" for w in ws],
+        "detail": [f"“{w}”→ 试着删掉，看句意是否还成立" for w in ws],
     }
 
 
@@ -103,9 +103,9 @@ def hint_abstract(sent):
         return None
     return {
         "rule": "抽象名词",
-        "why": "「价值／意义／本质／格局」单用无罪，但一句话里出现两个以上，通常是在用大词代替具体的事。",
+        "why": "“价值／意义／本质／格局”单用无罪，但一句话里出现两个以上，通常是在用大词代替具体的事。",
         "how": "问自己：这个词具体指什么？把答案写出来替换它。",
-        "detail": [f"「{w}」→ 具体是什么？" for w in ws],
+        "detail": [f"“{w}”→ 具体是什么？" for w in ws],
     }
 
 
@@ -114,7 +114,7 @@ def hint_formula(sent):
     if not m:
         return None
     return {
-        "rule": "「不是A而是B」公式",
+        "rule": "“不是A而是B”公式",
         "why": "这个句式用一次是有力的，反复用变成腔调。多数情况下它想说的是：A 不对，B 才对。",
         "how": "拆成两句：先说 A 的问题（给一个事实），再说 B（给一个事实）。",
         "detail": [f"命中：{m.group(0)}…"],
@@ -134,7 +134,7 @@ def hint_long(sent):
         "rule": "长句（≥60 字）",
         "why": f"这一句 {len(core)} 字。长句不是错，但中文一口气读不完时，读者会断错地方。",
         "how": "在下面标的位置断成两句；断完读一遍，如果第二句缺主语就补上。",
-        "detail": [f"建议断在：「{sent[max(0,mid-8):mid]}」/「{sent[mid+1:mid+9]}」"],
+        "detail": [f"建议断在：“{sent[max(0,mid-8):mid]}”/“{sent[mid+1:mid+9]}”"],
     }
 
 
@@ -148,7 +148,7 @@ def hint_parallel(sents, idx):
             "rule": "排比同构（连续 ≥3 句）",
             "why": "三句结构相同，读起来有气势，但也容易被当成模板。",
             "how": "留两句最强的，第三句换结构：改成一个短句、一个反问、或一个具体细节。",
-            "detail": [f"从「{sents[idx-2][0][:12]}…」起共 {run} 句同构"],
+            "detail": [f"从“{sents[idx-2][0][:12]}…”起共 {run} 句同构"],
         }
     return None
 
@@ -184,7 +184,7 @@ def render_text(path, res, prof, sents, findings):
            f"  命中问题句：{len(findings)} 句（占 {len(findings)/max(1,len(sents)):.0%}）", "",
            "  说明：只处理清单内的规则；没列出的句子一个字都不动。建议要人过一遍再改。", ""]
     if not findings:
-        out.append("  没有命中任何规则。这篇在「AI 腔」这一维度上没问题。")
+        out.append("  没有命中任何规则。这篇在“AI 腔”这一维度上没问题。")
         return "\n".join(out)
     for f in findings:
         out.append(f"  ── 第 {f['index']} 句 ──")

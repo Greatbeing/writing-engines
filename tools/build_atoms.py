@@ -1,7 +1,7 @@
 """把 atoms/explain/*.md 生成为线上原子库 docs/atoms/。
 
 页面结构：
-  /atoms/            网络图（引擎在环上、族在中间、丝线缝合公共手法）+ 按「档位 → 族」的完整清单
+  /atoms/            网络图（引擎在环上、族在中间、丝线缝合公共手法）+ 按“档位 → 族”的完整清单
   /atoms/<id>.html   单个原子讲透页
 数据来源：atoms/index.json（权威编号与族）+ atoms/explain/<engine>.md（讲透正文）
 """
@@ -162,7 +162,7 @@ def parse_explain(path):
 
 
 def graph_payload(items, short):
-    """网络图的数据：引擎、族、原子。族「独有」不进图——它没有丝线，这正是它的意思。"""
+    """网络图的数据：引擎、族、原子。族“独有”不进图——它没有丝线，这正是它的意思。"""
     eng_order = [e for e in ba.ENGINES if e in {i["engine"] for i in items}]
     for e in sorted({i["engine"] for i in items}):
         if e not in eng_order:
@@ -220,7 +220,7 @@ def main():
 
     for it in items:
         src = re.sub(r"^\*\*族\*\*.*$", "", it["md"], count=1, flags=re.M)
-        # 列表/引用前补空行，否则 markdown 会把「- 」并进上一段
+        # 列表/引用前补空行，否则 markdown 会把“- ”并进上一段
         src = re.sub(r"(?m)^(?![ \t]*(?:[-*+] |\d+\. |>))(.+)\n(?=[ \t]*(?:[-*+] |\d+\. |>))", r"\1\n\n", src)
         body = markdown.markdown(src, extensions=["sane_lists"])
         content = (f'<article class="ad"><div class="crumb"><a href="index.html">原子库</a> · '

@@ -54,7 +54,7 @@ echo "用一句话解释什么叫零度叙述" | tools/agents/ask.sh claude -
 
 ## 三、实测数据（being，2026-11-26）
 
-同一句极短任务「只回复：ok」：
+同一句极短任务“只回复：ok”：
 
 | 工具 | 耗时 | 备注 |
 |---|---|---|
@@ -98,7 +98,7 @@ echo "用一句话解释什么叫零度叙述" | tools/agents/ask.sh claude -
 ## 六、和每日流水线的关系
 
 `tools/daily/` 的写作端**不用**这四个 agent，直接调 `tools/daily/llm.sh`（一次 magpie 请求）。
-评审端同理。只有当你想要「第二意见」时才加：
+评审端同理。只有当你想要“第二意见”时才加：
 
 ```bash
 # 在 review.py 之后追加一次 claude 评审，两方分歧大的稿子人工看

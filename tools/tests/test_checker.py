@@ -9,7 +9,7 @@ checker v0.2 的回归测试。
 三个层次：
 1. 黄金样本：一段真·人类散文（0-30 分），一段真·AI 腔（≥45 分）。
 2. 文体感知：同一段文本在不同引擎下的分数关系必须符合设计意图。
-   —— 这是 v0.1 完全缺失的一类断言，也是「文体感知评分」的最小证明。
+   —— 这是 v0.1 完全缺失的一类断言，也是“文体感知评分”的最小证明。
 3. 语料回归（可选）：若 tools/tests/fixtures/local/ 下有 21 篇原文，
    逐篇断言全部低于各自引擎门槛。原文受版权保护，不入库，见 sources/INDEX.md。
 
@@ -51,12 +51,12 @@ AI_LIKE = (
     "我们需要重新审视个体与系统之间的关系，从而在更高层面上实现对齐与赋能。"
 )
 
-# 引号访谈密集 + 不是A而是B 的三联体典型段落，用来验证「不能惩罚自家装置」
+# 引号访谈密集 + 不是A而是B 的三联体典型段落，用来验证“不能惩罚自家装置”
 HUMAN_VOICE_DEVICES = (
-    "「我一个月工资七千，房租两千八。」沪漂零零后响响说，"
-    "「剩下的钱，全花在让自己看起来不像打工人上。」"
+    "“我一个月工资七千，房租两千八。”沪漂零零后响响说，"
+    "“剩下的钱，全花在让自己看起来不像打工人上。”"
     "不是说年轻人不爱存钱，而是这个城市先把他们的钱花掉了。"
-    "「你看这个杯子，」她举起来，「三十块，能让我高兴一个礼拜。」"
+    "“你看这个杯子，”她举起来，“三十块，能让我高兴一个礼拜。”"
     "不是因为它便宜，而是因为它是我自己挑的。"
 )
 
@@ -118,7 +118,7 @@ class TestEngineAwareness(unittest.TestCase):
         self.assertGreater(s1, s2, "长句分数未随占比下降，仍是绝对计数")
 
     def test_short_text_not_inflated(self):
-        """不足 400 字按 400 归一：短文里一个「因此」不该直接炸分。"""
+        """不足 400 字按 400 归一：短文里一个“因此”不该直接炸分。"""
         tiny = "因此，我走了。"
         res = aifc.score_text(tiny, PROFILES["generic"])
         self.assertLess(res["total"], 20, f"短文本密度虚高：{res['total']}")
@@ -126,7 +126,7 @@ class TestEngineAwareness(unittest.TestCase):
 
 class TestMechanics(unittest.TestCase):
     def test_parallel_run_ignores_coincidental_tails(self):
-        """三句都以「了」结尾、长度悬殊，不算排比。
+        """三句都以“了”结尾、长度悬殊，不算排比。
 
         这是 v0.1 的误报来源：只看结尾一个字。
         """
@@ -136,9 +136,9 @@ class TestMechanics(unittest.TestCase):
         self.assertEqual(run, 1, f"误判排比：run={run}")
 
     def test_parallel_run_detects_repeated_suffix(self):
-        """「春天来了／夏天来了／秋天来了」——首字不同、后缀重复，是最常见的排比。
+        """“春天来了／夏天来了／秋天来了”——首字不同、后缀重复，是最常见的排比。
 
-        上一版只看「首字 + 尾字」，这一组会被整体漏掉，所以这条用例是有意义的。
+        上一版只看“首字 + 尾字”，这一组会被整体漏掉，所以这条用例是有意义的。
         """
         text = "春天来了。夏天来了。秋天来了。"
         run = aifc.max_parallel_run(aifc.split_sentences(text))

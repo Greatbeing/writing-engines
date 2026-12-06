@@ -16,7 +16,7 @@
 三条硬规则（与 CONTRIBUTING 的准入门槛一致）
 --------------------------------------------
 1. **支持篇数由代码数，不由模型说。** 模型只负责把候选归到同一簇；
-   簇里来自几篇不同文章，是 Python 数的。< 2 篇自动标「单源待验证」。
+   簇里来自几篇不同文章，是 Python 数的。< 2 篇自动标“单源待验证”。
 2. **原文不出本机。** 证据只保留 ≤ 30 字的片段，用于人工核对；
    产物里不出现整段原文。语料目录建议放 sources/local/（已在 .gitignore）。
 3. **每个阶段落盘、可续跑。** 中间结果写 work/*.json，改了某一步，
@@ -192,8 +192,8 @@ def library():
     return atoms, dict(fams)
 
 
-SYS_BASE = ("你是写作风格分析员，任务是从文章里拆出「原子技法」。原子是一个**认知或写作动作**"
-            "（「先替读者说出嫌弃，再给出回答」），不是形容词（「有张力」），也不是句式模板。"
+SYS_BASE = ("你是写作风格分析员，任务是从文章里拆出“原子技法”。原子是一个**认知或写作动作**"
+            "（“先替读者说出嫌弃，再给出回答”），不是形容词（“有张力”），也不是句式模板。"
             "只依据给你的文本，不调用对作者的既有印象；看不出来就少写，宁缺毋滥。只输出 JSON。")
 
 # ------------------------------------------------------------------ ② 抽取
@@ -259,7 +259,7 @@ def merge(cands, llm, label, fams):
 def fingerprint(st, atoms, llm, label):
     user = (f"文体：{label}。下面是这位作者语料的统计量（代码算的，真实）和已归并的原子。\n"
             f"挑 4–7 条**可数**的风格指纹：每条必须能在一篇新稿子里数出来并判对错，"
-            f"阈值从统计量里取（给区间，不给单点）。不要「语言生动」这类不可数的。\n"
+            f"阈值从统计量里取（给区间，不给单点）。不要“语言生动”这类不可数的。\n"
             f'输出 JSON 数组：[{{"metric":"指标名","how":"怎么数","target":"阈值区间","basis":"依据哪个统计量"}}]\n\n'
             f"统计：{json.dumps({k: v for k, v in st.items() if k != 'per_article'}, ensure_ascii=False)}\n"
             f"原子：{json.dumps([a['name'] for a in atoms], ensure_ascii=False)}")
@@ -293,7 +293,7 @@ def scaffold(engine, label, docs, st, atoms, fp, llm, dest):
             f"- 七节齐全、顺序固定；全文 ≤ 3800 字符。\n"
             f"- 原子表只用下面给的交叉验证原子，编号、动作、一句例证（例证自己造，不引原文）。\n"
             f"- 风格指纹直接用给的指纹。\n"
-            f"- 能力边界至少一条真的会拦住用户的限制；红线每条配「改成什么」。\n"
+            f"- 能力边界至少一条真的会拦住用户的限制；红线每条配“改成什么”。\n"
             f"- 原子详解指向 references/atom-ops.md，红线细则指向 references/red-lines.md。\n"
             f"只输出 SKILL.md 正文（markdown），不要代码围栏。\n\n"
             f"SPEC：\n{spec}\n\n原子：{json.dumps(keep, ensure_ascii=False)}\n\n指纹：{json.dumps(fp, ensure_ascii=False)}")
@@ -321,7 +321,7 @@ def scaffold(engine, label, docs, st, atoms, fp, llm, dest):
            f"由 `tools/distill.py` 从 {st['articles']} 篇语料生成。支持篇数由代码计数；"
            f"证据片段 ≤ {EVID_MAX} 字，**发布前逐条核对原文**。\n"]
     for i, a in enumerate(atoms, 1):
-        ev = "；".join(f"{e['article']}「{e['text']}」" for e in a["evidence"])
+        ev = "；".join(f"{e['article']}“{e['text']}”" for e in a["evidence"])
         dup = f"\n**库内同动作**：{a['same_as']}（考虑复用其族，不新建）" if a.get("same_as") else ""
         ops.append(f"\n---\n\n## {i}. {a['name']}\n\n**族**：{a['family']}\n**定义**：{a['action']}\n"
                    f"**触发**：{a['trigger']}\n**证据**（{a['support']} 篇，{a['status']}）：{ev}\n"
@@ -333,7 +333,7 @@ def scaffold(engine, label, docs, st, atoms, fp, llm, dest):
         src.append(f"| {d['id']} | {d['title']} | {p['chars']} |\n")
     (dest / "references" / "sources.md").write_text("".join(src), encoding="utf-8")
     (dest / "references" / "red-lines.md").write_text(
-        "# 红线细则（待人工补全）\n\n蒸馏只能抽出「作者做了什么」，抽不出「作者绝不做什么」。"
+        "# 红线细则（待人工补全）\n\n蒸馏只能抽出“作者做了什么”，抽不出“作者绝不做什么”。"
         "这一份必须由懂这个文体的人写。\n", encoding="utf-8")
     if pending:
         (dest / "references" / "pending.md").write_text(

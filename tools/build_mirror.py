@@ -125,7 +125,7 @@ def families():
 
 
 def atom_details():
-    """从已生成的原子页里抽「一句话」与「最小练习」。
+    """从已生成的原子页里抽“一句话”与“最小练习”。
 
     原子页是 build_atoms 的产物；没有页面就跳过（体检页会退化成只给链接）。
     """
@@ -171,8 +171,8 @@ def _lcs(a, b):
 def family_reps(atoms, details):
     """每个族挑一个代表原子。
 
-    先按「与族名的重合度」挑（族「小处起笔」应落在「小处切入」上，而不是
-    名字更短的「开场白」），再按名字长短、id 定序。
+    先按“与族名的重合度”挑（族“小处起笔”应落在“小处切入”上，而不是
+    名字更短的“开场白”），再按名字长短、id 定序。
     """
     by_fam = {}
     for a in atoms:
@@ -366,12 +366,12 @@ JS = r"""
     });
     h.push('</div>');
     if((r.undetectable||[]).length){
-      h.push('<p class="privacy">「不估」的族没有可靠的表层特征，工具不替你猜——'
-        +'它不在「命中」里，也不在「最缺」里。</p>');
+      h.push('<p class="privacy">“不估”的族没有可靠的表层特征，工具不替你猜——'
+        +'它不在“命中”里，也不在“最缺”里。</p>');
     }
 
     // 最缺三个
-    h.push('<h2 class="h2b">你最缺的三个动作<em>按「族内原子数 × 缺的程度」排</em></h2>');
+    h.push('<h2 class="h2b">你最缺的三个动作<em>按“族内原子数 × 缺的程度”排</em></h2>');
     var miss=r.missing.slice(0,3);
     if(!miss.length){
       h.push('<p class="lead">可判定的族都有证据了。下一步不是再找族，而是看密度与顺序。</p>');
@@ -405,13 +405,13 @@ JS = r"""
           +'余量只由六类罚分和三类加分算出，区分度有限。</p>');
       }
       h.push('<p class="privacy">余量＝按这家的权重算出的罚分减加分。它量的是<b>装置</b>'
-        +'（口语、具体数字、对话引号、句长、排比）对不对胃口，<b>不是</b>「你像谁」'
+        +'（口语、具体数字、对话引号、句长、排比）对不对胃口，<b>不是</b>“你像谁”'
         +'——风格相似度得靠人读。</p>');
     }
 
     h.push('<div class="note"><p><b>这不是评分。</b>它只数表层证据——首句长短、数字、引号、'
       +'转折词、排比同构、末句形态。判不出反讽、留白、言外之意，也判不出好坏，'
-      +'只判「有没有这个动作」。每一条都能在 <a href="https://github.com/Greatbeing/writing-engines/blob/master/tools/diagnose.py">diagnose.py</a> '
+      +'只判“有没有这个动作”。每一条都能在 <a href="https://github.com/Greatbeing/writing-engines/blob/master/tools/diagnose.py">diagnose.py</a> '
       +'里逐行核对，也欢迎逐条反驳。</p></div>');
     return h.join('');
   }

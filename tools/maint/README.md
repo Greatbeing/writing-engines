@@ -35,7 +35,7 @@
 3. 有改动才 commit（Greatbeing / todobeing@gmail.com，提交信息含源仓库短哈希）并 push 到 `main`；
    无改动打印 `en site: no changes`。
 
-失败不中断中文站步骤，只让退出码非 0；`audit` 的「英文站」一行会记 ❌。
+失败不中断中文站步骤，只让退出码非 0；`audit` 的“英文站”一行会记 ❌。
 凭据：clone URL 由本仓库 `origin` 推出（同协议、同凭据形式，仓库名换成 `caifeng-en`），
 所以 being 上推 writing-engines 用什么凭据，推 caifeng-en 就用什么——该凭据须对 caifeng-en 有写权限。
 
@@ -81,7 +81,7 @@ python3 tools/maint/maintain.py --mode weekly
 
 上线当天就抓到一个真 bug 并修掉，是它自己该干的事：
 
-- **R2「语料全文不入库」误判**：写作时生成的 `drafts/daily/_sys.txt` 含整份 SKILL.md、超过 5KB，
+- **R2“语料全文不入库”误判**：写作时生成的 `drafts/daily/_sys.txt` 含整份 SKILL.md、超过 5KB，
   在 `.gitignore` 里根本不会入库，但 lint 扫的是磁盘文件，于是报错。
   修法两条：提示词改写到仓库外的临时目录；`lint_skill.py` 的 R2 跳过被 git 忽略的路径。
   修复过程中还发现 `_git_ignored()` 因缺少 `subprocess` 导入而静默失效——

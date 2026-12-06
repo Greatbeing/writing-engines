@@ -15,16 +15,16 @@
 ----------------
 这是**启发式估计，非人工判断**。它只数表面证据：首句长度、数字、引号、
 转折词、排比同构、末句形态、代词与习惯副词……每条规则都在输出里写明
-「依据」与「证据」，你可以逐条反驳它。
+“依据”与“证据”，你可以逐条反驳它。
 
 它做不到的事：
-  · 判不出「独有」的 63 个原子（那些要读引擎自己的原子表）
+  · 判不出“独有”的 63 个原子（那些要读引擎自己的原子表）
   · 判不出反讽、留白、言外之意——这些没有可靠的表面特征
-  · 判不出好坏，只判「有没有这个动作」
+  · 判不出好坏，只判“有没有这个动作”
   · 对练习册/合集（例如 learn/01-练习-认原子.md）运行，统计对象是全文，
     结果只用于确认工具能跑通，不代表其中任何一段
 
-为什么不叫「评分」：分数会让人以为它知道自己在说什么。
+为什么不叫“评分”：分数会让人以为它知道自己在说什么。
 
 用法
 ----
@@ -106,8 +106,8 @@ CONCRETE_PLACES = [
     "冰箱", "抽屉", "床头", "窗外", "院子", "巷子", "街角", "柜台", "桌面",
 ]
 
-# 强数据：货币、度量、时间。是「可查证、能当论据」的那一类，
-# 与「二十个人」「三百年」这种叙述性数量分开算。
+# 强数据：货币、度量、时间。是“可查证、能当论据”的那一类，
+# 与“二十个人”“三百年”这种叙述性数量分开算。
 RE_STRONG_NUM = re.compile(
     r"[0-9一二三四五六七八九十百千万两]{1,8}(?:元|块|毛|里|米|斤|分钟|小时|岁|升|吨|公斤|平方米|度)"
 )
@@ -172,11 +172,11 @@ def prepare(text):
         was_quote = s.startswith(">")
         s = re.sub(r"^>\s*", "", s)
         # 引文块可能是正文（练习材料），也可能是稿头的元信息（题目/时长/试写稿声明）。
-        # 后者不参与诊断，否则「首句」会变成一句声明。
+        # 后者不参与诊断，否则“首句”会变成一句声明。
         if was_quote and (re.match(r"^(试写稿|题目|时长|场景|原子链|说明|注|引擎产出示例)[：:。，、｜|]", s)
                           or "｜" in s):
             continue
-        # 稿尾的仿写声明/免责说明不是正文，否则「末句」会变成一句声明
+        # 稿尾的仿写声明/免责说明不是正文，否则“末句”会变成一句声明
         if re.match(r"^\*+", s) and re.search(r"(引擎产出示例|试写稿|虚构|待核|原子链)", s):
             continue
         s = re.sub(r"^[-*+]\s+", "", s)
@@ -226,15 +226,15 @@ def detect_small_start(ctx):
     anchors = []
     m = RE_MEASURE.search(first)
     if m:
-        anchors.append(f"数量词「{m.group(0)}」")
+        anchors.append(f"数量词“{m.group(0)}”")
     for w in CONCRETE_PLACES:
         if w in first:
-            anchors.append(f"场景词「{w}」")
+            anchors.append(f"场景词“{w}”")
             break
     q = RE_QUOTE.search(first)
     if q:
-        anchors.append(f"引号里的具体物「{q.group(1) or q.group(2)}」")
-    # 首句若是纯抽象判断（「在当今这个时代…」），有量词也不算小处起笔
+        anchors.append(f"引号里的具体物“{q.group(1) or q.group(2)}”")
+    # 首句若是纯抽象判断（“在当今这个时代…”），有量词也不算小处起笔
     if any(w in first for w in ABSTRACT_WORDS) and not any(w in first for w in CONCRETE_PLACES):
         return 0, [snippet(first)], "首句是抽象判断，没有可指认的小处"
     if not anchors:
@@ -246,13 +246,13 @@ def detect_small_start(ctx):
 
 
 def detect_self_mock(ctx):
-    """贬己词必须和「我/咱」在同一句、相距不远才算；「不知道」单独出现不算自嘲。"""
+    """贬己词必须和“我/咱”在同一句、相距不远才算；“不知道”单独出现不算自嘲。"""
     hits = []
     for w in SELF_MOCK:
         if re.search(rf"(?:我|咱)[^。！？]{{0,16}}{w}|{w}[^。！？]{{0,16}}(?:我|咱)", ctx["flat"]):
             hits.append(w)
     if not hits:
-        return 0, [], "没有第一人称把自己放低的词（贬己词须与「我」同句）"
+        return 0, [], "没有第一人称把自己放低的词（贬己词须与“我”同句）"
     sents = [s for s in ctx["sents"] if any(w in s for w in hits) and ("我" in s or "咱" in s)]
     score = min(3, len(hits))
     return score, [snippet(s) for s in sents[:2]], "族定义＝写笨写怂、承认自己在被批评的人群里；表层证据＝第一人称＋贬己词同句"
@@ -300,7 +300,7 @@ def detect_parallel(ctx):
     if run >= 3:
         return 3, [f"最长同构连续句 {run} 句"], "族定义＝同构三项连用；表层证据＝连续同构句（checker 的 parallel_run）"
     if has_three:
-        return 2, ["出现「一是/第一/从…到…」三项枚举"], "三项枚举是同构排比的弱证据，结构未必完全镜像"
+        return 2, ["出现“一是/第一/从…到…”三项枚举"], "三项枚举是同构排比的弱证据，结构未必完全镜像"
     return 0, [], "既无连续同构句，也无三项枚举"
 
 
@@ -316,19 +316,19 @@ def detect_classify(ctx):
 
 
 def detect_turn(ctx):
-    """只认显式翻面词。「但是/可是」是普通转折，单独出现不算揭底——否则人人都有。"""
+    """只认显式翻面词。“但是/可是”是普通转折，单独出现不算揭底——否则人人都有。"""
     pairs = re.findall(
         r"(原来|没想到|谁知|偏偏|结果|反而|竟然|不料|岂料)[^。！？]{0,30}"
         r"(不|没|却|倒|反而|竟然|原来|只)", ctx["flat"])
     if not pairs:
-        return 0, [], "没有「原来/没想到/反而」这类显式翻面词"
+        return 0, [], "没有“原来/没想到/反而”这类显式翻面词"
     score = 3 if len(pairs) >= 2 else 2
     ev = [f"{a}…{b}" for a, b in pairs[:3]]
     return score, ev, "族定义＝预期翻面；表层证据＝原来/没想到/反而 + 30 字内的否定或转折"
 
 
 def detect_reframe(ctx):
-    """尺度切换。正则里排掉句号，避免把「从头再数。我在旁边看」当成「从…看」。"""
+    """尺度切换。正则里排掉句号，避免把“从头再数。我在旁边看”当成“从…看”。"""
     pats = [
         r"按[^。！？]{0,10}算", r"要是按", r"放到[^。！？]{0,12}(?:看|里|中)",
         r"从[^。！？]{1,10}(?:角度|层面|尺度|看)", r"换个(?:说法|问法|算法)",
@@ -370,7 +370,7 @@ def detect_concede(ctx):
 def detect_data(ctx):
     """数字要能当论据才算：账目/比较/单位时间信号 + 强数字（货币、度量、时间）。
 
-    纯叙述数量（二十个人、三百年）只给弱证据。这是启发式，「是否真的承担论据」
+    纯叙述数量（二十个人、三百年）只给弱证据。这是启发式，“是否真的承担论据”
     仍需人工看一眼——工具只负责把可疑的地方指出来。
     """
     generic = RE_MEASURE.findall(ctx["flat"])
@@ -408,8 +408,8 @@ def detect_deadpan(ctx):
     irony = re.findall(r"(这真是一种|好一个|真是一种了不起)", ctx["flat"])
     if irony:
         return 2, ["正话反说标记：" + "、".join(sorted(set(irony))[:3])], (
-            "正话反说变体：用夸奖的语气写批评；表层证据＝「这真是一种…」后接正面大词")
-    return 0, [], "既无「假如…那么」推演链，也无正话反说的标记"
+            "正话反说变体：用夸奖的语气写批评；表层证据＝“这真是一种…”后接正面大词")
+    return 0, [], "既无“假如…那么”推演链，也无正话反说的标记"
 
 
 def detect_metaphor(ctx):
@@ -448,9 +448,9 @@ def detect_naming(ctx):
         quoted = [m.group(1) or m.group(2) for m in RE_QUOTE.finditer(ctx["flat"])]
         rep = [q for q in quoted if ctx["flat"].count(f"“{q}”") >= 2]
         if rep:
-            return 2, [f"反复使用的引号词「{rep[0]}」"], "反复出现的引号词是「命名」的弱证据：名字被当成术语用了"
+            return 2, [f"反复使用的引号词“{rep[0]}”"], "反复出现的引号词是“命名”的弱证据：名字被当成术语用了"
         return 0, [], "没有起名动作，也没有被反复使用的引号术语"
-    return 3, [f"命名「{n}」" for n in named[:3]], "族定义＝给一种人/心态起名；表层证据＝叫“X”/所谓“X”"
+    return 3, [f"命名“{n}”" for n in named[:3]], "族定义＝给一种人/心态起名；表层证据＝叫“X”/所谓“X”"
 
 
 def detect_portrait(ctx):
@@ -458,17 +458,17 @@ def detect_portrait(ctx):
     habit = re.findall(r"(总是|从不|每次都|每天|天天|每逢|向来|老是|一.{1,6}就)", ctx["flat"])
     detail = re.findall(r"(岁|半只|穿着|戴着|个子|脸色|嗓子|头发|袖|鞋|手|脚|眼)", ctx["flat"])
     if generic and len(habit) >= 2:
-        return 3, [f"类指 {len(generic)} 处，习惯副词 {len(habit)} 处"], "族定义＝几笔立住「这样的人」；表层证据＝类指 + 习惯副词"
+        return 3, [f"类指 {len(generic)} 处，习惯副词 {len(habit)} 处"], "族定义＝几笔立住“这样的人”；表层证据＝类指 + 习惯副词"
     if generic and habit:
         return 2, [f"类指，习惯副词 {len(habit)} 处"], "有类指但习惯动作少，画像还没立住"
     # 单个人物画像：他/她 + 外貌/身体细节 + 习惯动作
     if re.search(r"[他她]", ctx["flat"]) and len(detail) >= 2 and habit:
         return 2, [f"人物细节 {len(detail)} 处，习惯副词 {len(habit)} 处"], (
-            "单个人物画像：他/她 + 外貌细节 + 习惯动作（「六十来岁，左耳缺了半只」）"
+            "单个人物画像：他/她 + 外貌细节 + 习惯动作（“六十来岁，左耳缺了半只”）"
         )
     if generic:
         return 1, ["只有类指"], "只有类指，没有可指认的动作习惯"
-    return 0, [], "没有「这种人/他们」式的类指，也没有他/她的外貌与习惯细节"
+    return 0, [], "没有“这种人/他们”式的类指，也没有他/她的外貌与习惯细节"
 
 
 def detect_call(ctx):
@@ -476,16 +476,16 @@ def detect_call(ctx):
     we = bool(re.search(r"(我们|大家|你我|每个人|愿意|没空|读者)", tail))
     modal = bool(re.search(r"(应该|要|不妨|请|让|试一试|一起|别|不要|可以|能|会)", tail))
     if we and modal:
-        return 3, [snippet(tail)], "族定义＝结尾回到「我们」与可做的行动；表层证据＝末两句同时有「我们/大家」和建议词"
+        return 3, [snippet(tail)], "族定义＝结尾回到“我们”与可做的行动；表层证据＝末两句同时有“我们/大家”和建议词"
     if we or modal:
-        return 1, [snippet(tail)], "结尾有「我们」或建议词之一，但没同时指向行动"
-    return 0, [], "结尾没有回到「我们」与行动"
+        return 1, [snippet(tail)], "结尾有“我们”或建议词之一，但没同时指向行动"
+    return 0, [], "结尾没有回到“我们”与行动"
 
 
 def detect_ring(ctx):
     """回环只在首尾各取 20%：同一术语（引号词）或同一四字短语再现。
 
-    不收「。我妈」这类带标点的三字串——那是分词噪声，不是母题。
+    不收“。我妈”这类带标点的三字串——那是分词噪声，不是母题。
     """
     if ctx["chars"] < 120 or len(ctx["paras"]) < 2:
         return 0, [], "篇幅太短或段落太少，谈不上回环"
@@ -498,14 +498,14 @@ def detect_ring(ctx):
     # 同一篇稿子两次运行会报出不同的术语。
     shared = [t for t in dict.fromkeys(terms) if len(t) >= 2 and t in head and t in tail]
     if shared:
-        return 3, [f"首尾同现的术语「{shared[0]}」"], (
+        return 3, [f"首尾同现的术语“{shared[0]}”"], (
             "族定义＝前文元素后文再响；表层证据＝同一引号术语在首尾两段都出现")
 
     plain = re.sub(r"[，。！？、；：“”「」（）\s]", "", ctx["flat"])
     grams = Counter(plain[i:i + 4] for i in range(0, len(plain) - 3))
     phrases = [g for g, n in grams.items() if n >= 2 and g in head and g in tail]
     if phrases:
-        return 2, [f"首尾同现的短语「{phrases[0]}」"], "同一四字短语在首尾两段都出现，是回环的弱证据"
+        return 2, [f"首尾同现的短语“{phrases[0]}”"], "同一四字短语在首尾两段都出现，是回环的弱证据"
     return 0, [], "首尾没有共享的术语或短语"
 
 
@@ -530,8 +530,8 @@ RULES = [
     ("回环呼应", detect_ring),
 ]
 
-# 有规则、因而可判定的族。SHARED_FAMILIES 里其余各族（目前只有「按语」）
-# 没有可靠的表层特征，既不进「命中」也不进「最缺」。
+# 有规则、因而可判定的族。SHARED_FAMILIES 里其余各族（目前只有“按语”）
+# 没有可靠的表层特征，既不进“命中”也不进“最缺”。
 DETECTABLE = {fam for fam, _ in RULES}
 
 
@@ -589,8 +589,8 @@ def diagnose(path, engine=None):
             found[fam] = {"score": score, "evidence": evidence, "basis": basis}
 
     # 缺口：族内原子数（跨引擎通用度的代理）× 未命中强度
-    # 只算有规则的族。「按语」没有可判定的表层特征，若一并参与排序，
-    # 它会因为永远「未检出」而常年霸占第一名——不能把没找过的东西算成缺。
+    # 只算有规则的族。“按语”没有可判定的表层特征，若一并参与排序，
+    # 它会因为永远“未检出”而常年霸占第一名——不能把没找过的东西算成缺。
     missing = []
     for fam in SHARED_FAMILIES:
         if fam not in DETECTABLE:
@@ -639,7 +639,7 @@ def report(result):
         if info["evidence"]:
             print("         证据：" + "；".join(str(e) for e in info["evidence"][:3]))
     print()
-    print("   注：「独有」的 63 个原子不在此估计范围内——那要读各引擎自己的原子表"
+    print("   注：“独有”的 63 个原子不在此估计范围内——那要读各引擎自己的原子表"
           f"（见 atoms/LIBRARY.md）。")
 
     print()

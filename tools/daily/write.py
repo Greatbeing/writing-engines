@@ -29,7 +29,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(os.environ.get("WRITING_HOME", Path(__file__).resolve().parents[2])).resolve()
-# 提示词临时文件放在仓库外：它包含整份 SKILL.md，放在仓库内会被 lint 的「语料全文」规则误判
+# 提示词临时文件放在仓库外：它包含整份 SKILL.md，放在仓库内会被 lint 的“语料全文”规则误判
 WORK = Path(tempfile.mkdtemp(prefix="writing-daily-"))
 DAILY = ROOT / "drafts" / "daily"
 STATE = DAILY / "state.json"
@@ -110,7 +110,7 @@ def recent_issues(st, limit=6):
             key = it.split("（")[0].strip() or it
             latest[key] = it          # 后出现的覆盖前面的
     out = list(latest.values())
-    # 把「超标」类问题改写成区间目标：直接喂失败描述，模型会理解成“清零”，
+    # 把“超标”类问题改写成区间目标：直接喂失败描述，模型会理解成“清零”，
     # 而指纹里写的是区间（≤3 意味着 1–3 处），归零同样不合格。
     res = []
     for x in out[:limit]:
@@ -134,9 +134,9 @@ def sys_prompt(engine, issues=None):
 
 ## 一条硬规则：不要为了达标而清零
 
-「风格指纹」里给的是**区间**，不是越少越好。例如「口语词 ≤3 处」意味着
-**1 到 3 处**——写到 0 处同样不合格；「金句 ≤3 处」不是不许有金句；
-「比喻 ≤2 个」不是不许打比方的意思，是别超。
+“风格指纹”里给的是**区间**，不是越少越好。例如“口语词 ≤3 处”意味着
+**1 到 3 处**——写到 0 处同样不合格；“金句 ≤3 处”不是不许有金句；
+“比喻 ≤2 个”不是不许打比方的意思，是别超。
 
 逐条自检时，每一项都要落在指纹写的区间内：**没超，也要有。**
 """
@@ -144,7 +144,7 @@ def sys_prompt(engine, issues=None):
 
 def usr_prompt(engine, avoid, fb=""):
     av = "\n".join(f"- {t}" for t in avoid) if avoid else "（无）"
-    return f"""用「{engine}」这个引擎写一篇中文文章。
+    return f"""用“{engine}”这个引擎写一篇中文文章。
 
 1. 自选题目。避开这些已有题目及其近似：
 {av}
@@ -162,7 +162,7 @@ def usr_prompt(engine, avoid, fb=""):
 
 def expand_prompt(engine, avoid, prev, chars):
     """字数不足时，让模型在上一稿基础上扩写；换题重写既贵又容易再犯同样的错。"""
-    return f"""下面这篇用「{engine}」引擎写的稿子只有 {chars} 字，篇幅不够。
+    return f"""下面这篇用“{engine}”引擎写的稿子只有 {chars} 字，篇幅不够。
 
 请在**保留原题目、原结构、原语气**的前提下扩写，把正文补到 1100–1400 个汉字：
 - 加细节、加动作、加一句对白，不要加议论、不要加排比、不要加总结段。
@@ -272,7 +272,7 @@ def main():
         return 0
 
     winner = None
-    attempts = []  # 逐稿记录，供批改台展示「为什么被打回」
+    attempts = []  # 逐稿记录，供批改台展示“为什么被打回”
     for attempt in range(1, a.max_try + 1):
         try:
             text = call_llm(sysf, usrf)

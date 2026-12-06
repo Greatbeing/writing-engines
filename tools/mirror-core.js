@@ -163,14 +163,14 @@
     if (!first) return [0, [], '首句为空'];
     var n = first.replace(/\s+/g, '').length, anchors = [];
     var m = findStr(R.measure(), first);
-    if (m) anchors.push('数量词「' + m[0] + '」');
+    if (m) anchors.push('数量词“' + m[0] + '”');
     for (var i = 0; i < C.CONCRETE_PLACES.length; i++) {
       if (first.indexOf(C.CONCRETE_PLACES[i]) >= 0) {
-        anchors.push('场景词「' + C.CONCRETE_PLACES[i] + '」'); break;
+        anchors.push('场景词“' + C.CONCRETE_PLACES[i] + '”'); break;
       }
     }
     var q = findStr(R.quote(), first);
-    if (q) anchors.push('引号里的具体物「' + (q[1] || q[2]) + '」');
+    if (q) anchors.push('引号里的具体物“' + (q[1] || q[2]) + '”');
     var hasAbs = C.ABSTRACT_WORDS.some(function (w) { return first.indexOf(w) >= 0; });
     var hasPlace = C.CONCRETE_PLACES.some(function (w) { return first.indexOf(w) >= 0; });
     if (hasAbs && !hasPlace) return [0, [snippet(first)], '首句是抽象判断，没有可指认的小处'];
@@ -186,7 +186,7 @@
       var re = new RegExp('(?:我|咱)[^。！？]{0,16}' + esc(w) + '|' + esc(w) + '[^。！？]{0,16}(?:我|咱)');
       if (re.test(ctx.flat)) hits.push(w);
     });
-    if (!hits.length) return [0, [], '没有第一人称把自己放低的词（贬己词须与「我」同句）'];
+    if (!hits.length) return [0, [], '没有第一人称把自己放低的词（贬己词须与“我”同句）'];
     var sents = ctx.sents.filter(function (s) {
       return hits.some(function (w) { return s.indexOf(w) >= 0; }) &&
         (s.indexOf('我') >= 0 || s.indexOf('咱') >= 0);
@@ -227,7 +227,7 @@
     var run = maxParallelRun(ctx.sents);
     var hasThree = /(一是.{0,30}二是.{0,30}三是|第一[，,].{0,40}第二[，,].{0,40}第三|从.{1,10}到.{1,10}[，,].{0,8}从.{1,10}到)/.test(ctx.flat);
     if (run >= 3) return [3, ['最长同构连续句 ' + run + ' 句'], '族定义＝同构三项连用；表层证据＝连续同构句（checker 的 parallel_run）'];
-    if (hasThree) return [2, ['出现「一是/第一/从…到…」三项枚举'], '三项枚举是同构排比的弱证据，结构未必完全镜像'];
+    if (hasThree) return [2, ['出现“一是/第一/从…到…”三项枚举'], '三项枚举是同构排比的弱证据，结构未必完全镜像'];
     return [0, [], '既无连续同构句，也无三项枚举'];
   }
 
@@ -244,7 +244,7 @@
   function detectTurn(ctx) {
     var re = /(原来|没想到|谁知|偏偏|结果|反而|竟然|不料|岂料)[^。！？]{0,30}(不|没|却|倒|反而|竟然|原来|只)/g;
     var pairs = findAll(re, ctx.flat);
-    if (!pairs.length) return [0, [], '没有「原来/没想到/反而」这类显式翻面词'];
+    if (!pairs.length) return [0, [], '没有“原来/没想到/反而”这类显式翻面词'];
     var ev = pairs.slice(0, 3).map(function (m) { return m[1] + '…' + m[2]; });
     return [pairs.length >= 2 ? 3 : 2, ev,
       '族定义＝预期翻面；表层证据＝原来/没想到/反而 + 30 字内的否定或转折'];
@@ -310,9 +310,9 @@
     var irony = findAll(/(这真是一种|好一个|真是一种了不起)/g, ctx.flat).map(function (m) { return m[0]; });
     if (irony.length) {
       return [2, ['正话反说标记：' + sortedUniq(irony).slice(0, 3).join('、')],
-        '正话反说变体：用夸奖的语气写批评；表层证据＝「这真是一种…」后接正面大词'];
+        '正话反说变体：用夸奖的语气写批评；表层证据＝“这真是一种…”后接正面大词'];
     }
-    return [0, [], '既无「假如…那么」推演链，也无正话反说的标记'];
+    return [0, [], '既无“假如…那么”推演链，也无正话反说的标记'];
   }
 
   function detectMetaphor(ctx) {
@@ -348,12 +348,12 @@
       var quoted = findAll(R.quote(), ctx.flat).map(function (m) { return m[1] || m[2]; });
       var rep = quoted.filter(function (q) { return countSub(ctx.flat, '“' + q + '”') >= 2; });
       if (rep.length) {
-        return [2, ['反复使用的引号词「' + rep[0] + '」'],
-          '反复出现的引号词是「命名」的弱证据：名字被当成术语用了'];
+        return [2, ['反复使用的引号词“' + rep[0] + '”'],
+          '反复出现的引号词是“命名”的弱证据：名字被当成术语用了'];
       }
       return [0, [], '没有起名动作，也没有被反复使用的引号术语'];
     }
-    return [3, named.slice(0, 3).map(function (n) { return '命名「' + n + '」'; }),
+    return [3, named.slice(0, 3).map(function (n) { return '命名“' + n + '”'; }),
       '族定义＝给一种人/心态起名；表层证据＝叫“X”/所谓“X”'];
   }
 
@@ -370,26 +370,26 @@
     var detail = findAll(/(岁|半只|穿着|戴着|个子|脸色|嗓子|头发|袖|鞋|手|脚|眼)/g, ctx.flat);
     if (generic.length && habit.length >= 2) {
       return [3, ['类指 ' + generic.length + ' 处，习惯副词 ' + habit.length + ' 处'],
-        '族定义＝几笔立住「这样的人」；表层证据＝类指 + 习惯副词'];
+        '族定义＝几笔立住“这样的人”；表层证据＝类指 + 习惯副词'];
     }
     if (generic.length && habit.length) {
       return [2, ['类指，习惯副词 ' + habit.length + ' 处'], '有类指但习惯动作少，画像还没立住'];
     }
     if (/[他她]/.test(ctx.flat) && detail.length >= 2 && habit.length) {
       return [2, ['人物细节 ' + detail.length + ' 处，习惯副词 ' + habit.length + ' 处'],
-        '单个人物画像：他/她 + 外貌细节 + 习惯动作（「六十来岁，左耳缺了半只」）'];
+        '单个人物画像：他/她 + 外貌细节 + 习惯动作（“六十来岁，左耳缺了半只”）'];
     }
     if (generic.length) return [1, ['只有类指'], '只有类指，没有可指认的动作习惯'];
-    return [0, [], '没有「这种人/他们」式的类指，也没有他/她的外貌与习惯细节'];
+    return [0, [], '没有“这种人/他们”式的类指，也没有他/她的外貌与习惯细节'];
   }
 
   function detectCall(ctx) {
     var tail = ctx.sents.length >= 2 ? ctx.sents.slice(-2).join('') : ctx.lastSent;
     var we = /(我们|大家|你我|每个人|愿意|没空|读者)/.test(tail);
     var modal = /(应该|要|不妨|请|让|试一试|一起|别|不要|可以|能|会)/.test(tail);
-    if (we && modal) return [3, [snippet(tail)], '族定义＝结尾回到「我们」与可做的行动；表层证据＝末两句同时有「我们/大家」和建议词'];
-    if (we || modal) return [1, [snippet(tail)], '结尾有「我们」或建议词之一，但没同时指向行动'];
-    return [0, [], '结尾没有回到「我们」与行动'];
+    if (we && modal) return [3, [snippet(tail)], '族定义＝结尾回到“我们”与可做的行动；表层证据＝末两句同时有“我们/大家”和建议词'];
+    if (we || modal) return [1, [snippet(tail)], '结尾有“我们”或建议词之一，但没同时指向行动'];
+    return [0, [], '结尾没有回到“我们”与行动'];
   }
 
   function detectRing(ctx) {
@@ -402,11 +402,11 @@
       return t.length >= 2 && head.indexOf(t) >= 0 && tail.indexOf(t) >= 0;
     });
     if (shared.length) {
-      return [3, ['首尾同现的术语「' + shared[0] + '」'],
+      return [3, ['首尾同现的术语“' + shared[0] + '”'],
         '族定义＝前文元素后文再响；表层证据＝同一引号术语在首尾两段都出现'];
     }
     var plain = ctx.flat.replace(/[，。！？、；：“”「」（）\s]/g, '');
-    // 用 Map 而不是对象：对象会把「2025」这种纯数字键提到最前，破坏出现顺序
+    // 用 Map 而不是对象：对象会把“2025”这种纯数字键提到最前，破坏出现顺序
     var grams = new Map();
     for (var i = 0; i + 4 <= plain.length; i++) {
       var g = plain.substr(i, 4);
@@ -417,7 +417,7 @@
       if (n >= 2 && head.indexOf(g) >= 0 && tail.indexOf(g) >= 0) phrases.push(g);
     });
     if (phrases.length) {
-      return [2, ['首尾同现的短语「' + phrases[0] + '」'], '同一四字短语在首尾两段都出现，是回环的弱证据'];
+      return [2, ['首尾同现的短语“' + phrases[0] + '”'], '同一四字短语在首尾两段都出现，是回环的弱证据'];
     }
     return [0, [], '首尾没有共享的术语或短语'];
   }
@@ -539,7 +539,7 @@
     };
   }
 
-  // Python 的 round(x, 1) 是「.5 取偶」，JS 的 Math.round 是四舍五入：
+  // Python 的 round(x, 1) 是“.5 取偶”，JS 的 Math.round 是四舍五入：
   // 22.25 在 Python 里是 22.2、在 JS 里是 22.3。这里照 Python 来，否则
   // 网页和命令行会报出不同的均句长。所有 0–100 的正数，不用管负数。
   function round1(x) {
@@ -599,8 +599,8 @@
       }
     });
 
-    // 只算有规则的族。「按语」没有可判定的表层特征，若一并参与排序，
-    // 它会因为永远「未检出」而常年霸占第一名——不能把没找过的东西算成缺。
+    // 只算有规则的族。“按语”没有可判定的表层特征，若一并参与排序，
+    // 它会因为永远“未检出”而常年霸占第一名——不能把没找过的东西算成缺。
     var missing = [];
     data.sharedFamilies.forEach(function (fam) {
       if (!RULES.some(function (r) { return r[0] === fam; })) return;
@@ -631,15 +631,15 @@
     };
   }
 
-  // 17 家口径各量一遍，给出「这家有多合你的胃口」。
+  // 17 家口径各量一遍，给出“这家有多合你的胃口”。
   //
   // 试过两个更简单的口径，都不行（tools/affinity-spread.js 量过 71 篇）：
   //   · 只按罚分排：干净稿子在多家都是 0 分，并列没信息
   //   · 拿到的加分 ÷ 这家能给满的加分：只有 3 个维度、权重只分五档，
   //     92% 的稿子前三名有并列
-  // 现在用「加权后的净余量」= 罚分 − 加分（各家自己的权重），
+  // 现在用“加权后的净余量”= 罚分 − 加分（各家自己的权重），
   // 6 个罚分维度全是连续量，区分度够。越低＝越合这家胃口。
-  // 它量的是装置对不对胃口，不是「你像谁」——相似度得靠人读。
+  // 它量的是装置对不对胃口，不是“你像谁”——相似度得靠人读。
   function engineAffinity(text, data) {
     var m = measure(text);
     if (!m.chars) return [];

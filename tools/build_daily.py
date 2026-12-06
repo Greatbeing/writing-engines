@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把云端 agent 的每日写作过程生成为 docs/daily/（「批改台」）。
+"""把云端 agent 的每日写作过程生成为 docs/daily/（“批改台”）。
 
 每天一页，按写作的真实顺序展示：
   一、撰稿   每一稿的机检分和打回原因（落选稿可展开）
   二、终稿   全文；收录的惊艳句用朱红底线标出
-  三、评改   评审 agent 的逐条核对和「最该改的一句」
+  三、评改   评审 agent 的逐条核对和“最该改的一句”
   四、这一课 从当天评改里提炼的一条可复用经验
 
 另有 docs/daily/gems.html：句库（惊艳句）+ 经验库。
@@ -173,8 +173,8 @@ def _review_md(m, title):
              f"- 文章：{title}",
              f"- 评审：{r.get('note', '')}",
              f"- 阅读意愿：{r.get('readability', '')}/5", "",
-             "## 最像作者的一句", "", f"「{r.get('most_like', '')}」", "",
-             "## 最不像的一句", "", f"「{r.get('least_like', '')}」", ""]
+             "## 最像作者的一句", "", f"“{r.get('most_like', '')}”", "",
+             "## 最不像的一句", "", f"“{r.get('least_like', '')}”", ""]
     if r.get("fix_from") and r.get("fix_to"):
         lines += ["## 最该改的一句", "", f"原句：{r['fix_from']}",
                   f"改法：{r['fix_to']}", "类型：改写", ""]
@@ -398,7 +398,7 @@ def main():
         f'<div class="src"><a href="{esc(x["date"])}.html">{esc(x["date"])} · 《{esc(x.get("title"))}》</a></div></div>'
         for x in sorted(lessons, key=lambda x: x.get("date", ""), reverse=True))
     gp = ('<section class="dlist"><h1>句库与经验</h1>'
-          '<p class="lead">句库只收「读到会停下来重读、换一个字就变差」的句子。大多数日子一句也没有。<br>'
+          '<p class="lead">句库只收“读到会停下来重读、换一个字就变差”的句子。大多数日子一句也没有。<br>'
           '经验库收评改里能直接拿去用的一条做法，不收道理。</p>'
           '<div class="tabs"><a href="index.html">← 批改台</a><a href="#lessons">经验库</a></div>'
           f'<h2 style="font:600 20px var(--serif);margin:10px 0 6px">句库　<span class="stars">{len(all_gems)}</span></h2>'

@@ -11,12 +11,12 @@
 检查项（对齐 SPEC.md 与 CONTRIBUTING.md 的准入线）：
   E1 frontmatter 合法：--- 包裹，含 name / description
   E2 name 与目录名一致
-  E3 description 长度 ≤ 450 字（建议 ≤ 300）；这是常驻上下文的「指针」，
+  E3 description 长度 ≤ 450 字（建议 ≤ 300）；这是常驻上下文的“指针”，
      写长了每一轮都在付钱
   E4 必需小节齐全（按关键词匹配 ## 标题）
   E5 SKILL.md 体积 ≤ 4400 字符（建议 ≤ 4000）；超了说明该做渐进披露
   E6 至少 1 个指向 references/ 的指针（渐进披露的证据）
-  E7 SKILL.md 内不得有「版本记录」小节（版本属于 CHANGELOG.md）
+  E7 SKILL.md 内不得有“版本记录”小节（版本属于 CHANGELOG.md）
   E8 仓库内不得有 .backup/ 目录或 *N.txt 式的语料全文
   E9 不得存在 sources/local/ 下的 .txt（版权边界）
   E10 examples/ 至少 1 个 > 1KB 的完整产出（片段不算示例，见 SPEC §1）
@@ -133,7 +133,7 @@ def lint_engine(engine_dir, strict=False):
     name = fields.get("name", "")
     if name and name != engine_dir.name:
         issues.append(Issue("E2", "error",
-                            f"name「{name}」≠ 目录名「{engine_dir.name}」"))
+                            f"name“{name}”≠ 目录名“{engine_dir.name}”"))
 
     # E3 description 长度
     desc = fields.get("description", "")
@@ -158,7 +158,7 @@ def lint_engine(engine_dir, strict=False):
 
     # E7 版本记录
     if any("版本记录" in h or "更新记录" in h for h in headings):
-        issues.append(Issue("E7", "error", "SKILL.md 含「版本记录」小节，应移到 CHANGELOG.md"))
+        issues.append(Issue("E7", "error", "SKILL.md 含“版本记录”小节，应移到 CHANGELOG.md"))
 
     # E8 备份与语料
     if (engine_dir / ".backup").exists():
@@ -178,7 +178,7 @@ def lint_engine(engine_dir, strict=False):
     # E11 引用路径必须存在
     # 死链是最隐蔽的一种错：lint 全绿、引擎看起来完整，但 agent 顺着指针去读时扑空，
     # 只能凭 SKILL.md 里那点摘要硬写。feature-writing 的 references/ref-index.md 就这样
-    # 缺了一整个目录，直到 subagent 报告「要读的文件夹不存在」才被发现。
+    # 缺了一整个目录，直到 subagent 报告“要读的文件夹不存在”才被发现。
     for ref in sorted(set(re.findall(r"`([^`\s]+\.(?:md|json|py|txt|html))`", body))):
         if ref.startswith(("http", "~", "/")) or "*" in ref:
             continue
@@ -188,7 +188,7 @@ def lint_engine(engine_dir, strict=False):
         cands = [engine_dir / ref, engine_dir / "references" / ref, ROOT / ref, ROOT / "engines" / ref]
         if not any(c.exists() for c in cands):
             issues.append(Issue("E11", "error", f"SKILL.md 引用的路径不存在：{ref}"))
-    # 一个引擎没有完整产出示例，等于「只给了方法没给标准」——写出来的人无法自比。
+    # 一个引擎没有完整产出示例，等于“只给了方法没给标准”——写出来的人无法自比。
     ex_dir = engine_dir / "examples"
     solid = [p for p in ex_dir.glob("*") if p.is_file() and p.stat().st_size > 1024] \
         if ex_dir.is_dir() else []
@@ -271,7 +271,7 @@ def atom_family_lint():
                 issues.append(Issue("A3", "error", f"{aid} 不在 atoms/index.json"))
             elif index[aid]["family"] != fam:
                 issues.append(Issue("A2", "error",
-                                    f"{aid} 族「{fam}」≠ index.json「{index[aid]['family']}」"))
+                                    f"{aid} 族“{fam}”≠ index.json“{index[aid]['family']}”"))
     for f in sorted(ROOT.glob("engines/*-writing/references/atom-ops.md")):
         scan_ops(f, f.parts[-3].replace("-writing", ""))
     corpus = ROOT / "atoms" / "anyu.md"   # 不挂引擎的一族：按语（来自《念楼学短》评点）
@@ -293,7 +293,7 @@ def atom_family_lint():
                 issues.append(Issue("A3", "error", f"{aid} 不在 atoms/index.json"))
             elif index[aid]["family"] != fam:
                 issues.append(Issue("A2", "error",
-                                    f"{aid} 族「{fam}」≠ index.json「{index[aid]['family']}」"))
+                                    f"{aid} 族“{fam}”≠ index.json“{index[aid]['family']}”"))
     for aid in sorted(set(index) - seen):
         issues.append(Issue("A3", "error", f"index.json 有 {aid}，原子文件里找不到"))
     return issues

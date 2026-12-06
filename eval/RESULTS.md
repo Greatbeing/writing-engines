@@ -55,10 +55,10 @@ python3 eval/score.py --template > eval/rankings.csv # 空白评分表
 python3 eval/score.py --input eval/rankings.csv > eval/RESULTS.md
 ```
 
-脚本会输出前五节（含规则判读），第六节的「一句结论」留给你。
+脚本会输出前五节（含规则判读），第六节的“一句结论”留给你。
 
 ## 历史
 
 尚无。第一轮跑完后，旧结果移到 `eval/history/YYYY-MM-DD-RESULTS.md`，
-本文件只保留最新一轮——留历史是为了看「改引擎之后有没有真的变好」，
+本文件只保留最新一轮——留历史是为了看“改引擎之后有没有真的变好”，
 那是比单轮胜率更重要的信号。

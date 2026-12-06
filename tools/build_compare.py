@@ -106,7 +106,7 @@ def build(tid, topic, folder):
 <div class="stat">{chars(md)} 字</div>
 <div class="fold"><div class="body">{body}</div></div><button class="more">展开全文</button></div>""")
         tabs.append(f'<button class="{"on" if first else ""}">{tag}</button>')
-    mats = "".join(f"<li>{html.escape(m['name'])}（{html.escape(m['tag'])}）：{html.escape(m['scene'])}。「{html.escape(m['quote'])}」</li>"
+    mats = "".join(f"<li>{html.escape(m['name'])}（{html.escape(m['tag'])}）：{html.escape(m['scene'])}。“{html.escape(m['quote'])}”</li>"
                    for m in topic.get("material", []))
     content = f"""<style>{CSS}</style>
 <section class="cmp"><h1>{html.escape(topic.get("title") or ("同题四体 · " + tid))}</h1>

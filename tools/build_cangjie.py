@@ -75,7 +75,7 @@ def atoms(n=3):
         use = re.search(r"\*\*练一下\*\*[:：]\s*(.+)", b)
         if not (do and ev):
             continue
-        evs = re.sub(r"；(A\d+)「", r"</div><div class='ev'>\1「", ev.group(1))
+        evs = re.sub(r"；(A\d+)([「“])", r"</div><div class='ev'>\1\2", ev.group(1))
         out.append(
             f'<div class="atom"><div class="n">{len(out)+1:02d} · {fam}'
             + (f" · 见于 {seen.group(1)} 篇" if seen else "") + "</div>"
@@ -91,7 +91,7 @@ def main():
     n_atoms, n_fam, hit = stats()
     body = f"""<main class="cg">
 <h1>仓颉</h1>
-<p class="lead">贴进同一位作者的三篇以上文章，它拆出这位作者真正在做的写作动作——不是「文笔好」，是「先报价钱再写人」这样能照做的动作。每个动作配原文证据，和一道你今晚就能写的练习。</p>
+<p class="lead">贴进同一位作者的三篇以上文章，它拆出这位作者真正在做的写作动作——不是“文笔好”，是“先报价钱再写人”这样能照做的动作。每个动作配原文证据，和一道你今晚就能写的练习。</p>
 <hr class="rule">
 <div class="kv">
   <div>对照库<b>{n_atoms}</b>个原子</div>
@@ -100,7 +100,7 @@ def main():
 </div>
 
 <h2>它给什么</h2>
-<p>默认给<b>学习版</b>：5–8 个动作，每个都有做法、什么时候用、原文证据、库里同类、练一下。只见于一篇的，单列「单篇观察」，不硬凑成风格。</p>
+<p>默认给<b>学习版</b>：5–8 个动作，每个都有做法、什么时候用、原文证据、库里同类、练一下。只见于一篇的，单列“单篇观察”，不硬凑成风格。</p>
 <p>用户说要提交，才出<b>贡献版</b>：按 <a href="{GH}/blob/master/SPEC.md">SPEC</a> 的七节结构生成引擎草稿，交给维护者补红线、跑盲评。</p>
 
 <h2>一次真实拆解</h2>
@@ -117,14 +117,14 @@ def main():
 
 <h2>怎么用</h2>
 <div class="box"><div class="lab">一 · 装成 skill</div>
-<p>把 <code>cangjie/</code> 整个目录放进你的 skills 目录（如 <code>~/.claude/skills/</code>），之后说「拆一下这个作者」，附三篇以上全文。</p></div>
+<p>把 <code>cangjie/</code> 整个目录放进你的 skills 目录（如 <code>~/.claude/skills/</code>），之后说“拆一下这个作者”，附三篇以上全文。</p></div>
 <div class="box"><div class="lab">二 · 不装也能用</div>
 <p>把 <a href="{GH}/blob/master/cangjie/SKILL.md">SKILL.md</a> 和 <code>references/families.md</code> 的内容直接发给任何能读长文的模型，再说一次你的要求，效果一样。</p></div>
 
 <h2>凭什么信它</h2>
 <p>证据保真是这套东西唯一不能妥协的地方，所以它被单独测过：同一份语料跑四轮，每轮改一处提示词，统计证据能不能在原文里逐字找到。现在这一版的命中率是 {hit}，过程记在
 <a href="{GH}/blob/master/cangjie/references/trial-notes.md">试跑记录</a>里，可以照着复跑。</p>
-<p>对照库是仓库里 {n_atoms} 个原子、{n_fam} 个族；拆出来的动作要能对上库里的族，对不上才标「独有」。</p>
+<p>对照库是仓库里 {n_atoms} 个原子、{n_fam} 个族；拆出来的动作要能对上库里的族，对不上才标“独有”。</p>
 
 <h2>和另外三件东西的关系</h2>
 <ul>

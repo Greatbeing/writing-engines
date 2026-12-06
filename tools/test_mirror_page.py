@@ -3,7 +3,7 @@
 """风格体检页的端到端检查：在真 Chrome 里跑一遍页面脚本，看渲染结果。
 
 为什么要有这个：mirror-core.js 的规则已经和 diagnose.py 逐字段对齐
-（test_mirror_parity.py），但「页面把结果画出来」这段胶水代码没人验证过。
+（test_mirror_parity.py），但“页面把结果画出来”这段胶水代码没人验证过。
 这里复制一份页面、塞一段自动填稿并点击的脚本，用 headless Chrome
 跑完导出 DOM，再断言几件必须成立的事。
 
@@ -127,15 +127,15 @@ def main(argv=None):
     m = re.search(r'<div id="out">(.*)</div>\s*<style>', dom, re.S)
     out = m.group(1) if m else ""
     must(out.strip() != "", "结果区是空的（脚本没跑起来）")
-    must("文风指纹" in out, "缺「文风指纹」段")
-    must("你最缺的三个动作" in out, "缺「最缺的三个动作」段")
-    must("你离谁最近" in out, "缺「你离谁最近」段")
-    must("AI 腔分" in out, "缺「AI 腔分」段")
+    must("文风指纹" in out, "缺“文风指纹”段")
+    must("你最缺的三个动作" in out, "缺“最缺的三个动作”段")
+    must("你离谁最近" in out, "缺“你离谁最近”段")
+    must("AI 腔分" in out, "缺“AI 腔分”段")
     must(out.count('class="fam ') >= 18, f"族条不足 18 条（{out.count('class=\"fam ')}）")
     must(out.count('class="gap"') == 3, f"缺口卡不是 3 张（{out.count('class=\"gap\"')}）")
     must("这不是评分" in out, "缺底部的边界说明")
-    must("你像谁" in out, "缺「不是像谁」的说明")
-    must("余量" in out, "缺「离谁最近」的余量数值")
+    must("你像谁" in out, "缺“不是像谁”的说明")
+    must("余量" in out, "缺“离谁最近”的余量数值")
     must("不估" in out, "没有标出不可判定的族")
     must("这一族要什么" in out, "缺口卡没给族定义")
     must("<b>0</b> 字" not in out, "字数没更新")

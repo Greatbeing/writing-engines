@@ -3,7 +3,7 @@
     {
       "date": "2026-11-26",
       "engine": "sanlian-writing",
-      "title": "周末早上，年轻人开始在早餐店「打卡」坐两小时",
+      "title": "周末早上，年轻人开始在早餐店“打卡”坐两小时",
       "score": 0.0,
       "file": "engines/sanlian-writing/examples/2026-11-26-周末早上-年轻人开始在早餐店-打卡-坐两小时.md",
       "by": "being"
@@ -19,14 +19,14 @@
       "by": "god",
       "verdict": "needs_fix",
       "issues": [
-        "口语词（「说白了」×2、「主打」×1、「自洽」×1，共4处超标）",
-        "对仗位置（「不是因为没钱，也不是因为没朋友」现于第4段非转折处）"
+        "口语词（“说白了”×2、“主打”×1、“自洽”×1，共4处超标）",
+        "对仗位置（“不是因为没钱，也不是因为没朋友”现于第4段非转折处）"
       ]
     },
     {
       "date": "2026-11-26",
       "engine": "sanlian-writing",
-      "title": "深夜超市，年轻人开始买「半份」生鲜",
+      "title": "深夜超市，年轻人开始买“半份”生鲜",
       "stars": 2,
       "file": "drafts/daily/reviews/2026-11-26.md",
       "by": "god",
@@ -39,7 +39,7 @@
     {
       "date": "2026-11-26",
       "engine": "sanlian-writing",
-      "title": "周末早上，年轻人开始在早餐店「打卡」坐两小时",
+      "title": "周末早上，年轻人开始在早餐店“打卡”坐两小时",
       "stars": 3,
       "file": "drafts/daily/reviews/2026-11-26.md",
       "by": "god",

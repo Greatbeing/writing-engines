@@ -10,7 +10,7 @@
 原则
 ----
 1. **只读的活不提交。** audit 模式一律不动仓库，报告写进 drafts/maint/。
-2. **确定性的活才自动修。** build 模式只做「重跑生成器、产物过期就重提交」这一件事，
+2. **确定性的活才自动修。** build 模式只做“重跑生成器、产物过期就重提交”这一件事，
    因为它的结果完全由源文件决定，人不需要判断。
 3. **失败不掩盖。** 任一检查失败都会进报告并让退出码非 0，但不中断、不回滚。
 
@@ -106,7 +106,7 @@ def check_links():
 
 
 def check_pending():
-    """统计语料里还挂着「待核 / 未逐字核对」的篇目，提醒人工处理。"""
+    """统计语料里还挂着“待核 / 未逐字核对”的篇目，提醒人工处理。"""
     n_unverified = 0
     files = []
     for f in (ROOT).glob("engines/*-writing/references/sources.md"):
@@ -238,7 +238,7 @@ def mode_audit(no_push=False):
         lines.append(f"- 评审不合格待处理：{len(needs)} 篇（最近：{needs[-1].get('title','')}）")
     else:
         lines.append("- 无待处理的评审不合格项")
-    lines.append("- 语料「待核」项需人工对书核对（见上表引语核对一行）")
+    lines.append("- 语料“待核”项需人工对书核对（见上表引语核对一行）")
 
     MAINT.mkdir(parents=True, exist_ok=True)
     path = MAINT / f"health-{today()}.md"
@@ -303,7 +303,7 @@ def mode_weekly(no_push=False):
 
     lines += ["", "## 下周建议", ""]
     if avg is not None and avg < 3.5:
-        lines.append("- 评审均分偏低：先别加引擎，回到出问题的引擎修「风格指纹」的写法和提示词。")
+        lines.append("- 评审均分偏低：先别加引擎，回到出问题的引擎修“风格指纹”的写法和提示词。")
     if len(r7) < 5:
         lines.append("- 发布天数不足：检查定时器是否被重启打断（`bash tools/daily/status.sh`）。")
     if not iss:

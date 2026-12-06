@@ -93,19 +93,19 @@ def diff_one(rel, py, js):
     pf, jf = py["found"], js["found"]
     for fam in sorted(set(pf) | set(jf)):
         if fam not in pf:
-            d.append(f"族「{fam}」JS 多检出（强度 {jf[fam]['score']}）")
+            d.append(f"族“{fam}”JS 多检出（强度 {jf[fam]['score']}）")
             continue
         if fam not in jf:
-            d.append(f"族「{fam}」JS 漏检（py 强度 {pf[fam]['score']}）")
+            d.append(f"族“{fam}”JS 漏检（py 强度 {pf[fam]['score']}）")
             continue
         if pf[fam]["score"] != jf[fam]["score"]:
-            d.append(f"族「{fam}」强度 py={pf[fam]['score']} js={jf[fam]['score']}")
+            d.append(f"族“{fam}”强度 py={pf[fam]['score']} js={jf[fam]['score']}")
         pe = [str(x) for x in pf[fam]["evidence"]]
         je = [str(x) for x in jf[fam]["evidence"]]
         if pe != je:
-            d.append(f"族「{fam}」证据不同\n      py={pe}\n      js={je}")
+            d.append(f"族“{fam}”证据不同\n      py={pe}\n      js={je}")
         if pf[fam]["basis"] != jf[fam]["basis"]:
-            d.append(f"族「{fam}」依据不同")
+            d.append(f"族“{fam}”依据不同")
 
     pm = [list(x) for x in py["missing"]]
     jm = [list(x) for x in js["missing"]]

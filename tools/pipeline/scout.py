@@ -35,7 +35,7 @@ SEEN = INTEL / "seen.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
 
 SOURCES = {
-    # 浙江在线「浙江宣传」栏目全文转载公众号文章，云机可直连
+    # 浙江在线“浙江宣传”栏目全文转载公众号文章，云机可直连
     "浙江宣传": {"engine": "guanfang-writing", "list": "https://zjnews.zjol.com.cn/zjxc/",
                 "pattern": r'href="([^"]*zjxc/20\d{4}/t\d+_\d+\.shtml)"'},
     "人民日报评论": {"engine": "guanfang-writing",
@@ -105,7 +105,7 @@ def article(url):
 
 def analyze(engine, name, title, text):
     out = P.llm("你是写作手法拆解师。只拆手法，不复述内容。引原文每处 ≤30 字。",
-                f"""这是「{name}」的一篇新文章《{title}》。对应写作引擎「{engine}」。
+                f"""这是“{name}”的一篇新文章《{title}》。对应写作引擎“{engine}”。
 
 引擎现有文档（节选）：
 {P.W.skill_body(engine)[:1800]}
@@ -120,7 +120,7 @@ def analyze(engine, name, title, text):
 - 开头怎么起（引 ≤30 字）
 - 结构骨架（一行）
 - 2–3 个最值得学的手法，每个：名字｜原文例句（≤30字）｜为什么有效
-- **引擎没写到的新手法**（没有就写「无」）——这一条是给引擎迭代用的证据
+- **引擎没写到的新手法**（没有就写“无”）——这一条是给引擎迭代用的证据
 """)
     return out.strip()
 

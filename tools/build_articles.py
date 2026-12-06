@@ -160,6 +160,23 @@ EN_SITE_LINK = (f'<a class="ensite" href="{EN_SITE}" style="margin-left:auto;bor
 SITE_ORIGIN = "https://greatbeing.github.io/writing-engines"
 
 
+def clip_excerpt(plain, n=90):
+    """截摘要，保证引号成对。
+
+    直接 plain[:90] 会把句子截在引号中间，索引页上就出现一个只有开引号、
+    没有闭引号的摘要。宁可少留几个字，也不留半个引号。
+    """
+    if len(plain) <= n:
+        return plain
+    cut = plain[:n]
+    # 开引号比闭引号多 → 截断点落在引号内，退到该引号之前
+    if cut.count("\u201c") > cut.count("\u201d"):
+        back = cut.rfind("\u201c")
+        if back > n // 3:
+            cut = cut[:back]
+    return cut + "…"
+
+
 def page(title, body, rel, reader=False, desc=None):
     tools = ('<div class="tools"><button data-fs="-1" aria-label="缩小字号">A−</button>'
              '<button data-fs="1" aria-label="放大字号">A＋</button>'
@@ -215,7 +232,7 @@ def collect():
                 slug = f"{slug}-{n}"
             used.add(slug)
             arts.append(dict(src=f.relative_to(ROOT).as_posix(), title=title, md=body_md, date=date,
-                             feng=feng, kind=kind, eng=eng, excerpt=plain[:90] + ("…" if len(plain) > 90 else ""),
+                             feng=feng, kind=kind, eng=eng, excerpt=clip_excerpt(plain, 90),
                              chars=chars, mins=max(1, round(chars / 450)), slug=slug))
     arts.sort(key=lambda a: a["date"], reverse=True)
     return arts

@@ -5,9 +5,9 @@
 复用 build_articles 的外壳（导航、页脚、夜读、字号），只加讲义自己的排版规则：
   - 正文窄栏 720px，行高 1.95
   - 一级标题下压一道朱红细线
-  - 「## 一、二、三」这类小节标题带朱红序号
+  - “## 一、二、三”这类小节标题带朱红序号
   - 引用块（名家原文 / AI 反例）用左细线区分，不换色
-  - 「你的练习」一节加浅底框，便于打印做作业
+  - “你的练习”一节加浅底框，便于打印做作业
 
 用法：python tools/build_lecture.py
 """
@@ -93,7 +93,7 @@ def render(md_path):
     title = m.group(1).strip() if m else md_path.stem
     body_md = text[m.end():] if m else text
     body = markdown.markdown(body_md, extensions=["tables", "sane_lists"])
-    # 「你的练习」一节加浅底框：便于打印做作业
+    # “你的练习”一节加浅底框：便于打印做作业
     body = re.sub(r'(<h2>[^<]*你的练习[^<]*</h2>)(.*?)(?=<h2>|<hr\s*/?>|\Z)',
                   lambda x: x.group(1) + '<div class="homework">' + x.group(2) + "</div>", body, flags=re.S)
     return title, body
@@ -152,8 +152,8 @@ def main():
         + lst + '</section>'
         + '<section class="evd"><h2>这套教法管不管用？</h2>'
         + '<p>我们拿三个手法做了两轮盲评（45 篇稿子）：读过讲透文档的稿子 18 次判断赢了 18 次；'
-        + '再拆开「知道手法名」与「读全文」两个变量，看清进步到底来自哪一半。结论、数据、局限一次摊开——'
-        + '包括「写作者和评分者都是 AI 子代理、没有人类参与」这条最大的限制。</p>'
+        + '再拆开“知道手法名”与“读全文”两个变量，看清进步到底来自哪一半。结论、数据、局限一次摊开——'
+        + '包括“写作者和评分者都是 AI 子代理、没有人类参与”这条最大的限制。</p>'
         + '<a class="evd-link" href="report.html">看完整实验报告 →</a></section>'
         + '<div class="foot"><div class="box"></div><p>'
         + "三季共" + cn(len(items)) + "讲。每讲五节——一个动作、名家怎么写、AI 写成什么样、改一遍、你的练习。"
