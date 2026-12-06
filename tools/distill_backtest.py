@@ -33,10 +33,21 @@ def human_atoms(engine):
             for h in re.findall(r"^##\s+(.+)$", t, re.M)]
 
 
+def _usable_corpus(engine_dir):
+    """Count examples with >=300 Chinese chars (matches distill.load_corpus)."""
+    lo, hi = chr(0x4e00), chr(0x9fff)
+    n = 0
+    for f in engine_dir.glob("examples/*.md"):
+        t = f.read_text(encoding="utf-8", errors="ignore")
+        if sum(1 for ch in t if lo <= ch <= hi) >= 300:
+            n += 1
+    return n
+
+
 def pick_next():
     done = set(re.findall(r"^### \S+ · (\S+-writing)", REPORT.read_text(encoding="utf-8"), re.M)) if REPORT.exists() else set()
     engines = sorted(p.parent.parent.name for p in ROOT.glob("engines/*-writing/references/atom-ops.md")
-                     if len(list(p.parent.parent.glob("examples/*.md"))) >= 3)
+                     if _usable_corpus(p.parent.parent) >= 3)
     todo = [e for e in engines if e not in done]
     return (todo or engines)[0]
 
