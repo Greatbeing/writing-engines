@@ -471,6 +471,55 @@ def review_all(stale_hours=0):
         print("[评审] 没有待评的稿子")
 
 
+def loop(rounds=2, batch=None):
+    """单机闭环：一台机器内跑完「选题 → 撰稿 → 评审 → 修改/发布」。
+
+    为什么需要它：原来写作在 being、评审在 god，一篇稿子要跨机走三趟，
+    而且两台都受 instabox 的 30 分钟自动挂起约束（改不了）。只要有一台
+    睡着，整条链路就停在半路——实测 god 曾因为这个落后 22 个提交、
+    空转一整天。
+
+    改成每台机器各自闭环：谁醒着谁就把一篇稿子从零推到发布，不依赖对端。
+    两台各写各的、都往同一个仓库推，靠 engine 轮换天然错开选题。
+    """
+    batch = BATCH if batch is None else batch
+    for i in range(1, rounds + 1):
+        print(f"\n===== 第 {i}/{rounds} 轮 =====")
+        # 先处理历史遗留：approved 的先发，drafted 的先评
+        for d, m in pieces():
+            try:
+                if m["status"] == "approved":
+                    do_publish(d, m)
+                elif m["status"] == "drafted":
+                    do_review(d, m)
+            except Exception as exc:                   # noqa: BLE001
+                print(f"[闭环] {m.get('id')} 跳过：{type(exc).__name__}: {exc}", file=sys.stderr)
+
+        # 再新写一篇并就地评审
+        try:
+            d, m = do_topic()
+            do_draft(d, m)
+            m = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+            if m["status"] == "drafted":
+                do_review(d, m)
+                m = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+            # 评审不过就修一轮；修完再评一次，够了直接发
+            n = 0
+            while m["status"] == "reviewed" and n < MAX_REVISE:
+                do_revise(d, m)
+                m = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+                if m["status"] == "drafted":
+                    do_review(d, m)
+                    m = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+                n += 1
+            if m["status"] == "approved":
+                do_publish(d, m)
+        except Exception as exc:                       # noqa: BLE001
+            print(f"[闭环] 本轮失败：{type(exc).__name__}: {exc}", file=sys.stderr)
+        commit(f"pipeline: 单机闭环 第{i}轮")
+    rebuild_site()
+
+
 def status():
     for _, m in pieces():
         stars = "/".join(str(r.get("stars")) for r in m.get("reviews", []))
@@ -479,9 +528,10 @@ def status():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["step", "review", "evolve", "status", "topic"])
+    ap.add_argument("cmd", choices=["step", "review", "evolve", "status", "topic", "loop"])
     ap.add_argument("--engine")
     ap.add_argument("--batch", type=int, default=None, help="同时在途稿数，默认 2")
+    ap.add_argument("--rounds", type=int, default=2, help="loop 跑几轮，默认 2")
     ap.add_argument("--stale-hours", type=float, default=0, help="只评放了这么久还没人评的稿（评审机不在线时兜底）")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -489,6 +539,8 @@ def main():
         step(a.batch)
     elif a.cmd == "review":
         review_all(a.stale_hours)
+    elif a.cmd == "loop":
+        loop(a.rounds, a.batch)
     elif a.cmd == "evolve":
         evolve(a.engine, a.dry_run)
         if not a.dry_run:
