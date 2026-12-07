@@ -200,14 +200,29 @@ def pipeline_days():
         date = (m.get("created") or "")[:10]
         if not date:
             continue
-        title = m.get("title") or m.get("topic", "")[:24]
+        # 真正的题目在成稿第一行 `# 标题`。
+        # 原来写的是 m.get("title") or m.get("topic","")[:24]，但 meta["title"]
+        # 只在 do_publish 时才写入——未发布的稿子拿不到标题，就把选题描述
+        # 硬截 24 个字当题目，批改台上出现一堆半截话（如“收藏夹里的‘预备役’人”）。
+        head = ""
+        for f in reversed(drafts):                     # 从最新一稿往上找
+            for line in f.read_text(encoding="utf-8").splitlines():
+                s = line.strip()
+                if s:
+                    if s.startswith("# "):
+                        head = s[2:].strip()
+                    break
+            if head:
+                break
+        title = head or m.get("title") or m.get("topic", "")[:24]
         run = {"date": date, "engine": m.get("engine", ""), "title": title,
                "score": m.get("checker"), "file": str(drafts[-1].relative_to(ROOT)), "by": "pipeline"}
         atts = []
         for i, f in enumerate(drafts, 1):
             txt = f.read_text(encoding="utf-8")
-            head = next((l.lstrip("# ").strip() for l in txt.splitlines() if l.strip()), title)
-            atts.append({"n": i, "title": head,
+            first = next((l.strip() for l in txt.splitlines() if l.strip()), "")
+            att = first[2:].strip() if first.startswith("# ") else (first or title)
+            atts.append({"n": i, "title": att,
                          "score": m.get("checker") if i == len(drafts) else "",
                          "passed": i == len(drafts), "bad": [], "text": txt})
         review = None

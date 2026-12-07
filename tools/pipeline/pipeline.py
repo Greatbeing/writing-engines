@@ -166,6 +166,16 @@ def draft_prompt(meta):
             "中文引号用全角双引号 “ ”，不用「」。只输出文章。")
 
 
+def _title_of(text, fallback=""):
+    """成稿第一行 `# 标题` 才是真题目；没有就退回选题描述。"""
+    for line in text.splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        return s[2:].strip() if s.startswith("# ") else fallback
+    return fallback
+
+
 def do_draft(d, meta):
     text, sc = write_with_gate(meta["engine"], draft_prompt(meta))
     if not text:
@@ -173,7 +183,7 @@ def do_draft(d, meta):
         return save(d, meta)
     meta["version"] = 1
     (d / "draft-v1.md").write_text(text, encoding="utf-8")
-    meta.update(status="drafted", checker=sc)
+    meta.update(status="drafted", checker=sc, title=_title_of(text, meta.get("topic", "")))
     meta["history"].append(f"v1 撰稿 checker={sc}")
     save(d, meta)
     print(f"[撰稿] {meta['id']} v1 checker={sc}")
@@ -230,7 +240,7 @@ def do_revise(d, meta):
         return save(d, meta)
     meta["version"] += 1
     (d / f"draft-v{meta['version']}.md").write_text(text, encoding="utf-8")
-    meta.update(status="drafted", checker=sc)
+    meta.update(status="drafted", checker=sc, title=_title_of(text, meta.get("title", "")))
     meta["history"].append(f"v{meta['version']} 修改 checker={sc}")
     save(d, meta)
     print(f"[修改] {meta['id']} v{meta['version']}（{stars}/5 → 目标 4+）")
@@ -293,7 +303,7 @@ def do_review(d, meta):
 # ---------- 5. 发布 ----------
 def do_publish(d, meta):
     text = last_draft(d, meta)
-    title = (re.search(r"^#\s+(.+)$", text, re.M) or [None, meta["topic"]])[1].strip()
+    title = _title_of(text, meta.get("topic", ""))
     dst = ROOT / "engines" / meta["engine"] / "examples" / f"{W.slug(title, meta['id'][:10])}.md"
     dst.write_text(text, encoding="utf-8")
     r = W.sh([sys.executable, "tools/build_articles.py"], timeout=600)
