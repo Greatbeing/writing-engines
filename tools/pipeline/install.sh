@@ -16,7 +16,11 @@ WorkingDirectory=$H
 Environment=WRITING_HOME=$H
 Environment=PATH=/data/home/.local/bin:/usr/local/bin:/usr/bin:/bin
 EnvironmentFile=-$HOME/.dsh/.env
-ExecStart=/bin/bash -lc "cd $H && git pull -q --rebase --autostash origin master && $PY -u tools/pipeline/pipeline.py $a"
+# 同步失败不再静默：原来 god 上写的是 `git pull ...; python3 ...`，
+# 分号吞掉 pull 的退出码，仓库悄悄落后 22 个提交，服务每次 2 秒跑完、
+# 看不到任何新稿，日志里却全是 "Finished" —— 空转了整整一天没人发现。
+# 现在 pull 失败打一行 ERRSYNC 到 stderr，然后照常跑（用旧代码也比不跑强）。
+ExecStart=/bin/bash -lc "cd $H && (git pull -q --rebase --autostash origin master || echo '[pipeline] ERRSYNC git pull 失败，本次用当前仓库状态继续' >&2) && $PY -u tools/pipeline/pipeline.py $a"
 StandardOutput=append:$H/drafts/daily/logs/pipe-$n.out
 StandardError=append:$H/drafts/daily/logs/pipe-$n.err
 # 一轮 step 最多推进 2 篇，每篇最多 3 次生成，单次生成上限 1500s（call_llm），

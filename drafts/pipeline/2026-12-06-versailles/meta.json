@@ -3,14 +3,15 @@
   "engine": "versailles-writing",
   "topic": "休年假在海岛被客户追着改方案，酒店服务员帮我搬桌、找信号时小声问我是不是公司离不开我",
   "angle": "把海岛度假的松弛和紧急工位的紧绷并置，借服务生的侧写代出“项目离我不转”",
-  "status": "reviewed",
-  "version": 1,
+  "status": "drafted",
+  "version": 2,
   "created": "2026-12-06T13:43:07",
   "history": [
     "v1 撰稿 checker=0.0",
-    "v1 评审 2/5 → reviewed"
+    "v1 评审 2/5 → reviewed",
+    "v2 修改 checker=0.0"
   ],
-  "updated": "2026-12-07T00:45:56",
+  "updated": "2026-12-07T00:57:34",
   "checker": 0.0,
   "reviews": [
     {
