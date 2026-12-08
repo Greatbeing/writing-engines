@@ -1,0 +1,54 @@
+name: tests
+
+# 仓库里 3 个测试此前从不自动跑：checker 回归、mirror 与 diagnose.py 的逐字段一致性、
+# mirror 页面的无头浏览器端到端。任何一次提交都可能悄悄破坏它们，而没有任何信号。
+# 对一个要对外授权/估值的资产来说，“没有测试信号”本身就是估值折价项。
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 依赖
+        run: |
+          python -m pip install --upgrade pip
+          # 仓库本身零运行时依赖；测试只需要标准库。
+          # 这里只装一个 pytest 之外的东西：没有。全用 unittest 语义跑。
+
+      - name: 引擎契约 lint（E1–E11 + A1–A3）
+        run: python tools/lint_skill.py --all
+
+      - name: checker 回归
+        run: python tools/tests/test_checker.py
+
+      - name: mirror ↔ diagnose 逐字段一致
+        run: python tools/test_mirror_parity.py
+
+      - name: mirror 页面端到端（无头 Chrome，缺失则自动跳过）
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            echo "未安装 Chrome，跳过页面端到端（脚本自身会在超时/缺浏览器时返回 0）"
+          fi
+          python tools/test_mirror_page.py
+
+      - name: 引号体检
+        run: python tools/check_quotes.py
