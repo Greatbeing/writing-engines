@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>风格体检 · 照见你的文风 · 采风</title>
 <meta name="description" content="贴一段三百字以上的中文散文或随笔，30 秒看到你的文风指纹：已经在做哪些动作、最缺的三个、AI 腔有多重、最顺哪几家口径。全程在浏览器里算，不上传正文。">
-<link rel="canonical" href="https://greatbeing.github.io/writing-engines/eval/mirror/"><meta property="og:type" content="website"><meta property="og:site_name" content="采风"><meta property="og:title" content="风格体检 · 照见你的文风 · 采风"><meta property="og:description" content="贴一段三百字以上的中文散文或随笔，30 秒看到你的文风指纹：已经在做哪些动作、最缺的三个、AI 腔有多重、最顺哪几家口径。全程在浏览器里算，不上传正文。"><meta property="og:url" content="https://greatbeing.github.io/writing-engines/eval/mirror/"><meta name="twitter:card" content="summary">
+<!--SEO-->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -841,11 +841,50 @@ window.MIRROR_CONST={"EMOTION_WORDS":["感动","难过","伤心","痛苦","美�
     return out;
   }
 
+  // 行级证据：把 diagnose() 给出的证据片段定位回原文行。
+  // 市场要的不是百分比，是“哪一段、为什么”——这里给出可核对的行号与原文。
+  function lineEvidence(text, result, limit) {
+    if (!result || !result.found) return [];
+    var norm = String(text == null ? '' : text).replace(/\r\n?/g, '\n');
+    var starts = [0], i;
+    for (i = 0; i < norm.length; i++) if (norm.charAt(i) === '\n') starts.push(i + 1);
+    var lines = norm.split('\n');
+    function lineOf(off) {
+      var lo = 0, hi = starts.length - 1;
+      while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (starts[mid] <= off) lo = mid; else hi = mid - 1; }
+      return lo;
+    }
+    var seen = {}, out = [];
+    Object.keys(result.found).forEach(function (fam) {
+      var f = result.found[fam];
+      (f.evidence || []).forEach(function (ev) {
+        var core = String(ev == null ? '' : ev).replace(/^[\u2026\.\uff0e]+|[\u2026\.\uff0e]+$/g, '').trim();
+        if (core.length < 2) return;
+        var off = norm.indexOf(core);
+        if (off < 0) return;
+        var li = lineOf(off);
+        var key = fam + '#' + li;
+        if (seen[key]) return;
+        seen[key] = 1;
+        out.push({
+          family: fam, strength: f.score, basis: f.basis || '',
+          line_no: li + 1, line: lines[li].replace(/^\s+|\s+$/g, ''), snippet: core
+        });
+      });
+    });
+    out.sort(function (a, b) {
+      if (b.strength !== a.strength) return b.strength - a.strength;
+      return a.line_no - b.line_no;
+    });
+    return limit ? out.slice(0, limit) : out;
+  }
+
   var api = {
     prepare: prepare, splitSentences: splitSentences, stripPunct: stripPunct,
     maxParallelRun: maxParallelRun, snippet: snippet, buildContext: buildContext,
     measure: measure, rawScores: rawScores, scoreProfile: scoreProfile,
     grade: grade, diagnose: diagnose, engineAffinity: engineAffinity,
+    lineEvidence: lineEvidence,
     RULES: RULES.map(function (r) { return r[0]; }), CAPS: CAPS, REWARD_CAPS: REWARD_CAPS
   };
 
@@ -941,6 +980,22 @@ window.MIRROR_CONST={"EMOTION_WORDS":["感动","难过","伤心","痛苦","美�
     if((r.undetectable||[]).length){
       h.push('<p class="privacy">“不估”的族没有可靠的表层特征，工具不替你猜——'
         +'它不在“命中”里，也不在“最缺”里。</p>');
+    }
+
+    // 行级证据：哪一行、命中哪一族、依据是什么
+    var ev=Core.lineEvidence(text,r,5);
+    h.push('<h2 class="h2b">行级证据<em>哪一句像、命中哪一族、依据是什么</em></h2>');
+    if(!ev.length){
+      h.push('<p class="lead">没有能定位到具体行的证据。</p>');
+    } else {
+      h.push('<div class="evs">');
+      ev.forEach(function(e){
+        h.push('<div class="ev"><p><b>第 '+e.line_no+' 行</b> · '+esc(e.family)
+          +' · 证据强度'+('强中弱'.charAt(3-e.strength))+'</p>'
+          +'<p class="ex">'+esc(e.line)+'</p>'
+          +'<p class="privacy">依据：'+esc(e.basis)+'</p></div>');
+      });
+      h.push('</div>');
     }
 
     // 最缺三个

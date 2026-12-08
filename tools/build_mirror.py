@@ -370,6 +370,22 @@ JS = r"""
         +'它不在“命中”里，也不在“最缺”里。</p>');
     }
 
+    // 行级证据：哪一行、命中哪一族、依据是什么
+    var ev=Core.lineEvidence(text,r,5);
+    h.push('<h2 class="h2b">行级证据<em>哪一句像、命中哪一族、依据是什么</em></h2>');
+    if(!ev.length){
+      h.push('<p class="lead">没有能定位到具体行的证据。</p>');
+    } else {
+      h.push('<div class="evs">');
+      ev.forEach(function(e){
+        h.push('<div class="ev"><p><b>'+(e.whole?'全文统计':'第 '+e.line_no+' 行')+'</b> · '+esc(e.family)
+          +' · 证据强度'+('强中弱'.charAt(3-e.strength))+'</p>'
+          +'<p class="ex">'+esc(e.whole?e.snippet:e.line)+'</p>'
+          +'<p class="privacy">依据：'+esc(e.basis)+'</p></div>');
+      });
+      h.push('</div>');
+    }
+
     // 最缺三个
     h.push('<h2 class="h2b">你最缺的三个动作<em>按“族内原子数 × 缺的程度”排</em></h2>');
     var miss=r.missing.slice(0,3);

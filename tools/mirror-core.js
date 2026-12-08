@@ -672,11 +672,68 @@
     return out;
   }
 
+  // 行级证据：把 diagnose() 给出的证据片段定位回原文行。
+  // 市场要的不是百分比，是“哪一段、为什么”——这里给出可核对的行号与原文。
+  function lineEvidence(text, result, limit) {
+    if (!result || !result.found) return [];
+    var norm = String(text == null ? '' : text).replace(/\r\n?/g, '\n');
+    var starts = [0], i;
+    for (i = 0; i < norm.length; i++) if (norm.charAt(i) === '\n') starts.push(i + 1);
+    var lines = norm.split('\n');
+    function lineOf(off) {
+      var lo = 0, hi = starts.length - 1;
+      while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (starts[mid] <= off) lo = mid; else hi = mid - 1; }
+      return lo;
+    }
+    var seen = {}, out = [];
+    Object.keys(result.found).forEach(function (fam) {
+      var f = result.found[fam];
+      (f.evidence || []).forEach(function (ev) {
+        var core = String(ev == null ? '' : ev).replace(/^[\u2026\.\uff0e]+|[\u2026\.\uff0e]+$/g, '').trim();
+        if (core.length < 2) return;
+        var off = norm.indexOf(core), probe = core;
+        if (off < 0) {
+          // 证据可能被 snippet() 截断（中间带省略号）：退到省略号之前的前缀去定位
+          var cut = core.split(/\u2026/)[0].trim();
+          if (cut.length >= 4) { probe = cut; off = norm.indexOf(cut); }
+        }
+        if (off < 0 && core.length > 8) { probe = core.slice(0, 8); off = norm.indexOf(probe); }
+        if (off < 0) {
+          // 定位不到的多半是全文统计（“情绪词 0；均句长 19.0”），不是某一句。
+          // 不伪造行号，标成全文级证据。
+          var k2 = fam + '#whole';
+          if (!seen[k2]) {
+            seen[k2] = 1;
+            out.push({
+              family: fam, strength: f.score, basis: f.basis || '',
+              line_no: 0, line: '', snippet: core, whole: true
+            });
+          }
+          return;
+        }
+        var li = lineOf(off);
+        var key = fam + '#' + li;
+        if (seen[key]) return;
+        seen[key] = 1;
+        out.push({
+          family: fam, strength: f.score, basis: f.basis || '',
+          line_no: li + 1, line: lines[li].replace(/^\s+|\s+$/g, ''), snippet: probe
+        });
+      });
+    });
+    out.sort(function (a, b) {
+      if (b.strength !== a.strength) return b.strength - a.strength;
+      return a.line_no - b.line_no;
+    });
+    return limit ? out.slice(0, limit) : out;
+  }
+
   var api = {
     prepare: prepare, splitSentences: splitSentences, stripPunct: stripPunct,
     maxParallelRun: maxParallelRun, snippet: snippet, buildContext: buildContext,
     measure: measure, rawScores: rawScores, scoreProfile: scoreProfile,
     grade: grade, diagnose: diagnose, engineAffinity: engineAffinity,
+    lineEvidence: lineEvidence,
     RULES: RULES.map(function (r) { return r[0]; }), CAPS: CAPS, REWARD_CAPS: REWARD_CAPS
   };
 
