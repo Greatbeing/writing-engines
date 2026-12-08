@@ -16,17 +16,15 @@
 set -euo pipefail
 ROLE="${1:-status}"; H="${WRITING_HOME:-/data/home/src/writing-engines}"
 U="$HOME/.config/systemd/user"; PY="$(command -v python3)"; mkdir -p "$U" "$H/drafts/daily/logs"
-unit(){ # name args calendar...
-  n=$1; a=$2; shift 2
-  # 注意：$a 可能是 "--rounds 2 --batch 1" 这种带空格的一整串，
-  # 用 HERE-doc 写进 ExecStart 时会被 bash 正确拆词；但它绝不能出现在
-  # $@ 里，否则会被当成第一条 OnCalendar 写进 timer（踩过这个坑）。
+unit(){ # name args calendar... [env]
+  n=$1; a=$2; e=$3; shift 3
   cat >"$U/writing-pipe-$n.service" <<EOF
 [Service]
 Type=oneshot
 WorkingDirectory=$H
 Environment=WRITING_HOME=$H
 Environment=PATH=/data/home/.local/bin:/usr/local/bin:/usr/bin:/bin
+$e
 EnvironmentFile=-$HOME/.dsh/.env
 # 同步失败不再静默：原来 god 上写的是 git pull ... ; python3 ...
 # 分号吞掉 pull 的退出码，仓库悄悄落后 22 个提交，服务每次 2 秒跑完、
@@ -51,12 +49,14 @@ retire(){
 }
 off(){ systemctl --user disable --now "writing-daily-$1.timer" 2>/dev/null || true; }
 case "$ROLE" in
-  # 两台错峰、各自闭环，各跑 2 轮约 2 篇
-  loop-a)   retire; off write; off review; unit loop "loop --rounds 2 --batch 1" "*-*-* 02:00:00" "*-*-* 10:00:00"; unit evolve "evolve" "Sun *-*-* 08:00:00" ;;
-  loop-b)   retire; off write; off review; unit loop "loop --rounds 2 --batch 1" "*-*-* 06:00:00" "*-*-* 14:00:00" ;;
-  scout)    unit scout "scout" "*-*-* 00:00:00" ;;
+  # 两台错峰、各自闭环，各跑 2 轮约 2 篇。
+  # 只有 being 生成站点产物（PIPE_BUILD 默认开）；god 设 PIPE_BUILD=0，
+  # 只写 drafts/ 与 engines/*/examples/，避免两边同时改 docs/ 造成 rebase 冲突。
+  loop-a)   retire; off write; off review; unit loop "loop --rounds 2 --batch 1" "Environment=PIPE_BUILD=0" "*-*-* 02:00:00" "*-*-* 10:00:00"; unit evolve "evolve" "" "Sun *-*-* 08:00:00" ;;
+  loop-b)   retire; off write; off review; unit loop "loop --rounds 2 --batch 1" "" "*-*-* 06:00:00" "*-*-* 14:00:00" ;;
+  scout)    unit scout "scout" "" "*-*-* 00:00:00" ;;
   # 兼容旧角色名
-  writer)   off write; unit step "step" "*-*-* 01:00:00" "*-*-* 05:00:00" "*-*-* 09:00:00" ;;
-  reviewer) off review; unit review "review" "*-*-* 02:00:00" "*-*-* 06:00:00" "*-*-* 10:00:00"; unit evolve "evolve" "Sun *-*-* 08:00:00" ;;
+  writer)   off write; unit step "step" "" "*-*-* 01:00:00" "*-*-* 05:00:00" "*-*-* 09:00:00" ;;
+  reviewer) off review; unit review "review" "" "*-*-* 02:00:00" "*-*-* 06:00:00" "*-*-* 10:00:00"; unit evolve "evolve" "" "Sun *-*-* 08:00:00" ;;
   *) systemctl --user list-timers --all | grep -E 'writing|NEXT' ;;
 esac
