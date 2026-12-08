@@ -306,10 +306,11 @@ def do_publish(d, meta):
     title = _title_of(text, meta.get("topic", ""))
     dst = ROOT / "engines" / meta["engine"] / "examples" / f"{W.slug(title, meta['id'][:10])}.md"
     dst.write_text(text, encoding="utf-8")
-    r = W.sh([sys.executable, "tools/build_articles.py"], timeout=600)
-    if r.returncode != 0:
-        print("[发布] 站点构建失败，暂缓：" + (r.stderr or "")[-300:], file=sys.stderr)
-        return
+    if BUILD_SITE:
+        r = W.sh([sys.executable, "tools/build_articles.py"], timeout=600)
+        if r.returncode != 0:
+            print("[发布] 站点构建失败，暂缓：" + (r.stderr or "")[-300:], file=sys.stderr)
+            return
     meta.update(status="published", published=dst.relative_to(ROOT).as_posix(), title=title)
     meta["history"].append("发布")
     save(d, meta)
@@ -396,8 +397,17 @@ SKILL.md：
 
 
 # ---------- 调度 ----------
+# 站点产物只能有一台机器生成。
+# 两台都重建 docs/ 再各自 push，必然在 docs/articles/*.html 上 rebase 冲突——
+# 2026-12-08 实测：being 卡在 rebase 中间、detached HEAD，机器直接停摆。
+# 规则：非构建者只写源码（drafts/、engines/*/examples/），不碰 docs/。
+BUILD_SITE = os.environ.get("PIPE_BUILD", "1") != "0"
+
+
 def rebuild_site():
     """把这一轮的产出立刻反映到站点（批改台 + 首页计数）。失败不阻塞流水线。"""
+    if not BUILD_SITE:
+        return                      # 非构建者：产物交给构建者统一生成
     import subprocess
     for gen in ("tools/build_daily.py", "tools/build_site.py"):
         try:
@@ -410,7 +420,11 @@ def rebuild_site():
 def commit(msg):
     rebuild_site()
     W.git("add", "-A", "drafts/pipeline")
-    W.git("add", "-A")
+    if BUILD_SITE:
+        W.git("add", "-A")
+    else:
+        for _p in ("drafts", "engines"):     # 只提交源码与稿件，绝不碰 docs/
+            W.git("add", "-A", _p)
     W.git("commit", "-m", msg)
     W.push()
 
