@@ -269,12 +269,12 @@ def score_text(text, profile):
 
 def grade(total, profile):
     if total < profile["pass_below"]:
-        return f"通过（{profile['label']}）"
+        return f"低于门槛（{profile['label']}）"
     if total < profile["pass_below"] + 15:
-        return "轻度 AI 味"
+        return "略高于门槛"
     if total < profile["pass_below"] + 35:
-        return "明显 AI 味"
-    return "AI 味爆表"
+        return "明显高于门槛"
+    return "远高于门槛"
 
 
 def top_hits(d, k=5):

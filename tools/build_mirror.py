@@ -341,7 +341,7 @@ JS = r"""
     // AI 腔分
     var g=r.scores.generic;
     var ek=extraKey(r);
-    h.push('<h2 class="h2b">AI 腔分<em>机器味有多重，越低越好</em></h2>');
+    h.push('<h2 class="h2b">表层机器腔特征分<em>词表与句式密度统计，越低越少；不判定是否由 AI 生成</em></h2>');
     h.push('<div class="engine">通用口径 <b style="font:600 20px var(--serif)">'+g.total+'</b> / 100 · '
       +esc(g.grade.replace(/（.*?）/,''))+' · 门槛 &lt;'+g.pass_below
       +(ek? '　｜　'+esc(r.scores[ek].label)+' <b style="font:600 20px var(--serif)">'+r.scores[ek].total+'</b> / 100 · '+esc(r.scores[ek].grade.replace(/（.*?）/,''))+' · 门槛 &lt;'+r.scores[ek].pass_below:'')

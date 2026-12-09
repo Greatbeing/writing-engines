@@ -220,8 +220,8 @@ def home(c):
          "原子不是给机器背的。一讲一个手法：先看原文怎么做，再拆开看为什么管用，最后自己动手写一遍。",
          f"{c['lectures']} 讲"),
         (2, "叁", "写作评测", "验法", "eval/",
-         "写得好不好，不靠自夸。每天一篇，机检打回、评审逐条核对、改一句给你看——引擎和讲义管不管用，在这里见分晓。",
-         f"批改台 {c['days']} 天 · 两轮盲评已出结论"),
+         "写得好不好，不靠自夸。每天一篇，机检打回、评审 agent 逐条核对、改一句给你看——引擎和讲义管不管用，在这里见分晓。",
+         f"批改台 {c['days']} 天 · 讲义试点已出结论（评分者为模型，无人类评分者）"),
     ]
     d = "".join(
         f'<a class="door" href="{href}"><span class="no">{no}</span>{mark(i, 96)}'
@@ -232,7 +232,7 @@ def home(c):
 <section class="h-hero"><div><h1><span>采其风，</span><span>得其法，</span><span class="last">自成一体。</span></h1>
 <p class="en">Collect the style · Learn the method · Find your own</p>
 <div class="rule"></div>
-<p class="sub">采风是一个教人写作的项目。先把名家的文风拆成原子，再把原子讲成课，最后用评测验证——目的不是让你像谁，是让你写出自己的风格。</p></div>
+<p class="sub">采风是一个教写作方法的项目。先把名家的文风拆成原子，再把原子讲成课，最后用试点检验这些指令能不能被执行——目的不是让你像谁，是让你写出自己的风格。</p></div>
 {ATOM_SVG}</section>
 <section class="doors">{d}</section>
 <section class="loop"><h3>三件事，<br>是同一件事的三步。</h3>
@@ -248,13 +248,13 @@ def eval_page(c):
     ran = "是否已跑 | **否**" not in blind
     return f"""<main class="ev">{mark(2, 110)}
 <h1>写作评测</h1>
-<p class="lead">引擎说自己能写出某种风格，讲义说某个手法管用——这些话都要拿结果来验。评测分三层：每天的批改，机器的初筛，人的盲评。另有一个给写作者本人的工具：风格体检。</p>
+<p class="lead">引擎说自己能写出某种风格，讲义说某个手法管用——这些话都要拿结果来验。评测分三层：每天的批改，机器的初筛，真人盲评（尚未开跑）。另有一个给写作者本人的工具：风格体检。</p>
 <section class="tool"><div class="k">00 · 给你自己</div><div>
-<h2>风格体检</h2><p>贴一段你写的散文或随笔，30 秒照见你的文风：已经在做哪些动作、最缺的三个、AI 腔有多重、最顺哪几家口径。全程在你自己的浏览器里算，不上传正文、不建账号。</p>
+<h2>风格体检</h2><p>贴一段你写的散文或随笔，30 秒照见你的文风：已经在做哪些动作、最缺的三个、词表型机器腔特征有多重、最顺哪几家口径。全程在你自己的浏览器里算，不上传正文、不建账号。</p>
 <span class="st live">已上线</span>
 <div class="links"><a href="mirror/">进入体检 →</a></div></div></section>
 <section class="tool"><div class="k">01 · 每天</div><div>
-<h2>批改台</h2><p>写作端每天用一个引擎写一篇；没过机检的稿子打回重写，过了的交给评审逐条核对风格要点、挑出最该改的一句、提炼一条经验。全程留档，落选稿也能展开看。</p>
+<h2>批改台</h2><p>写作端每天用一个引擎写一篇；没过机检的稿子打回重写，过了的交给评审 agent 逐条核对风格要点、挑出最该改的一句、提炼一条经验。全程留档，落选稿也能展开看。</p>
 <span class="st live">运行中 · {c['days']} 天</span>
 <div class="links"><a href="../daily/">进入批改台 →</a><a href="../daily/gems.html">句库与经验 →</a></div></div></section>
 <section class="tool"><div class="k">02 · 机器</div><div>
@@ -336,7 +336,7 @@ def main():
     ba.SECTION = ""
     (DOCS / "index.html").write_text(
         page("采其风，得其法，自成一体", f"<style>{CSS}{INTRO_CSS}{ATOM_CSS}</style>" + INTRO_HTML + home(c) + f"<script>{ATOM_JS}</script>", "",
-         desc="采风：把名家文风拆成原子、讲成课、用评测验证——目的不是让你像谁，是让你写出自己的风格。"),
+         desc="采风：把名家文风拆成原子、讲成课，并用一个模型自评试点检验指令能否被执行——目的不是让你像谁，是让你写出自己的风格。"),
         encoding="utf-8")
     ba.SECTION = "eval"
     (DOCS / "eval").mkdir(exist_ok=True)
