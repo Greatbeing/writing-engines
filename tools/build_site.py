@@ -248,7 +248,7 @@ def eval_page(c):
     ran = "是否已跑 | **否**" not in blind
     return f"""<main class="ev">{mark(2, 110)}
 <h1>写作评测</h1>
-<p class="lead">引擎说自己能写出某种风格，讲义说某个手法管用——这些话都要拿结果来验。评测分三层：每天的批改，机器的初筛，真人盲评（尚未开跑）。另有一个给写作者本人的工具：风格体检。</p>
+<p class="lead">引擎说自己能写出某种风格，讲义说某个手法管用——这些话都要拿结果来验。评测分三层：每天的批改，机器的初筛，模型盲评试点（真人盲评尚未开跑）。另有一个给写作者本人的工具：风格体检。</p>
 <section class="tool"><div class="k">00 · 给你自己</div><div>
 <h2>风格体检</h2><p>贴一段你写的散文或随笔，30 秒照见你的文风：已经在做哪些动作、最缺的三个、词表型机器腔特征有多重、最顺哪几家口径。全程在你自己的浏览器里算，不上传正文、不建账号。</p>
 <span class="st live">已上线</span>
@@ -261,9 +261,9 @@ def eval_page(c):
 <h2>AI 腔检查器</h2><p>扫描套话、金句腔、排比堆砌、网感词，按引擎各自的口径打分。分数是门槛，不是评价：过了只说明没有明显的机器味，好不好还得人看。</p>
 <span class="st">v0.2 · 覆盖 {c['checkers']} 个引擎</span>
 <div class="links"><a href="{GH}/blob/master/tools/ai-flavor-checker.py">源码 ↗</a></div></div></section>
-<section class="tool"><div class="k">03 · 人</div><div>
-<h2>盲评</h2><p>同一道题，引擎版与裸模型版打乱顺序交给评分者，不告诉谁是谁，每题两人。胜率用 Wilson 区间判定，样本不够就不下结论。</p>
-<span class="st{' live' if ran else ''}">{'已出结果' if ran else '尚未开跑 · 结果页如实留空'}</span>
+<section class="tool"><div class="k">03 · 模型</div><div>
+<h2>模型盲评试点</h2><p>同一道题，引擎版与裸模型版打乱顺序交给模型评分者，不告诉谁是谁，每题两人。胜率用 Wilson 区间判定，样本不够就不下结论。<b>评分者是模型，不是人</b>——这组数字只说明引擎能改变模型的输出，不能说明人读了会写得更好。</p>
+<span class="st{' live' if ran else ''}">{'模型试点已出结果（C 级证据）' if ran else '尚未开跑 · 结果页如实留空'}</span>
 <div class="links"><a href="{GH}/blob/master/eval/DESIGN.md">设计 ↗</a><a href="{GH}/blob/master/eval/RESULTS.md">结果 ↗</a></div></div></section>
 <section class="tool"><div class="k">04 · 造引擎</div><div>
 <h2>风格蒸馏</h2><p>把同一位作者的十几篇文章交给它，拆出一份引擎草稿：统计句长与标点，逐篇抽原子，跨篇归并，挑可数的指纹，按契约成稿。一个原子出现在几篇里，由代码数，不由模型报；只见于一篇的，标“单源待验证”另放。红线它不写，留给懂这个文体的人。</p>
@@ -342,7 +342,7 @@ def main():
     (DOCS / "eval").mkdir(exist_ok=True)
     (DOCS / "eval/index.html").write_text(
         page("写作评测", f"<style>{CSS}</style>" + eval_page(c), "../",
-         desc="写作评测：批改台、AI 腔检查器、盲评体系——引擎和讲义管不管用，拿结果验。"), encoding="utf-8")
+         desc="写作评测：批改台、机器腔特征检查、模型盲评试点——引擎能不能改变输出，拿结果验；真人效果尚未验证。"), encoding="utf-8")
     # 引擎页由模板（原首页）生成，每次重建都从模板开始，保证幂等
     (DOCS / "engines").mkdir(exist_ok=True)
     (DOCS / "engines/index.html").write_text(
