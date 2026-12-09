@@ -146,13 +146,12 @@ nav{position:sticky}
 <span class="st live">运行中 · 8 天</span>
 <div class="links"><a href="../daily/">进入批改台 →</a><a href="../daily/gems.html">句库与经验 →</a></div></div></section>
 <section class="tool"><div class="k">02 · 机器</div><div>
-<h2>机器腔特征检查器</h2><p>扫描套话、金句腔、排比堆砌、网感词，按引擎各自的口径统计表层特征。分数是门槛，不是评价：过了只说明没有明显的词表型机器腔特征，不判定是否由 AI 生成，好不好还得人看。</p>
+<h2>AI 腔检查器</h2><p>扫描套话、金句腔、排比堆砌、网感词，按引擎各自的口径打分。分数是门槛，不是评价：过了只说明没有明显的机器味，好不好还得人看。</p>
 <span class="st">v0.2 · 覆盖 17 个引擎</span>
 <div class="links"><a href="https://github.com/Greatbeing/writing-engines/blob/master/tools/ai-flavor-checker.py">源码 ↗</a></div></div></section>
 <section class="tool"><div class="k">03 · 模型</div><div>
 <h2>模型盲评试点</h2><p>同一道题，引擎版与裸模型版打乱顺序交给模型评分者，不告诉谁是谁，每题两人。胜率用 Wilson 区间判定，样本不够就不下结论。<b>评分者是模型，不是人</b>——这组数字只说明引擎能改变模型的输出，不能说明人读了会写得更好。</p>
 <span class="st live">模型试点已出结果（C 级证据）</span>
-<p class="sum"><b>首轮结果：</b>三联体 85%（稳定领先）；官方体 45%（噪声内）；特稿 90%（稳定领先）。评分者是模型，这组数字只说明引擎能改变模型的输出，不说明人读了会写得更好。</p>
 <div class="links"><a href="https://github.com/Greatbeing/writing-engines/blob/master/eval/DESIGN.md">设计 ↗</a><a href="https://github.com/Greatbeing/writing-engines/blob/master/eval/RESULTS.md">结果 ↗</a></div></div></section>
 <section class="tool"><div class="k">04 · 造引擎</div><div>
 <h2>风格蒸馏</h2><p>把同一位作者的十几篇文章交给它，拆出一份引擎草稿：统计句长与标点，逐篇抽原子，跨篇归并，挑可数的指纹，按契约成稿。一个原子出现在几篇里，由代码数，不由模型报；只见于一篇的，标“单源待验证”另放。红线它不写，留给懂这个文体的人。</p>
