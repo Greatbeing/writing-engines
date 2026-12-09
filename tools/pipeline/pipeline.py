@@ -93,9 +93,18 @@ def json_block(text):
         return {}
 
 
+# 写作 agent 不用的引擎：公文体的产物不适合公开批改台（涉体制内身份与行文规范），
+# 引擎本身保留在仓库里作为技术资产，只是不参与自动撰稿轮换。
+# 用环境变量可临时放开：PIPE_ALLOW_ENGINES=gongwen-writing
+ENGINE_BLOCKLIST = {
+    e.strip() for e in os.environ.get("PIPE_BLOCK_ENGINES", "gongwen-writing").split(",") if e.strip()
+}
+
+
 def pick_engine():
     """轮换：选最久没写过的引擎（不再随机）。"""
-    last = {e: "" for e in W.engines()}
+    pool = [e for e in W.engines() if e not in ENGINE_BLOCKLIST]
+    last = {e: "" for e in (pool or W.engines())}
     for _, m in pieces():
         last[m["engine"]] = max(last.get(m["engine"], ""), m.get("created", ""))
     return sorted(last, key=lambda e: (last[e], e))[0]
