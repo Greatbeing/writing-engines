@@ -130,7 +130,7 @@ def main(argv=None):
     must("文风指纹" in out, "缺“文风指纹”段")
     must("你最缺的三个动作" in out, "缺“最缺的三个动作”段")
     must("你离谁最近" in out, "缺“你离谁最近”段")
-    must("AI 腔分" in out, "缺“AI 腔分”段")
+    must("表层机器腔特征分" in out, "缺“表层机器腔特征分”段")
     must(out.count('class="fam ') >= 18, f"族条不足 18 条（{out.count('class=\"fam ')}）")
     must(out.count('class="gap"') == 3, f"缺口卡不是 3 张（{out.count('class=\"gap\"')}）")
     must("这不是评分" in out, "缺底部的边界说明")
