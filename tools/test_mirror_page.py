@@ -105,7 +105,7 @@ def main(argv=None):
                 return 0
             # 截图是给人看的，失败不致命
             try:
-                shot = ROOT.parent / "instabox" / "mirror-result.png"
+                shot = Path(tempfile.gettempdir()) / "mirror-result.png"
                 subprocess.run([str(chrome), "--headless", "--disable-gpu", "--no-sandbox",
                                 "--no-first-run", "--hide-scrollbars",
                                 f"--user-data-dir={td}/ud2", "--window-size=1280,2600",
@@ -157,7 +157,7 @@ def main(argv=None):
     if fails:
         for f in fails:
             print("✗ " + f)
-        dbg = ROOT.parent / "instabox" / "mirror-e2e.html"
+        dbg = Path(tempfile.gettempdir()) / "mirror-e2e.html"
         dbg.write_text(dom, encoding="utf-8")
         print(f"（DOM 存到 {dbg}）")
         return 1
