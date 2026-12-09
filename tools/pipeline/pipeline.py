@@ -67,7 +67,12 @@ def pieces():
     out = []
     for d in sorted(PIPE.iterdir()):
         if d.is_dir() and (d / "meta.json").exists():
-            out.append((d, json.loads((d / "meta.json").read_text(encoding="utf-8"))))
+            try:
+                meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError) as e:
+                print(f"[pipeline] skip {d.name}: bad meta.json ({e})", file=sys.stderr)
+                continue
+            out.append((d, meta))
     return out
 
 
