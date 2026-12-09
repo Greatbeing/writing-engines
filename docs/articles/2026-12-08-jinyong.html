@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>断剑问血，旧炉焚名 · 采风</title>
+<meta name="description" content="景和四年，北原雪大。州府征贡“雪刀”，各坊三日一验，剑断者逐出。青炉坊连贡十二年，靠一柄旧剑压阵。试刀坪被雪盖得发白，炉口冒着红烟。">
+<!--SEO-->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--ink:#1A1A1A;--ink2:#5A564E;--rule:#D8D1C2;--zhu:#B23A2B;
+--serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+--sans:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
+::selection{background:var(--zhu);color:var(--paper)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-color:var(--zhu)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
+nav .in{gap:24px}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}
+nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}
+nav .snav a:hover{color:var(--zhu)}
+nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:600px){nav .snav{gap:14px;letter-spacing:.06em}nav .snav a:last-child{display:none}}
+nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}
+nav .tools a,nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}
+nav .tools button:hover,nav .tools a:hover{border-color:var(--zhu);color:var(--zhu)}
+#bar{position:fixed;top:56px;left:0;height:2px;background:var(--zhu);width:0;z-index:6}
+/* 列表 */
+.list{max-width:760px;margin:0 auto;padding:72px 32px 40px}
+.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.12em}
+.list .intro{color:var(--ink2);margin:12px 0 48px}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:28px 0}
+.item:last-child{border-bottom:1px solid var(--ink)}
+.item .feng{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 23px/1.6 var(--serif);margin:6px 0 8px}
+.item:hover h2{color:var(--zhu)}
+.item p{color:var(--ink2);font-size:15px}
+.item .meta{font:12px var(--mono);color:var(--ink2);margin-top:10px;letter-spacing:.05em}
+/* 正文 */
+article{max-width:34em;margin:0 auto;padding:64px 24px 40px;font-size:var(--fs)}
+article .head{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+article .feng{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+article h1{font:900 1.75em/1.45 var(--serif);letter-spacing:.04em;margin:10px 0 14px}
+article .meta{font:13px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.body{font-family:var(--serif);line-height:2;text-align:justify}
+.body p{margin:0 0 1.15em}
+.body h2{font:600 1.15em/1.6 var(--serif);margin:2.2em 0 .9em;padding-left:14px;border-left:3px solid var(--zhu)}
+.body h3{font:600 1.05em var(--serif);margin:1.8em 0 .7em}
+.body blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 18px;color:var(--ink2);margin:1.4em 0}
+.body ul,.body ol{padding-left:1.6em;margin:0 0 1.15em}
+.body strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(178,58,43,.16) 0)}
+.body hr{border:0;text-align:center;margin:2.4em 0}.body hr::after{content:"· · ·";color:var(--ink2);letter-spacing:.6em}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.4em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.body img{max-width:100%}
+.note{max-width:34em;margin:0 auto;padding:0 24px 24px;font-size:13px;color:var(--ink2)}
+.note .box{border-top:1px solid var(--ink);padding-top:16px}
+.pager{max-width:34em;margin:0 auto;padding:8px 24px 64px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border:0;color:var(--ink2)}.pager a:hover{color:var(--zhu)}
+footer{max-width:1080px;margin:0 auto;padding:40px 32px 56px;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:center;font:600 14px var(--serif);letter-spacing:.2em}
+@media(max-width:600px){article{padding-top:40px}.list{padding-top:48px}nav .in{padding:0 16px}}
+@media print{nav,#bar,.pager,footer{display:none}body{background:#fff}}
+
+.js nav .brand svg path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw .9s cubic-bezier(.6,0,.2,1) forwards}
+.js nav .brand svg path:nth-child(2){animation-delay:.12s}.js nav .brand svg path:nth-child(3){animation-delay:.24s}
+@keyframes e-draw{to{stroke-dashoffset:0}}
+.js nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;animation:e-rule 1.1s cubic-bezier(.7,0,.2,1) .1s forwards}
+nav{position:sticky}
+@keyframes e-rule{to{transform:scaleX(1)}}
+.js .e-in{opacity:0;animation:e-ink .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k,0) * 90ms)}
+@keyframes e-ink{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.js nav .brand svg path,.js nav::after,.js .e-in{animation:none;opacity:1;stroke-dashoffset:0;transform:none;filter:none}}
+</style><script>document.documentElement.classList.add('js')</script></head><body>
+<nav><div class="in"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="on" href="../engines/">引擎</a><a class="" href="../lecture/">讲义</a><a class="" href="../eval/">评测</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button data-fs="-1" aria-label="缩小字号">A−</button><button data-fs="1" aria-label="放大字号">A＋</button><button id="night" aria-label="夜读">夜读</button></div></div></nav>
+<div id="bar"></div>
+<article>
+<div class="head"><div class="feng">叙事之风 · 金庸体</div>
+<h1>断剑问血，旧炉焚名</h1>
+<div class="meta">2026-12-08 · 约 1359 字 · 读完约 3 分钟</div></div>
+<div class="body"><p>景和四年，北原雪大。州府征贡“雪刀”，各坊三日一验，剑断者逐出。青炉坊连贡十二年，靠一柄旧剑压阵。试刀坪被雪盖得发白，炉口冒着红烟。</p>
+<p>骆青蹲在坪外，拿炭条给新刀画线。他左手虎口一道旧疤，肉翻着。炭条断了，他把断头舔了一下，插到耳后，说：“火没熟，剑会咬人。”</p>
+<p>炉门里走出一个人。左掌只剩四指，断口磨得发亮。他是沈铸生，青炉坊传了三十年的铸剑手，把一柄旧剑放在雪上，只说：“今日剑断，人偿命。”剑身乌黑，脊线里凝着一点暗红。</p>
+<p>坊主周半炉站在南面，身后是评剑人和州府牙人。评剑人捻着胡须：“北原刀硬，旧剑若能不断，贡期就稳。”牙人只问：“州府要的是不折，不是旧话。”周半炉看着雪：“坊里十二年的脸面，不能断在今日。”</p>
+<p>沈铸生不看他们，只看着骆青：“你持新刀，试我的旧剑。剑若损了，你偿命。”</p>
+<p>骆青把新刀从雪里拔出。刀名“白鸦”，刃口泛青。旧剑名“照骨”，传说试过北原最硬的刀。青炉坊试刀不试人，只有一式“断炉”：刀不砍人，只试剑根；剑若自断，便算炉火有亏。</p>
+<p>骆青解下腕上的皮护手，扔给旁边的弟子。他退到雪坪北角，刀尖垂地，在沈铸生三步外，先用刀尖挑雪，听冰壳的动静。冰壳一裂，他借势滑进，刀背贴住照骨剑脊，自下往上一挑。沈铸生横剑拦住，火星溅在雪上。骆青手腕一翻，刀锋顺着剑脊下滑，压在剑根。那里有一道细裂，裂口渗着暗红。他把刀力送进去，送进半寸，停住。</p>
+<p>“断！”</p>
+<p>旧剑从剑根断成两截。半截落在雪里，半截还在沈铸生手中。众人还笑他不知轻重，雪却静了。断口里滚出一滴暗红，落在雪上不化。</p>
+<p>周半炉脸色一变，喝：“削断镇坊剑，偿命！”评剑人、牙人、坊中弟子围上来。骆青没有求饶，只看着那滴血，问：“剑里那滴血，是谁的？”</p>
+<p>沈铸生站在原地，四指的手垂在袖外，不动。评剑人说：“剑有血养，方称神物。”牙人说：“贡期在后，血不血，说了也无凭。”周半炉不敢再逼，只盯着沈铸生。</p>
+<p>一个白发老仆从人群后跪下，声音压得低：“是骆老头的血。十四年前，州府征剑，要活人血引炉。骆老头替你挡在炉前，血进了照骨。你拿他的血养剑，剑才十四年不折。今日剑断了，他的血也该见天了。”</p>
+<p>坪上没人再笑。骆青手里的白鸦刀没有落，也没有收。他问：“师父，是不是你欠他一条命？”</p>
+<p>沈铸生喉头动了一下，说：“是我欠他。”</p>
+<p>周半炉还想说贡期，牙人先退了半步。评剑人摸胡须的手停在半空。骆青把落雪的半截断剑捡起来，断口割破掌心，血滴在雪上，与剑中那滴血并成两点。</p>
+<p>沈铸生把手中另外半截剑朝他递了递，开口：“跪下，说剑自己断。我去抵罪。”骆青摇头。</p>
+<p>“我若跪了，父亲的血就还是无主。”他说，“我不赔断剑的罪，只讨我父亲的命。”</p>
+<p>沈铸生自己走到周半炉面前：“剑是我养的，债是我的。若要人偿，先拿我去。”周半炉看着州府牙人，牙人摇头。坊中弟子有人上前拉骆青，骆青把断剑塞进怀里，掌心一松，血在雪上拖出细痕。</p>
+<p>“我带走剑，也带走债。”他说，“青炉坊的门，我不进了。”</p>
+<p>沈铸生没有拦他。雪落下来，盖住断剑、血痕和那滴旧血。试刀节的人陆续走了，炉门口的红烟还冒着。周半炉弯腰去捡地上的剑柄，沈铸生先一步踏住。他转身进了炉门，左掌在袖中蜷着，四指断口被雪光映得发亮。铁门合上，把炉火和人声关在里面。</p>
+<p>骆青走出试刀坪，到坪外，把怀里断剑拿出来，用雪擦去剑脊上的血。暗红还在脊线里，擦不净。他把断剑插进背上的刀鞘，朝州府方向去了。</p></div></article>
+<div class="note"><div class="box">本文是引擎 <code>jinyong-writing</code> 的模型产出示例，不是语料原文。
+源文件：<a href="https://github.com/Greatbeing/writing-engines/blob/master/engines/jinyong-writing/examples/2026-12-08-断剑问血-旧炉焚名.md">engines/jinyong-writing/examples/2026-12-08-断剑问血-旧炉焚名.md</a></div></div>
+<div class="pager"><a href="2026-12-08-feature.html">← 锁不住的墨渍</a><a href="2026-12-08-gongwen.html">关于申请调整城市老旧小区改造专项资金用途的请示 →</a></div>
+<footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG<a class="ensite" href="https://greatbeing.github.io/caifeng-en/" style="margin-left:auto;border:0;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ink2)">English site ↗</a></footer>
+<script>
+const b=document.body,k='cf-read';
+const s=JSON.parse(localStorage.getItem(k)||'{}');
+if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px');
+if(s.night)b.classList.add('night');
+function save(){localStorage.setItem(k,JSON.stringify(s))}
+document.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{
+  s.fs=Math.min(24,Math.max(15,(s.fs||18)+(+x.dataset.fs)));
+  document.documentElement.style.setProperty('--fs',s.fs+'px');save()});
+const n=document.getElementById('night');
+if(n)n.onclick=()=>{s.night=!s.night;b.classList.toggle('night',s.night);save()};
+const bar=document.getElementById('bar');
+if(bar)addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+
+(()=>{let k=0;document.querySelectorAll('main > *, body > section, body > article, body > .how').forEach(el=>{
+  if(k>5)return;el.classList.add('e-in');el.style.setProperty('--k',k++)});
+ setTimeout(()=>document.querySelectorAll('.e-in').forEach(el=>{el.classList.remove('e-in')}),2200)})();
+</script></body></html>
