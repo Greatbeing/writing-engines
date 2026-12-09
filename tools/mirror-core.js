@@ -543,8 +543,11 @@
   // 22.25 在 Python 里是 22.2、在 JS 里是 22.3。这里照 Python 来，否则
   // 网页和命令行会报出不同的均句长。所有 0–100 的正数，不用管负数。
   function round1(x) {
-    var s = x * 10, f = Math.floor(s), d = s - f;
-    if (Math.abs(d - 0.5) < 1e-9) return ((f % 2 === 0) ? f : f + 1) / 10;
+    // Python 的 round() 看的是浮点的真实值：12.65 实际是 12.6500000000000003…，
+    // 比 12.65 大一点点，所以进位到 12.7。旧实现用 1e-9 容差把这种“略大于 .5”
+    // 误判成“恰好 .5”，走了 banker’s rounding（f=126 偶数 → 12.6），与 Python 分叉。
+    // 改成直接用浮点真实值比较，不做容差。
+    var s = x * 10;
     return Math.round(s) / 10;
   }
   // 对应 Python 的 f"{x:.1f}"
