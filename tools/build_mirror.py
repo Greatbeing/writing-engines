@@ -470,7 +470,7 @@ def render_page():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(
         page("风格体检 · 照见你的文风", body, "../../",
-             desc="贴一段三百字以上的中文散文或随笔，30 秒看到你的文风指纹：已经在做哪些动作、最缺的三个、AI 腔有多重、最顺哪几家口径。全程在浏览器里算，不上传正文。"),
+             desc="贴一段三百字以上的中文散文或随笔，30 秒看到你的文风指纹：已经在做哪些动作、最缺的三个、词表型机器腔特征分、最顺哪几家口径。全程在浏览器里算，不上传正文。"),
         encoding="utf-8")
     print(f"built docs/eval/mirror/index.html（{len(consts)} 组常量，{len(data['profiles'])} 份口径，"
           f"{len(data['reps'])} 个族有代表原子）")
