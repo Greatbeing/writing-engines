@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-09-mao",
+  "engine": "mao-writing",
+  "topic": "为什么活越干越多，事越办越虚？——从“拍照留痕”说起",
+  "angle": "从“工作没干先拍照，事刚安排就截屏”这类具体场景切入，剖开“痕迹主义”如何让干活的变成摆拍的。",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-09T06:11:12",
+  "history": [
+    "v1 撰稿 checker=2.3",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-09T06:15:32",
+  "checker": 2.3,
+  "title": "为什么活越干越多，事越办越虚？——从“拍照留痕”说起",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 5,
+      "most_like": "时间被照片吃了，精力被表格吃了。",
+      "least_like": "照片要留在事后。",
+      "fix_from": "照片要留在事后。",
+      "fix_to": "照片等干完再拍。",
+      "stars": 4,
+      "note": "问题准，比喻土，结尾稍拖。",
+      "lesson": "写形式主义，先写三个具体动作，再讲道理。",
+      "gem": "时间被照片吃了，精力被表格吃了。",
+      "gem_why": "用'吃'把时间写成能嚼的东西。"
+    }
+  ],
+  "published": "engines/mao-writing/examples/2026-12-09-为什么活越干越多-事越办越虚-从-拍照留痕-说起.md"
+}
