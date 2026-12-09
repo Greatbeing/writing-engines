@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>风格体检 · 照见你的文风 · 采风</title>
 <meta name="description" content="贴一段三百字以上的中文散文或随笔，30 秒看到你的文风指纹：已经在做哪些动作、最缺的三个、词表型机器腔特征分、最顺哪几家口径。全程在浏览器里算，不上传正文。">
-<link rel="canonical" href="https://greatbeing.github.io/writing-engines/eval/mirror/"><meta property="og:type" content="website"><meta property="og:site_name" content="采风"><meta property="og:title" content="风格体检 · 照见你的文风 · 采风"><meta property="og:description" content="贴一段三百字以上的中文散文或随笔，30 秒看到你的文风指纹：已经在做哪些动作、最缺的三个、词表型机器腔特征分、最顺哪几家口径。全程在浏览器里算，不上传正文。"><meta property="og:url" content="https://greatbeing.github.io/writing-engines/eval/mirror/"><meta name="twitter:card" content="summary">
+<!--SEO-->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -712,8 +712,11 @@ window.MIRROR_CONST={"EMOTION_WORDS":["感动","难过","伤心","痛苦","美�
   // 22.25 在 Python 里是 22.2、在 JS 里是 22.3。这里照 Python 来，否则
   // 网页和命令行会报出不同的均句长。所有 0–100 的正数，不用管负数。
   function round1(x) {
-    var s = x * 10, f = Math.floor(s), d = s - f;
-    if (Math.abs(d - 0.5) < 1e-9) return ((f % 2 === 0) ? f : f + 1) / 10;
+    // Python 的 round() 看的是浮点的真实值：12.65 实际是 12.6500000000000003…，
+    // 比 12.65 大一点点，所以进位到 12.7。旧实现用 1e-9 容差把这种“略大于 .5”
+    // 误判成“恰好 .5”，走了 banker’s rounding（f=126 偶数 → 12.6），与 Python 分叉。
+    // 改成直接用浮点真实值比较，不做容差。
+    var s = x * 10;
     return Math.round(s) / 10;
   }
   // 对应 Python 的 f"{x:.1f}"
@@ -809,6 +812,9 @@ window.MIRROR_CONST={"EMOTION_WORDS":["感动","难过","伤心","痛苦","美�
   // 现在用“加权后的净余量”= 罚分 − 加分（各家自己的权重），
   // 6 个罚分维度全是连续量，区分度够。越低＝越合这家胃口。
   // 它量的是装置对不对胃口，不是“你像谁”——相似度得靠人读。
+  // 不参与风格参照的引擎
+  var EXCLUDE_ENGINES = ['gongwen-writing'];
+
   function engineAffinity(text, data) {
     var m = measure(text);
     if (!m.chars) return [];
@@ -830,6 +836,9 @@ window.MIRROR_CONST={"EMOTION_WORDS":["感动","难过","伤心","痛苦","美�
         pass_below: p.pass_below
       });
     });
+    // 公文体不参与“你离谁最近”：它的格式特征（版头、版记、文种）不适合网页展示，
+    // 拿它当风格参照会误导。只作技术资产保留在仓库里。
+    out = out.filter(function (e) { return EXCLUDE_ENGINES.indexOf(e.key) < 0; });
     out.sort(function (a, b) { return a.margin - b.margin; });
     // 同分标记：并列的三家其实没有高下，页面要如实说，不能排出一个假名次
     var top = out.slice(0, 3);
@@ -902,6 +911,7 @@ window.MIRROR_CONST={"EMOTION_WORDS":["感动","难过","伤心","痛苦","美�
     maxParallelRun: maxParallelRun, snippet: snippet, buildContext: buildContext,
     measure: measure, rawScores: rawScores, scoreProfile: scoreProfile,
     grade: grade, diagnose: diagnose, engineAffinity: engineAffinity,
+    EXCLUDE_ENGINES: EXCLUDE_ENGINES,
     lineEvidence: lineEvidence,
     RULES: RULES.map(function (r) { return r[0]; }), CAPS: CAPS, REWARD_CAPS: REWARD_CAPS
   };
@@ -1007,11 +1017,23 @@ window.MIRROR_CONST={"EMOTION_WORDS":["感动","难过","伤心","痛苦","美�
       h.push('<p class="lead">没有能定位到具体行的证据。</p>');
     } else {
       h.push('<div class="evs">');
+      // 同一行命中多族时合并显示：句子只贴一次，下面列各族依据。
+      var groups={},order=[];
       ev.forEach(function(e){
-        h.push('<div class="ev"><p><b>'+(e.whole?'全文统计':'第 '+e.line_no+' 行')+'</b> · '+esc(e.family)
-          +' · 证据强度'+('强中弱'.charAt(3-e.strength))+'</p>'
-          +'<p class="ex">'+esc(e.whole?e.snippet:e.line)+'</p>'
-          +'<p class="privacy">依据：'+esc(e.basis)+'</p></div>');
+        var key=e.whole?('W:'+e.family):('L:'+e.line_no);
+        if(!groups[key]){groups[key]={whole:e.whole,line_no:e.line_no,line:e.line,snippet:e.snippet,hits:[]};order.push(key);}
+        groups[key].hits.push(e);
+      });
+      order.forEach(function(k){
+        var g=groups[k];
+        h.push('<div class="ev"><p><b>'+(g.whole?'全文统计':'第 '+g.line_no+' 行')+'</b>'
+          +' · 命中 '+g.hits.length+' 族</p>'
+          +'<p class="ex">'+esc(g.whole?g.hits[0].snippet:g.line)+'</p>');
+        g.hits.forEach(function(e){
+          h.push('<p class="privacy"><b>'+esc(e.family)+'</b>（证据强度'
+            +('强中弱'.charAt(3-e.strength))+'）：'+esc(e.basis)+'</p>');
+        });
+        h.push('</div>');
       });
       h.push('</div>');
     }

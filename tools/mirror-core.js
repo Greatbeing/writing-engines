@@ -643,6 +643,9 @@
   // 现在用“加权后的净余量”= 罚分 − 加分（各家自己的权重），
   // 6 个罚分维度全是连续量，区分度够。越低＝越合这家胃口。
   // 它量的是装置对不对胃口，不是“你像谁”——相似度得靠人读。
+  // 不参与风格参照的引擎
+  var EXCLUDE_ENGINES = ['gongwen-writing'];
+
   function engineAffinity(text, data) {
     var m = measure(text);
     if (!m.chars) return [];
@@ -664,6 +667,9 @@
         pass_below: p.pass_below
       });
     });
+    // 公文体不参与“你离谁最近”：它的格式特征（版头、版记、文种）不适合网页展示，
+    // 拿它当风格参照会误导。只作技术资产保留在仓库里。
+    out = out.filter(function (e) { return EXCLUDE_ENGINES.indexOf(e.key) < 0; });
     out.sort(function (a, b) { return a.margin - b.margin; });
     // 同分标记：并列的三家其实没有高下，页面要如实说，不能排出一个假名次
     var top = out.slice(0, 3);
@@ -736,6 +742,7 @@
     maxParallelRun: maxParallelRun, snippet: snippet, buildContext: buildContext,
     measure: measure, rawScores: rawScores, scoreProfile: scoreProfile,
     grade: grade, diagnose: diagnose, engineAffinity: engineAffinity,
+    EXCLUDE_ENGINES: EXCLUDE_ENGINES,
     lineEvidence: lineEvidence,
     RULES: RULES.map(function (r) { return r[0]; }), CAPS: CAPS, REWARD_CAPS: REWARD_CAPS
   };

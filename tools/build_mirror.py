@@ -377,11 +377,23 @@ JS = r"""
       h.push('<p class="lead">没有能定位到具体行的证据。</p>');
     } else {
       h.push('<div class="evs">');
+      // 同一行命中多族时合并显示：句子只贴一次，下面列各族依据。
+      var groups={},order=[];
       ev.forEach(function(e){
-        h.push('<div class="ev"><p><b>'+(e.whole?'全文统计':'第 '+e.line_no+' 行')+'</b> · '+esc(e.family)
-          +' · 证据强度'+('强中弱'.charAt(3-e.strength))+'</p>'
-          +'<p class="ex">'+esc(e.whole?e.snippet:e.line)+'</p>'
-          +'<p class="privacy">依据：'+esc(e.basis)+'</p></div>');
+        var key=e.whole?('W:'+e.family):('L:'+e.line_no);
+        if(!groups[key]){groups[key]={whole:e.whole,line_no:e.line_no,line:e.line,snippet:e.snippet,hits:[]};order.push(key);}
+        groups[key].hits.push(e);
+      });
+      order.forEach(function(k){
+        var g=groups[k];
+        h.push('<div class="ev"><p><b>'+(g.whole?'全文统计':'第 '+g.line_no+' 行')+'</b>'
+          +' · 命中 '+g.hits.length+' 族</p>'
+          +'<p class="ex">'+esc(g.whole?g.hits[0].snippet:g.line)+'</p>');
+        g.hits.forEach(function(e){
+          h.push('<p class="privacy"><b>'+esc(e.family)+'</b>（证据强度'
+            +('强中弱'.charAt(3-e.strength))+'）：'+esc(e.basis)+'</p>');
+        });
+        h.push('</div>');
       });
       h.push('</div>');
     }

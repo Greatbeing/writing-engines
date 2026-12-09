@@ -44,7 +44,12 @@ def counts():
         atoms = len(j) if isinstance(j, list) else len(j.get("atoms") or j.get("items") or [])
     except Exception:
         atoms = 0
-    days = [p for p in (DOCS / "daily").glob("20*.html")]
+    # 批改台按“不同日期”计天：同一天可以出多篇（2026-12-06.html / -2 / -3 …），
+    # 早先按文件数算，会把 8 天报成 22 天。
+    days = {re.match(r"(\d{4}-\d{2}-\d{2})", p.name).group(1)
+            for p in (DOCS / "daily").glob("20*.html")
+            if re.match(r"(\d{4}-\d{2}-\d{2})", p.name)}
+    pieces = len(list((DOCS / "daily").glob("20*.html")))
     try:
         items = j if isinstance(j, list) else (j.get("atoms") or j.get("items") or [])
         fl = [a.get("family") for a in items]
@@ -57,7 +62,7 @@ def counts():
         checkers = len([k for k in _prof.get("profiles", {}) if str(k).endswith("-writing")])
     except Exception:
         checkers = 0
-    return dict(engines=len(engines), lectures=len(lectures), arts=len(arts), atoms=atoms, days=len(days), checkers=checkers,
+    return dict(engines=len(engines), lectures=len(lectures), arts=len(arts), atoms=atoms, days=len(days), pieces=pieces, checkers=checkers,
                 fams=fams, uniq=uniq, notes=notes, engatoms=atoms - notes)
 
 
@@ -243,9 +248,31 @@ def home(c):
 </main>"""
 
 
+def blind_summary(blind):
+    """从 RESULTS.md 的 H1 表里取胜率，生成一句话结论。
+
+    只在真的跑过（表里有具体数字）时才给；没跑过就返回空串，页面留白。
+    """
+    rows = []
+    for line in blind.splitlines():
+        m = re.match(r"\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*\*\*?(\d+)%\*?\*?\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|", line)
+        if m:
+            name, win, lose, pct, ci, verdict = m.groups()
+            rows.append((name.strip(), int(pct), verdict.strip()))
+    if not rows:
+        return ""
+    parts = []
+    for name, pct, verdict in rows:
+        label = "稳定领先" if "显著" in verdict else ("噪声内" if "噪声" in verdict else verdict)
+        parts.append(f"{name} {pct}%（{label}）")
+    tail = "。评分者是模型，这组数字只说明引擎能改变模型的输出，不说明人读了会写得更好。"
+    return '<p class="sum"><b>首轮结果：</b>' + "；".join(parts) + tail + "</p>"
+
+
 def eval_page(c):
     blind = (ROOT / "eval/RESULTS.md").read_text(encoding="utf-8") if (ROOT / "eval/RESULTS.md").exists() else ""
     ran = "是否已跑 | **否**" not in blind
+    BLIND_SUMMARY = blind_summary(blind) if ran else ""
     return f"""<main class="ev">{mark(2, 110)}
 <h1>写作评测</h1>
 <p class="lead">引擎说自己能写出某种风格，讲义说某个手法管用——这些话都要拿结果来验。评测分三层：每天的批改，机器的初筛，模型盲评试点（真人盲评尚未开跑）。另有一个给写作者本人的工具：风格体检。</p>
@@ -258,12 +285,13 @@ def eval_page(c):
 <span class="st live">运行中 · {c['days']} 天</span>
 <div class="links"><a href="../daily/">进入批改台 →</a><a href="../daily/gems.html">句库与经验 →</a></div></div></section>
 <section class="tool"><div class="k">02 · 机器</div><div>
-<h2>AI 腔检查器</h2><p>扫描套话、金句腔、排比堆砌、网感词，按引擎各自的口径打分。分数是门槛，不是评价：过了只说明没有明显的机器味，好不好还得人看。</p>
+<h2>机器腔特征检查器</h2><p>扫描套话、金句腔、排比堆砌、网感词，按引擎各自的口径统计表层特征。分数是门槛，不是评价：过了只说明没有明显的词表型机器腔特征，不判定是否由 AI 生成，好不好还得人看。</p>
 <span class="st">v0.2 · 覆盖 {c['checkers']} 个引擎</span>
 <div class="links"><a href="{GH}/blob/master/tools/ai-flavor-checker.py">源码 ↗</a></div></div></section>
 <section class="tool"><div class="k">03 · 模型</div><div>
 <h2>模型盲评试点</h2><p>同一道题，引擎版与裸模型版打乱顺序交给模型评分者，不告诉谁是谁，每题两人。胜率用 Wilson 区间判定，样本不够就不下结论。<b>评分者是模型，不是人</b>——这组数字只说明引擎能改变模型的输出，不能说明人读了会写得更好。</p>
 <span class="st{' live' if ran else ''}">{'模型试点已出结果（C 级证据）' if ran else '尚未开跑 · 结果页如实留空'}</span>
+{BLIND_SUMMARY}
 <div class="links"><a href="{GH}/blob/master/eval/DESIGN.md">设计 ↗</a><a href="{GH}/blob/master/eval/RESULTS.md">结果 ↗</a></div></div></section>
 <section class="tool"><div class="k">04 · 造引擎</div><div>
 <h2>风格蒸馏</h2><p>把同一位作者的十几篇文章交给它，拆出一份引擎草稿：统计句长与标点，逐篇抽原子，跨篇归并，挑可数的指纹，按契约成稿。一个原子出现在几篇里，由代码数，不由模型报；只见于一篇的，标“单源待验证”另放。红线它不写，留给懂这个文体的人。</p>
@@ -271,7 +299,7 @@ def eval_page(c):
 <div class="links"><a href="{GH}/blob/master/tools/distill.py">源码 ↗</a><a href="{GH}/blob/master/CONTRIBUTING.md#三用蒸馏工具提交新引擎">怎么提交 ↗</a></div></div></section>
 <section class="tool"><div class="k">05 · 拆风格</div><div>
 <h2>仓颉</h2><p>不写代码也能用的版本：贴进同一位作者的三篇以上文章，拆出他真正在做的写作动作，每个配原文证据和一道练习。想提交时，再按 SPEC 生成引擎草稿。</p>
-<span class="st live">证据逐字可核</span>
+<span class="st live">已上线 · 证据逐字可核</span>
 <div class="links"><a href="../cangjie/">进入仓颉 →</a><a href="{GH}/blob/master/cangjie/SKILL.md">SKILL.md ↗</a></div></div></section>
 </main>"""
 
