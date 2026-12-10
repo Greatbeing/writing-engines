@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我们做了个实验：把技法讲透，写作会变好吗？ · 采风</title>
+<meta name="description" content="两轮模型自评试点、45 篇稿子：知道手法名基本就够用，读全文讲透只在少数“容易用过头”的手法上多给了东西。写作者和评分者都是 AI 子代理，没有人类参与——这个局限写在最前面。">
+<link rel="canonical" href="https://greatbeing.github.io/writing-engines/lecture/report.html"><meta property="og:type" content="article"><meta property="og:site_name" content="采风"><meta property="og:title" content="我们做了个实验：把技法讲透，写作会变好吗？ · 采风"><meta property="og:description" content="两轮模型自评试点、45 篇稿子：知道手法名基本就够用，读全文讲透只在少数“容易用过头”的手法上多给了东西。写作者和评分者都是 AI 子代理，没有人类参与——这个局限写在最前面。"><meta property="og:url" content="https://greatbeing.github.io/writing-engines/lecture/report.html"><meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--ink:#1A1A1A;--ink2:#5A564E;--rule:#D8D1C2;--zhu:#B23A2B;
+--serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+--sans:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
+::selection{background:var(--zhu);color:var(--paper)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-color:var(--zhu)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
+nav .in{gap:24px}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}
+nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}
+nav .snav a:hover{color:var(--zhu)}
+nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:600px){nav .snav{gap:14px;letter-spacing:.06em}nav .snav a:last-child{display:none}}
+nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}
+nav .tools a,nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}
+nav .tools button:hover,nav .tools a:hover{border-color:var(--zhu);color:var(--zhu)}
+#bar{position:fixed;top:56px;left:0;height:2px;background:var(--zhu);width:0;z-index:6}
+/* 列表 */
+.list{max-width:760px;margin:0 auto;padding:72px 32px 40px}
+.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.12em}
+.list .intro{color:var(--ink2);margin:12px 0 48px}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:28px 0}
+.item:last-child{border-bottom:1px solid var(--ink)}
+.item .feng{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 23px/1.6 var(--serif);margin:6px 0 8px}
+.item:hover h2{color:var(--zhu)}
+.item p{color:var(--ink2);font-size:15px}
+.item .meta{font:12px var(--mono);color:var(--ink2);margin-top:10px;letter-spacing:.05em}
+/* 正文 */
+article{max-width:34em;margin:0 auto;padding:64px 24px 40px;font-size:var(--fs)}
+article .head{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+article .feng{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+article h1{font:900 1.75em/1.45 var(--serif);letter-spacing:.04em;margin:10px 0 14px}
+article .meta{font:13px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.body{font-family:var(--serif);line-height:2;text-align:justify}
+.body p{margin:0 0 1.15em}
+.body h2{font:600 1.15em/1.6 var(--serif);margin:2.2em 0 .9em;padding-left:14px;border-left:3px solid var(--zhu)}
+.body h3{font:600 1.05em var(--serif);margin:1.8em 0 .7em}
+.body blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 18px;color:var(--ink2);margin:1.4em 0}
+.body ul,.body ol{padding-left:1.6em;margin:0 0 1.15em}
+.body strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(178,58,43,.16) 0)}
+.body hr{border:0;text-align:center;margin:2.4em 0}.body hr::after{content:"· · ·";color:var(--ink2);letter-spacing:.6em}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.4em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.body img{max-width:100%}
+.note{max-width:34em;margin:0 auto;padding:0 24px 24px;font-size:13px;color:var(--ink2)}
+.note .box{border-top:1px solid var(--ink);padding-top:16px}
+.pager{max-width:34em;margin:0 auto;padding:8px 24px 64px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border:0;color:var(--ink2)}.pager a:hover{color:var(--zhu)}
+footer{max-width:1080px;margin:0 auto;padding:40px 32px 56px;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:center;font:600 14px var(--serif);letter-spacing:.2em}
+@media(max-width:600px){article{padding-top:40px}.list{padding-top:48px}nav .in{padding:0 16px}}
+@media print{nav,#bar,.pager,footer{display:none}body{background:#fff}}
+
+.js nav .brand svg path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw .9s cubic-bezier(.6,0,.2,1) forwards}
+.js nav .brand svg path:nth-child(2){animation-delay:.12s}.js nav .brand svg path:nth-child(3){animation-delay:.24s}
+@keyframes e-draw{to{stroke-dashoffset:0}}
+.js nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;animation:e-rule 1.1s cubic-bezier(.7,0,.2,1) .1s forwards}
+nav{position:sticky}
+@keyframes e-rule{to{transform:scaleX(1)}}
+.js .e-in{opacity:0;animation:e-ink .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k,0) * 90ms)}
+@keyframes e-ink{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.js nav .brand svg path,.js nav::after,.js .e-in{animation:none;opacity:1;stroke-dashoffset:0;transform:none;filter:none}}
+</style><script>document.documentElement.classList.add('js')</script></head><body>
+<nav><div class="in"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="" href="../engines/">引擎</a><a class="on" href="../lecture/">讲义</a><a class="" href="../eval/">评测</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button id="night">夜读</button></div></div></nav>
+
+<article class="rep"><div class="sub">采风 · 写作讲义</div><h1>我们做了个实验：把技法讲透，写作会变好吗？</h1><hr class="rule"><div class="body"><blockquote>
+<p>日期：2026-11-26。两轮试点，45 篇稿子、36 次偏好判断。<strong>先说清楚：这不是人类实验</strong>——写作者和评分者都是互相独立的 AI 子代理，没有人类参与。所以它只能说明“讲义里的指令是可执行的”，还不能说明“人类读了会进步”。局限全部列在最后一节。</p>
+</blockquote>
+<h2>我们想知道什么</h2>
+<p>讲义里每一讲都在说“这个手法这样用”。但光是讲出来，写作者真的会用、真的能把文章变好吗？还是纸上谈兵、读完就忘？</p>
+<p>我们挑了 3 个手法（小处切入、冷笔白描、淡收），做了两轮模型自评试点。每轮都是同一道题、几组不同的资料条件，写完交给模型评分者盲评——评分者不知道哪篇出自哪一组。</p>
+<ul>
+<li><strong>第一轮</strong>：A 组只拿到题目和一句“改得更好”；B 组额外拿到该手法那一节的讲解（转述版，去掉了档位和相邻原子）。</li>
+<li><strong>第二轮</strong>：把 B 组的优势拆开——A 组只给题目；C 组多了“手法名 + 一句话定义”；B 组再多了该原子讲透一节的<strong>逐字全文</strong>。这样能看清楚：进步是“知道该做什么”带来的，还是“读了详细讲解”带来的。</li>
+</ul>
+<h2>结论</h2>
+<p><strong>第一轮：B 组 18 次判断赢了 18 次</strong>（Wilson 95% 置信区间 82.4%–100%），评分者打的 AI 腔分（1–5，越低越好）从 3.28 降到 1.72，两位评分者在全部 9 道题上判断一致。</p>
+<table>
+<thead>
+<tr>
+<th>原子</th>
+<th>B 胜 / 判断次数</th>
+<th>胜率</th>
+<th>Wilson 95% 区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小处切入</td>
+<td>6/6</td>
+<td>100%</td>
+<td>61.0%–100%</td>
+</tr>
+<tr>
+<td>冷笔白描</td>
+<td>6/6</td>
+<td>100%</td>
+<td>61.0%–100%</td>
+</tr>
+<tr>
+<td>淡收</td>
+<td>6/6</td>
+<td>100%</td>
+<td>61.0%–100%</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>18/18</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>82.4%–100%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>第二轮把优势拆开后看到：<strong>C 组（只多了手法名 + 一句话）对 A 组已经是 15/18</strong>（60.8%–94.2%，判为通过）——大部分提升，光靠“知道要做什么”就拿到了。<strong>B 组对 C 组是 12/18</strong>（43.7%–83.7%，判为不确定）：读全文讲透，整体上不能说比只知道手法名更好。</p>
+<p>但拆到单个手法看，差别很大：</p>
+<ul>
+<li><strong>“淡收”这一讲多给了东西。</strong> 它专门点出了“用过头”的两个坑（硬加“哈哈”、叹气前堆警句）。读过全文的 B 组 6/6 全部避开；只知道定义的 C 组仍有稿子踩坑——有一篇在叹气前先放了警句“跑慢一点，或许更自在些”，另两篇都以“长长地出了一口气”收尾。这一讲 B 对 C 是 6/6。</li>
+<li><strong>“冷笔白描”的全文没帮上忙。</strong> 它的一句话定义（“情绪不出口，结尾最冷”）本身已经够用，B 对 C 只有 2/6；而且 B 稿反而写得更短更薄（平均 227 字，C 平均 258 字），读感没有更好。</li>
+</ul>
+<h2>这对写作者意味着什么</h2>
+<p>在这组模型自评里，只给手法名加一句话定义就拿到了大部分提升。
+如果某个手法容易在“用过头”或“用反”上翻车（讲义里会标出这类坑），读全文的那组更能避开坑。人读了是否同样有效，这组数据答不了。</p>
+<h2>局限（不摊开讲就是误导）</h2><div class="caveat">
+<ol>
+<li><strong>没有人类参与。</strong> 写作者、偏好评分者、手法判定者全部是同一类模型的子代理（Codex），彼此独立、不共享上下文，但审美偏好可能一致。<strong>这是最大的局限</strong>：它能说明“文档里的指令是可执行的”，不能说明“人类读了会写得更好”。要验证后者需要真人——这正是我们接下来要做的。</li>
+<li><strong>样本小。</strong> 18～27 次判断，置信区间本身就宽；“不确定”常常只是样本不够，不是真的没有差异。第二轮 9 道题里两位评分者有 8 道排序完全一致，有效样本更接近 9。</li>
+<li><strong>第一轮的条件不对称。</strong> 评分者知道目标手法，A 组的写作者却不知道；B 组的优势有一部分可能来自“评分标准跟着目标手法走”。第二轮让评分者不知道手法名，才把这一层剥掉。</li>
+<li><strong>只测了 3 个手法。</strong> 不能直接推广到全部 192 个原子。</li>
+<li><strong>AI 味检测器不能当证据。</strong> 两三百字的改写稿上它几乎分不出差别，18 篇里 14 篇都是 0 分。这次只能说明两组都没有词表型 AI 腔。</li>
+</ol>
+<p>原始数据、评分明细、解盲脚本全部在仓库里，可以逐条核对：</p><p><a href="https://github.com/Greatbeing/writing-engines/blob/master/eval/explain-pilot/REPORT.md">第一轮完整报告 ↗</a> · <a href="https://github.com/Greatbeing/writing-engines/blob/master/eval/explain-pilot-r2/REPORT.md">第二轮完整报告 ↗</a></p></div></div></article><style>
+.rep{max-width:720px;margin:0 auto;padding:56px 28px 40px}
+.rep .sub{font:12px var(--mono);color:var(--ink2);letter-spacing:.18em;margin-bottom:8px}
+.rep h1{font:900 clamp(26px,3.6vw,38px)/1.35 var(--serif);letter-spacing:.04em;margin:0 0 6px}
+.rep hr.rule{border:0;border-top:1px solid var(--zhu);width:64px;margin:18px 0 34px}
+.body{font-size:17px;line-height:1.95}
+.body h2{font:600 21px/1.6 var(--serif);letter-spacing:.04em;margin:44px 0 14px;padding-left:14px;position:relative}
+.body h2::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;background:var(--zhu);border-radius:1px}
+.body p{margin:0 0 16px}
+.body blockquote{border-left:2px solid var(--ink);padding:2px 0 2px 18px;margin:18px 0;color:var(--ink2);font:400 16.5px/1.9 var(--serif)}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.2em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left}
+.body strong{font-weight:600}
+.body ul,.body ol{margin:0 0 16px 1.3em}
+.body li{margin:6px 0}
+.caveat{background:#EFE9DC;border-left:2px solid var(--zhu);padding:4px 20px 6px;margin:18px 0 26px}
+.caveat p{margin:10px 0}
+@media(max-width:640px){.rep{padding-left:20px;padding-right:20px}.body{font-size:16.5px}}
+</style>
+<footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG<a class="ensite" href="https://greatbeing.github.io/caifeng-en/" style="margin-left:auto;border:0;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ink2)">English site ↗</a></footer>
+<script>
+const b=document.body,k='cf-read';
+const s=JSON.parse(localStorage.getItem(k)||'{}');
+if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px');
+if(s.night)b.classList.add('night');
+function save(){localStorage.setItem(k,JSON.stringify(s))}
+document.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{
+  s.fs=Math.min(24,Math.max(15,(s.fs||18)+(+x.dataset.fs)));
+  document.documentElement.style.setProperty('--fs',s.fs+'px');save()});
+const n=document.getElementById('night');
+if(n)n.onclick=()=>{s.night=!s.night;b.classList.toggle('night',s.night);save()};
+const bar=document.getElementById('bar');
+if(bar)addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+
+(()=>{let k=0;document.querySelectorAll('main > *, body > section, body > article, body > .how').forEach(el=>{
+  if(k>5)return;el.classList.add('e-in');el.style.setProperty('--k',k++)});
+ setTimeout(()=>document.querySelectorAll('.e-in').forEach(el=>{el.classList.remove('e-in')}),2200)})();
+</script></body></html>
