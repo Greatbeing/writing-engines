@@ -177,7 +177,18 @@ def mode_build():
 
 
 def mode_build_zh():
-    """重建站点；产物与源不一致才提交。这是唯一允许自动改仓库的模式。"""
+    """重建站点；产物与源不一致才提交。这是唯一允许自动改仓库的模式。
+
+    重建前必须确认工作区干净：loop 与 maint-build 可能并发，
+    build_daily 读到半成品稿件目录会漏收（2026-12-10 实测：
+    04:52 的重建没生成当日页，06:54 的 loop 才补上）。
+    """
+    # 先同步远端：god 也在推稿子，being 本地可能落后
+    sh(["git", "pull", "-q", "--rebase", "--autostash", "origin", "master"])
+    dirty_src = sh(["git", "status", "--porcelain", "drafts", "engines"]).stdout.strip()
+    if dirty_src:
+        n = len(dirty_src.splitlines())
+        return False, [f"工作区有 {n} 处未提交的源改动，跳过重建（等 loop 跑完再试）"], ""
     log = []
     ok = True
     for gen in ("tools/build_articles.py", "tools/build_compare.py",
