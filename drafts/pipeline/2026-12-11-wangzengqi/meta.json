@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-11-wangzengqi",
+  "engine": "wangzengqi-writing",
+  "topic": "修棕绷的",
+  "angle": "一张床垫的松紧里，藏着一个手艺人的步子与价钱",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-11T15:17:20",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-11T15:27:56",
+  "checker": 0.0,
+  "title": "修棕绷的",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 5,
+      "most_like": "她说：“这床是我陪嫁。”周师傅“唔”了一声，手上的活没停。",
+      "least_like": "他干活有步子：先看，再抽，再穿，最后收。一步一步，不跳。",
+      "fix_from": "他干活有步子：先看，再抽，再穿，最后收。一步一步，不跳。",
+      "fix_to": "他干活有次序：先看，再抽，再穿，最后收。",
+      "stars": 4,
+      "note": "名物手艺扎实，人物几笔就站住；删掉几处替读者总结的句子，就是能发的一篇。",
+      "lesson": "写手艺写步骤、工具、价钱；人物从活里出来，别替他另加一句评语。",
+      "gem": "夏天铺凉席，早上起来，背上一条一条的印子，横的竖的。翻个身，绳子“吱呀”一声。",
+      "gem_why": "印子和声响都是身子记住的，不着一字说怀念。"
+    }
+  ],
+  "published": "engines/wangzengqi-writing/examples/2026-12-11-修棕绷的.md"
+}
