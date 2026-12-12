@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-12-yuhua",
+  "engine": "yuhua-writing",
+  "topic": "《丧事厨子》",
+  "angle": "用一口锅、一本账、二十八年流水席，把死亡写成日常报表",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-12T02:02:57",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-12T02:07:29",
+  "checker": 0.0,
+  "title": "丧事厨子",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 5,
+      "most_like": "他掀开门板看了一眼，盖上黄纸，说：“嘴是乌的。”",
+      "least_like": "火舌舔着锅底，菜香压住了纸灰味。",
+      "fix_from": "火舌舔着锅底，菜香压住了纸灰味。",
+      "fix_to": "菜香起来，纸灰味淡了。",
+      "stars": 4,
+      "note": "底子像余华，只剩两三句修辞需要压平。",
+      "lesson": "把形容词换成动作、数字和对话。",
+      "gem": "老周说：“我掐的是活人，不是肉。”",
+      "gem_why": "冷话分清活人与死人，幽默里有敬畏。"
+    }
+  ],
+  "published": "engines/yuhua-writing/examples/2026-12-12-丧事厨子.md"
+}
