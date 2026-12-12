@@ -712,16 +712,41 @@ window.MIRROR_CONST={"EMOTION_WORDS":["感动","难过","伤心","痛苦","美�
   // 22.25 在 Python 里是 22.2、在 JS 里是 22.3。这里照 Python 来，否则
   // 网页和命令行会报出不同的均句长。所有 0–100 的正数，不用管负数。
   function round1(x) {
-    // 与 Python 的 round() 一致：银行家舍入（half-to-even）。
-    // Python: round(22.25,1)=22.2（中点舍到偶数），round(12.65,1)=12.7
-    // （12.65 的浮点真实值是 12.6500000000000003…，略大于中点，所以进位）。
-    // JS 的 Math.round 是 halfway-up，两者在中点上分叉；这里按浮点真实值
-    // 判断是否恰好落在中点，是则舍到偶数，否则正常四舍五入。
-    var s = x * 10;
-    var f = Math.floor(s);
-    var d = s - f;
-    if (d === 0.5) return ((f % 2 === 0) ? f : f + 1) / 10;   // 恰好中点 → 银行家
-    return Math.round(s) / 10;                                  // 其余 → 正常
+    // 与 Python 的 round(x, 1) / f"{x:.1f}" 完全一致：对 double 的精确二进制值
+    // 四舍五入到 1 位小数，恰好中点时舍到偶数（banker's rounding）。
+    //
+    // 不能用 x * 10：浮点乘法会把“略大于/略小于中点”的信息舍掉。
+    // 例如 12.65 的真实值是 12.6500000000000003…（略大于中点，Python 进位到 12.7），
+    // 但 12.65 * 10 === 126.5 精确成立，会被误判成“恰好中点”而舍到 12.6。
+    // 0.15、9.95 同理（真实值略小于中点，Python 舍去，*10 后却误判为中点进位）。
+    //
+    // toFixed(20) 返回 double 的精确十进制展开，据此判断“是否恰好中点、在哪一侧”。
+    var s = x.toFixed(20);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var dot = s.indexOf('.');
+    var intPart = s.slice(0, dot);
+    var frac = s.slice(dot + 1);            // toFixed(20) 恒为 20 位
+    var keep = frac.charCodeAt(0) - 48;     // 保留位（第 1 位小数）
+    var drop = frac.charCodeAt(1) - 48;     // 第 1 个被舍位
+    var tie = drop === 5;
+    for (var i = 2; tie && i < frac.length; i++) {
+      if (frac.charCodeAt(i) !== 48) tie = false;   // 后面还有非零 → 不是恰好中点
+    }
+    var up;
+    if (drop > 5) up = true;
+    else if (drop < 5) up = false;
+    else up = tie ? (keep % 2 === 1) : true;        // 中点→舍偶；略大于中点→进位
+    var keepStr;
+    if (up) {
+      var k = keep + 1;
+      if (k === 10) { keepStr = '0'; intPart = String(parseInt(intPart, 10) + 1); }
+      else keepStr = String(k);
+    } else {
+      keepStr = String(keep);
+    }
+    var val = parseFloat(intPart + '.' + keepStr);
+    return neg ? -val : val;
   }
   // 对应 Python 的 f"{x:.1f}"
   function pyF1(x) { return round1(x).toFixed(1); }
