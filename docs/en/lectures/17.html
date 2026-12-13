@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 17 · The Scene: Break a Summary into a Scene · Lectures · Caifeng</title>
+
+<link rel="canonical" href="https://greatbeing.github.io/writing-engines/en/lectures/17.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--ink:#1A1A1A;--ink2:#5A564E;--rule:#D8D1C2;--zhu:#B23A2B;
+--serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+--sans:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
+::selection{background:var(--zhu);color:var(--paper)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-color:var(--zhu)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
+nav .in{gap:24px}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}
+nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}
+nav .snav a:hover{color:var(--zhu)}
+nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:600px){nav .snav{gap:14px;letter-spacing:.06em}nav .snav a:last-child{display:none}}
+nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}
+nav .tools a,nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}
+nav .tools button:hover,nav .tools a:hover{border-color:var(--zhu);color:var(--zhu)}
+#bar{position:fixed;top:56px;left:0;height:2px;background:var(--zhu);width:0;z-index:6}
+/* 列表 */
+.list{max-width:760px;margin:0 auto;padding:72px 32px 40px}
+.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.12em}
+.list .intro{color:var(--ink2);margin:12px 0 48px}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:28px 0}
+.item:last-child{border-bottom:1px solid var(--ink)}
+.item .feng{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 23px/1.6 var(--serif);margin:6px 0 8px}
+.item:hover h2{color:var(--zhu)}
+.item p{color:var(--ink2);font-size:15px}
+.item .meta{font:12px var(--mono);color:var(--ink2);margin-top:10px;letter-spacing:.05em}
+/* 正文 */
+article{max-width:34em;margin:0 auto;padding:64px 24px 40px;font-size:var(--fs)}
+article .head{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+article .feng{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+article h1{font:900 1.75em/1.45 var(--serif);letter-spacing:.04em;margin:10px 0 14px}
+article .meta{font:13px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.body{font-family:var(--serif);line-height:2;text-align:justify}
+.body p{margin:0 0 1.15em}
+.body h2{font:600 1.15em/1.6 var(--serif);margin:2.2em 0 .9em;padding-left:14px;border-left:3px solid var(--zhu)}
+.body h3{font:600 1.05em var(--serif);margin:1.8em 0 .7em}
+.body blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 18px;color:var(--ink2);margin:1.4em 0}
+.body ul,.body ol{padding-left:1.6em;margin:0 0 1.15em}
+.body strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(178,58,43,.16) 0)}
+.body hr{border:0;text-align:center;margin:2.4em 0}.body hr::after{content:"· · ·";color:var(--ink2);letter-spacing:.6em}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.4em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.body img{max-width:100%}
+.note{max-width:34em;margin:0 auto;padding:0 24px 24px;font-size:13px;color:var(--ink2)}
+.note .box{border-top:1px solid var(--ink);padding-top:16px}
+.pager{max-width:34em;margin:0 auto;padding:8px 24px 64px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border:0;color:var(--ink2)}.pager a:hover{color:var(--zhu)}
+footer{max-width:1080px;margin:0 auto;padding:40px 32px 56px;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:center;font:600 14px var(--serif);letter-spacing:.2em}
+@media(max-width:600px){article{padding-top:40px}.list{padding-top:48px}nav .in{padding:0 16px}}
+@media print{nav,#bar,.pager,footer{display:none}body{background:#fff}}
+
+.js nav .brand svg path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw .9s cubic-bezier(.6,0,.2,1) forwards}
+.js nav .brand svg path:nth-child(2){animation-delay:.12s}.js nav .brand svg path:nth-child(3){animation-delay:.24s}
+@keyframes e-draw{to{stroke-dashoffset:0}}
+.js nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;animation:e-rule 1.1s cubic-bezier(.7,0,.2,1) .1s forwards}
+nav{position:sticky}
+@keyframes e-rule{to{transform:scaleX(1)}}
+.js .e-in{opacity:0;animation:e-ink .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k,0) * 90ms)}
+@keyframes e-ink{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.js nav .brand svg path,.js nav::after,.js .e-in{animation:none;opacity:1;stroke-dashoffset:0;transform:none;filter:none}}
+nav a.lang{border:0;font:12px var(--mono);letter-spacing:.18em;color:var(--ink2);margin-left:22px}nav a.lang:hover{color:var(--zhu)}</style><script>document.documentElement.classList.add('js')</script></head><body>
+<nav><div class="in"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="" href="../engines/">Engines</a><a class="" href="../atoms/">Atoms</a><a class="" href="../articles/">Articles</a><a class="on" href="../lectures/">Lectures</a><a class="" href="../eval/">Evaluation</a><a class="lang" href="https://greatbeing.github.io/writing-engines/lecture/17.html" hreflang="zh-CN" title="中文站" style="border:0;color:var(--ink2);opacity:.7;font:400 12px var(--mono);letter-spacing:.14em">中文</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button id="night">Night</button></div></div></nav>
+
+<article class="lec"><div class="sub">CAIFENG · WRITING LECTURES</div><h1>Lecture 17 · The Scene: Break a Summary into a Scene</h1><hr class="rule"><div class="body"><p>"Those years were hard for our family." "He is extremely conscientious about his work." Sentences like these are summaries. A summary saves words, but when the reader finishes it they have seen nothing.</p>
+<h2>1. The one move to learn in this lecture</h2>
+<blockquote>
+<p><strong>Pick the most important summary sentence in the piece and break it into a scene: one time, one place, at least two people, one action, one line of speech.</strong></p>
+</blockquote>
+<p>The test: <strong>once the scene is written, the summary can be deleted, and the reader still knows what it meant.</strong></p>
+<h2>2. How the masters do it</h2>
+<p>Zhu Ziqing sums up his father's situation in a single sentence:</p>
+<blockquote>
+<p>那年冬天，祖母死了，父亲的差使也交卸了，正是祸不单行的日子。</p>
+</blockquote>
+<p><em>Translation:</em> That winter my grandmother died and my father lost his post. Misfortunes never come singly.</p>
+<p>Right after it comes a scene:</p>
+<blockquote>
+<p>到徐州见着父亲，看见满院狼藉的东西，又想起祖母，不禁簌簌地流下眼泪。父亲说，“事已如此，不必难过，好在天无绝人之路！”</p>
+</blockquote>
+<p><em>Translation:</em> When I met my father in Xuzhou and saw the courtyard strewn with our things, I thought of my grandmother again and the tears ran down. Father said, "What's done is done. No use grieving. Heaven always leaves a way out!"</p>
+<p>A courtyard strewn with things, a son in tears, a father who comforts the son instead of the other way round, one line. The family's decline is right there in that courtyard.</p>
+<p><strong>A summary tells the reader what happened; a scene puts the reader there.</strong></p>
+<h2>3. What AI writes</h2>
+<blockquote>
+<p>During that time, our family went through many hardships, but we supported one another and eventually pulled through.</p>
+</blockquote>
+<p>One sentence covers several years. The reader doesn't know which year it was, what the hardship was, or who supported whom.</p>
+<h2>4. One revision</h2>
+<p><strong>Original</strong></p>
+<blockquote>
+<p>He is extremely conscientious about his work.</p>
+</blockquote>
+<p><strong>Breakdown</strong>: "conscientious" is a verdict. There is no scene.</p>
+<p><strong>Revised</strong></p>
+<blockquote>
+<p>Nine o'clock on New Year's Eve, the server room alarm went off. He took the call at the dinner table, put a piece of fish in his mouth with his chopsticks, picked up his coat and went out. His mother carried the plate of fish back to the wok to keep it warm. She warmed it three times.</p>
+</blockquote>
+<p>Time: nine on New Year's Eve. Place: the dinner table. Two people: him and his mother. Actions: eating the fish, going out, warming the fish. Not one "conscientious".</p>
+<h2>5. Your exercise</h2><div class="homework">
+<p>Pick one of the three sentences below and break it into a scene, in under 170 words (the Chinese original sets 250 characters; 170 English words is roughly the same length):</p>
+<ul>
+<li>"Our homeroom teacher was very strict."</li>
+<li>"That summer was especially hot."</li>
+<li>"My dad and I have never really got along."</li>
+</ul>
+<p><strong>Requirements:</strong> include a time, a place, two people, an action and a line someone actually says. When you're done, delete the original sentence and see whether the scene still stands.</p></div></div></article><div class="pager"><a href="16.html">← Lecture 16 · The Turn: One Turn per Piece</a><a href="18.html">Lecture 18 · The Draft: Let It Sit Overnight, Then Revise →</a></div><style>
+.lec{max-width:720px;margin:0 auto;padding:56px 28px 40px}
+.lec h1{font:900 clamp(28px,4vw,40px)/1.3 var(--serif);letter-spacing:.06em;margin:0 0 6px}
+.lec .sub{font:12px var(--mono);color:var(--ink2);letter-spacing:.18em;margin-bottom:8px}
+.lec hr.rule{border:0;border-top:1px solid var(--zhu);width:64px;margin:18px 0 34px}
+.body{font-size:17px;line-height:1.95}
+.body h2{font:600 21px/1.6 var(--serif);letter-spacing:.04em;margin:44px 0 14px;padding-left:14px;position:relative}
+.body h2::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;background:var(--zhu);border-radius:1px}
+.body h3{font:600 17px/1.6 var(--serif);margin:26px 0 8px;color:var(--ink2)}
+.body p{margin:0 0 16px}
+.body blockquote{border-left:2px solid var(--ink);padding:2px 0 2px 18px;margin:18px 0;color:var(--ink2);font:400 17px/1.9 var(--serif)}
+.body blockquote p{margin:0 0 10px}
+.body blockquote p:last-child{margin:0}
+.body strong{font-weight:600}
+.body ul,.body ol{margin:0 0 16px 1.3em}
+.body li{margin:6px 0}
+.body hr{border:0;border-top:1px dashed var(--rule);margin:36px 0}
+.body em{font-style:normal;color:var(--ink2)}
+.body table{font-size:15px}
+.pager{max-width:720px;margin:0 auto;padding:0 28px 56px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border-bottom:1px solid var(--rule)}
+.pager a:hover{border-color:var(--zhu);color:var(--zhu)}
+.list{max-width:900px;margin:0 auto;padding:78px 32px 40px}
+.lhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,72px);
+  align-items:end;border-bottom:1px solid var(--ink);padding:0 0 46px}
+.lh-l .mk{width:184px;display:block;margin:0 0 30px}
+.lh-l h1{font:900 clamp(38px,5.2vw,56px)/1.2 var(--serif);letter-spacing:.18em;margin:0}
+.lh-l .lead{color:var(--ink2);margin:24px 0 0;font:400 15.5px/1.95 var(--serif);max-width:30em}
+.lh-l .lead .sub{display:block;color:#8B8578;margin-top:3px}
+.lh-r{padding:0 2px 4px 0;align-self:end}
+.lh-r{position:relative}
+.lh-r .slogan{writing-mode:vertical-rl;text-orientation:upright;margin:0;white-space:nowrap;
+  position:relative;padding-left:18px;font-family:'Ma Shan Zheng','Noto Serif SC',serif;
+  font-size:38px;line-height:1.1;font-weight:400;color:var(--zhu);letter-spacing:.16em}
+.lh-r .slogan::before{content:"";position:absolute;left:0;top:4px;bottom:6px;width:1px;background:var(--rule)}
+.list .lhero + .item{border-top:0;padding-top:38px}
+@media(max-width:760px){
+  .lhero{grid-template-columns:1fr;gap:24px;padding-bottom:34px}
+  .lh-l .mk{width:132px;margin-bottom:22px}
+  .lh-r{padding-top:0}
+  .lh-r .slogan{writing-mode:horizontal-tb;text-align:right;font-size:24px;letter-spacing:.14em;padding-left:0}
+  .lh-r .slogan::before{display:none}
+}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:24px 0}
+.item:last-of-type{border-bottom:1px solid var(--ink)}
+.item .no{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 20px/1.6 var(--serif);margin:6px 0 0}
+.item .one{color:var(--ink2);font-size:14.5px;margin-top:6px}
+.foot{max-width:820px;margin:0 auto;padding:0 32px 64px;font-size:13px;color:var(--ink2)}
+.foot .box{border-top:1px solid var(--zhu);padding-top:14px;max-width:64px}
+.evd{max-width:820px;margin:0 auto;padding:0 32px 44px}
+.evd h2{font:600 20px/1.6 var(--serif);letter-spacing:.04em;margin:0 0 10px}
+.evd p{font:400 15px/1.9 var(--sans);color:var(--ink2);margin:0 0 16px;max-width:46em}
+.evd-link{display:inline-block;font:600 14px/1 var(--sans);letter-spacing:.1em;color:#F7F4EC;background:var(--ink);padding:11px 22px;border-radius:1px;text-decoration:none}
+.evd-link:hover{background:var(--zhu)}
+.homework{background:#EFE9DC;border-left:2px solid var(--zhu);padding:4px 20px 6px;margin:10px 0 26px}
+.homework p{margin:10px 0}
+.homework ol,.homework ul{margin:8px 0 10px 1.3em}
+@media(max-width:640px){.lec,.pager{padding-left:20px;padding-right:20px}.body{font-size:16.5px}}
+</style>
+<footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG</footer>
+<script>
+const b=document.body,k='cf-read';
+const s=JSON.parse(localStorage.getItem(k)||'{}');
+if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px');
+if(s.night)b.classList.add('night');
+function save(){localStorage.setItem(k,JSON.stringify(s))}
+document.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{
+  s.fs=Math.min(24,Math.max(15,(s.fs||18)+(+x.dataset.fs)));
+  document.documentElement.style.setProperty('--fs',s.fs+'px');save()});
+const n=document.getElementById('night');
+if(n)n.onclick=()=>{s.night=!s.night;b.classList.toggle('night',s.night);save()};
+const bar=document.getElementById('bar');
+if(bar)addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+
+(()=>{let k=0;document.querySelectorAll('main > *, body > section, body > article, body > .how').forEach(el=>{
+  if(k>5)return;el.classList.add('e-in');el.style.setProperty('--k',k++)});
+ setTimeout(()=>document.querySelectorAll('.e-in').forEach(el=>{el.classList.remove('e-in')}),2200)})();
+</script></body></html>

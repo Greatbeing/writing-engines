@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jensen Huang: The Eleven Days He Was Absent · Articles · Caifeng</title>
+
+<link rel="canonical" href="https://greatbeing.github.io/writing-engines/en/articles/2026-11-25-feature.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--ink:#1A1A1A;--ink2:#5A564E;--rule:#D8D1C2;--zhu:#B23A2B;
+--serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+--sans:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
+::selection{background:var(--zhu);color:var(--paper)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-color:var(--zhu)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
+nav .in{gap:24px}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}
+nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}
+nav .snav a:hover{color:var(--zhu)}
+nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:600px){nav .snav{gap:14px;letter-spacing:.06em}nav .snav a:last-child{display:none}}
+nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}
+nav .tools a,nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}
+nav .tools button:hover,nav .tools a:hover{border-color:var(--zhu);color:var(--zhu)}
+#bar{position:fixed;top:56px;left:0;height:2px;background:var(--zhu);width:0;z-index:6}
+/* 列表 */
+.list{max-width:760px;margin:0 auto;padding:72px 32px 40px}
+.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.12em}
+.list .intro{color:var(--ink2);margin:12px 0 48px}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:28px 0}
+.item:last-child{border-bottom:1px solid var(--ink)}
+.item .feng{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 23px/1.6 var(--serif);margin:6px 0 8px}
+.item:hover h2{color:var(--zhu)}
+.item p{color:var(--ink2);font-size:15px}
+.item .meta{font:12px var(--mono);color:var(--ink2);margin-top:10px;letter-spacing:.05em}
+/* 正文 */
+article{max-width:34em;margin:0 auto;padding:64px 24px 40px;font-size:var(--fs)}
+article .head{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+article .feng{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+article h1{font:900 1.75em/1.45 var(--serif);letter-spacing:.04em;margin:10px 0 14px}
+article .meta{font:13px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.body{font-family:var(--serif);line-height:2;text-align:justify}
+.body p{margin:0 0 1.15em}
+.body h2{font:600 1.15em/1.6 var(--serif);margin:2.2em 0 .9em;padding-left:14px;border-left:3px solid var(--zhu)}
+.body h3{font:600 1.05em var(--serif);margin:1.8em 0 .7em}
+.body blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 18px;color:var(--ink2);margin:1.4em 0}
+.body ul,.body ol{padding-left:1.6em;margin:0 0 1.15em}
+.body strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(178,58,43,.16) 0)}
+.body hr{border:0;text-align:center;margin:2.4em 0}.body hr::after{content:"· · ·";color:var(--ink2);letter-spacing:.6em}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.4em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.body img{max-width:100%}
+.note{max-width:34em;margin:0 auto;padding:0 24px 24px;font-size:13px;color:var(--ink2)}
+.note .box{border-top:1px solid var(--ink);padding-top:16px}
+.pager{max-width:34em;margin:0 auto;padding:8px 24px 64px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border:0;color:var(--ink2)}.pager a:hover{color:var(--zhu)}
+footer{max-width:1080px;margin:0 auto;padding:40px 32px 56px;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:center;font:600 14px var(--serif);letter-spacing:.2em}
+@media(max-width:600px){article{padding-top:40px}.list{padding-top:48px}nav .in{padding:0 16px}}
+@media print{nav,#bar,.pager,footer{display:none}body{background:#fff}}
+
+.js nav .brand svg path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw .9s cubic-bezier(.6,0,.2,1) forwards}
+.js nav .brand svg path:nth-child(2){animation-delay:.12s}.js nav .brand svg path:nth-child(3){animation-delay:.24s}
+@keyframes e-draw{to{stroke-dashoffset:0}}
+.js nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;animation:e-rule 1.1s cubic-bezier(.7,0,.2,1) .1s forwards}
+nav{position:sticky}
+@keyframes e-rule{to{transform:scaleX(1)}}
+.js .e-in{opacity:0;animation:e-ink .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k,0) * 90ms)}
+@keyframes e-ink{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.js nav .brand svg path,.js nav::after,.js .e-in{animation:none;opacity:1;stroke-dashoffset:0;transform:none;filter:none}}
+nav a.lang{border:0;font:12px var(--mono);letter-spacing:.18em;color:var(--ink2);margin-left:22px}nav a.lang:hover{color:var(--zhu)}</style><script>document.documentElement.classList.add('js')</script></head><body>
+<nav><div class="in"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="" href="../engines/">Engines</a><a class="" href="../atoms/">Atoms</a><a class="on" href="../articles/">Articles</a><a class="" href="../lectures/">Lectures</a><a class="" href="../eval/">Evaluation</a><a class="lang" href="https://greatbeing.github.io/writing-engines/articles/2026-11-25-feature.html" hreflang="zh-CN" title="中文站" style="border:0;color:var(--ink2);opacity:.7;font:400 12px var(--mono);letter-spacing:.14em">中文</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button data-fs="-1" aria-label="Smaller text">A−</button><button data-fs="1" aria-label="Larger text">A＋</button><button id="night" aria-label="Night">Night</button></div></div></nav>
+<div id="bar"></div>
+<article>
+<div class="head"><div class="feng">Profile features (Renwu magazine style)</div>
+<h1>Jensen Huang: The Eleven Days He Was Absent</h1>
+<div class="meta">2026-11-25 · about 1047 words · 5 min read</div></div>
+<div class="body"><p><em>Translated from the Chinese; the techniques are annotated where English cannot carry them.</em></p>
+<p>On November 23, Nvidia's board announced that it had restored Jensen Huang to the posts of president and chief executive. On the first trading day after the announcement, Nvidia's share price closed up 31.48 percent at $165.05 — a one-day increase in market value of about $952 billion, a record single-day gain for a listed American company.</p>
+<p>In the eleven days before that, the company had been through the most violent turmoil of its thirty-three years. After an October high, the share price at one point fell nearly 50 percent.</p>
+<p>The most valuable company in the world discovered, in eleven days, that its moat was not in chips. It was in the man in the leather jacket.</p>
+<h2>I. Eleven Days</h2>
+<p>It began on November 8. That day, Huang released a statement on Nvidia's website: he admitted to infidelity toward his wife, apologised to his family, his employees and his shareholders, and said he took full responsibility.</p>
+<p>Within a week the matter did not stop. Several outlets reported, one after another, on relationships with other people, and the board opened an independent investigation.</p>
+<p>On the morning of November 12 the announcement landed: Huang resigned as president, chief executive and director, effective immediately. Thirty-three years, three titles, set down at once. Chief financial officer Colette Kress became interim CEO, and Harvey Jones, a long-serving director, was appointed the company's first chairman.</p>
+<p>Between November 5 and November 12, Nvidia's shares fell more than 22 percent.</p>
+<p>Then the market began to price a single thing: what this company is worth without him.</p>
+<p>On November 23 the board voted unanimously to restore Huang to his posts. The statement said he had shown candour, and that the board was satisfied with his leadership.</p>
+<p>Huang wrote in his statement: "I am honoured to return to Nvidia, and at the opening of a new industrial revolution, to lead one of the most influential technology companies in the world — I cannot wait to get back to work."</p>
+<p>On Monday the share price gave its answer: 31.48 percent. $952 billion in a single day.</p>
+<h2>II. Thirty Years</h2>
+<p>Huang was born in Taiwan in 1963. At nine, he and his older brother were put on a plane to the United States by their parents. Before they left, their mother picked ten words at random out of a dictionary every day and made the two boys memorise them — she did not speak English herself.</p>
+<p>In 1993, Huang, then thirty, and two partners settled on a business plan at a Denny's in San Jose, put in $40,000 of their own money, and founded Nvidia. The name comes from the Roman goddess of envy.</p>
+<p>The start was a disaster. The first chip, the NV1, was out of step with the industry's technical standards; the product would not sell; the company cut staff until thirty people remained, and there was a month's payroll in the account. "We were thirty days away from closing." At the end of his rope, Sega of Japan sent a $7 million order, and the company lived. In 1997 the RIVA 128 succeeded and steadied the foundation. In 1999 Nvidia listed on Nasdaq and the GeForce 256 appeared — and the idea of the GPU entered the world.</p>
+<p>In 2006 he made a decision nobody understood at the time: he launched CUDA. Let the graphics card do more than draw; let it compute. For the ten years after that, CUDA was the quietest line in Nvidia's financial statements — vast investment, almost no revenue. Analysts asked, over and over: why keep a thing that earns nothing?</p>
+<p>In 2012 a laboratory at the University of Toronto trained AlexNet on two Nvidia graphics cards and crushed every rival in the image-recognition contest. The age of deep learning began with those two cards.</p>
+<p>In 2023 generative AI broke open. The whole world discovered that compute was the hard currency of this revolution. Nvidia's revenue for fiscal 2026 was $215.9 billion, up 65 percent year on year; data-centre revenue for a single quarter was $62.3 billion.</p>
+<p>A ten-year bet, paid out in the eleventh year.</p>
+<h2>III. Thirty Days</h2>
+<p>"We were thirty days away from closing." That sentence travelled from the survival fact of 1993 into a crisis culture that ran through thirty-three years.</p>
+<p>People thought he 赢麻了 — that he had won so hard there was nothing left to win [internet slang, kept: "won to the point of numbness"]. He went on assuming the company would fold tomorrow.</p>
+<p>In meeting rooms, what he kept talking about was "mission", and the world ten years out — a computing architecture built for CREATIVITY, one that paved the way for AI, and whose return was always invisible in the quarter's numbers. On the GTC stage he held up a new chip, black leather jacket, the company logo tattooed on his left arm. At the annual party he danced yangge and handed out red envelopes.</p>
+<p>The other side of all that spotlight is the child who graduated from a school for problem kids: by day he taught his roommate to read, by night he did a hundred push-ups; two years later the family emigrated, he became a top student, courted the girl in his class, and declared that he would be a CEO before he turned thirty.</p>
+<p>He delivered. Then, thirty-three years on, because of one slip, he fell briefly from the peak.</p>
+<p>People looked at him again. Not because of the chips this time.</p>
+<h2>IV. Back on Stage</h2>
+<p>Monday's close: $165.05. A record one-day gain in market value.</p>
+<p>The board said that the reinstatement was in the best interest of shareholders, employees, partners and customers. His statement had one core line: "I cannot wait to get back to work."</p>
+<p>The stage is still there. The leather jacket is still there. At the next GTC he will stand in the light holding up a new chip — as he has for thirty-three years.</p>
+<p>A generation's computing revolution is still under way. The man who assumed he would fold tomorrow is back.</p>
+<hr />
+<p><em>This piece is the second field trial of the "Renwu Feature Engine v1.0" (celebrity mode). Sources for facts and quotations: Nvidia announcements (2026-11-12 / 11-23), Huang's statement on Nvidia's website (11-08), reports by Yicai, National Business Daily and Sina Finance (11-24), and published biographical reporting. The family matter is stated as fact only; no characterisation is made before the investigation concludes.</em></p></div></article>
+<div class="note"><div class="box">A sample produced with the engine <code>feature-writing</code>, translated from the Chinese; not corpus text.
+Chinese original: <a href="https://greatbeing.github.io/writing-engines/articles/2026-11-25-feature.html">黄仁勋：缺席的 11 天</a> ·
+source: <a href="https://github.com/Greatbeing/writing-engines/blob/master/engines/feature-writing/examples/2026-11-25-黄仁勋缺席的11天.md">engines/feature-writing/examples/2026-11-25-黄仁勋缺席的11天.md</a></div></div>
+<div class="pager"><a href="2026-11-25-zhexuan.html">← What Gets Replaced Is Not the Person, but the Step That Stays Where It Is</a><a href="2026-11-18-sanlian.html">The First Workers to Use “Li Na” as a Full Stop Have Already Seen Through It All →</a></div>
+<footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG</footer>
+<script>
+const b=document.body,k='cf-read';
+const s=JSON.parse(localStorage.getItem(k)||'{}');
+if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px');
+if(s.night)b.classList.add('night');
+function save(){localStorage.setItem(k,JSON.stringify(s))}
+document.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{
+  s.fs=Math.min(24,Math.max(15,(s.fs||18)+(+x.dataset.fs)));
+  document.documentElement.style.setProperty('--fs',s.fs+'px');save()});
+const n=document.getElementById('night');
+if(n)n.onclick=()=>{s.night=!s.night;b.classList.toggle('night',s.night);save()};
+const bar=document.getElementById('bar');
+if(bar)addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+
+(()=>{let k=0;document.querySelectorAll('main > *, body > section, body > article, body > .how').forEach(el=>{
+  if(k>5)return;el.classList.add('e-in');el.style.setProperty('--k',k++)});
+ setTimeout(()=>document.querySelectorAll('.e-in').forEach(el=>{el.classList.remove('e-in')}),2200)})();
+</script></body></html>
