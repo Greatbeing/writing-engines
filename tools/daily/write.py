@@ -196,7 +196,8 @@ def call_llm(sysf, usrf, timeout=1500):
         print(f"[llm] 超时（>{timeout}s），本轮放弃这次调用", file=sys.stderr)
         return ""
     if r.returncode != 0:
-        raise RuntimeError(f"模型调用失败（{r.returncode}）：{(r.stderr or '').strip()[:500]}")
+        print(f"[llm] 调用失败（{r.returncode}），本轮放弃这次调用：{(r.stderr or '').strip()[:200]}", file=sys.stderr)
+        return ""
     return r.stdout.strip()
 
 

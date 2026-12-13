@@ -158,6 +158,9 @@ def main():
             (LOCAL / f"{src['engine'].replace('-writing','')}-intel-{h[:8]}.txt").write_text(
                 f"# 来源：{u}\n# 标题：{title}\n\n{text}\n", encoding="utf-8")
             note = analyze(src["engine"], name, title, text)
+            if not note.strip():
+                print(f"  拆解失败（模型无响应），跳过 {title}", file=sys.stderr)
+                continue
             f = INTEL / f"{src['engine']}.md"
             head = f.read_text(encoding="utf-8") if f.exists() else f"# 外部情报 · {src['engine']}\n\n"
             f.write_text(head + f"\n<!-- {dt.date.today()} {name} {u} -->\n{note}\n", encoding="utf-8")
