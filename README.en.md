@@ -10,6 +10,13 @@
 <p align="center"><sub><a href="README.md">中文</a> ｜ English</sub></p>
 
 <p align="center">
+  <a href="https://github.com/Greatbeing/writing-engines/actions/workflows/tests.yml"><img src="https://github.com/Greatbeing/writing-engines/actions/workflows/tests.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Greatbeing/writing-engines/releases"><img src="https://img.shields.io/github/v/release/Greatbeing/writing-engines" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+</p>
+
+
+<p align="center">
   <a href="https://greatbeing.github.io/writing-engines/en/"><img src="assets/atoms-network.png" width="860" alt="Atom network: the outer ring is the styles, the inner ring is the shared technique families, and the threads are the same technique running through different styles"></a>
 </p>
 
