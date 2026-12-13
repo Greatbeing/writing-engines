@@ -1,0 +1,21 @@
+name: Bug report
+description: Something in an engine, tool or the site does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what actually happened.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where (engine / tool / page)
+      placeholder: e.g. engines/luxun, tools/diagnose.py, caifeng.traesite.cn
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal input text or command that triggers it.
