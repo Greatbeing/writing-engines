@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客套里的冗余 · 采风</title>
+<meta name="description" content="前阵子我在电梯里看见一块屏幕，循环播放一门沟通课，主打“三句话让人喜欢你”。我看了一会儿，心里挺佩服。倒不是佩服课程本身，是佩服它把一件很难的事说得像查字典：喜欢是一种主观感受，它…">
+<!--SEO-->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--ink:#1A1A1A;--ink2:#5A564E;--rule:#D8D1C2;--zhu:#B23A2B;
+--serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+--sans:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
+::selection{background:var(--zhu);color:var(--paper)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-color:var(--zhu)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
+nav .in{gap:24px}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}
+nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}
+nav .snav a:hover{color:var(--zhu)}
+nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:600px){nav .snav{gap:14px;letter-spacing:.06em}nav .snav a:last-child{display:none}}
+nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}
+nav .tools a,nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}
+nav .tools button:hover,nav .tools a:hover{border-color:var(--zhu);color:var(--zhu)}
+#bar{position:fixed;top:56px;left:0;height:2px;background:var(--zhu);width:0;z-index:6}
+/* 列表 */
+.list{max-width:760px;margin:0 auto;padding:72px 32px 40px}
+.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.12em}
+.list .intro{color:var(--ink2);margin:12px 0 48px}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:28px 0}
+.item:last-child{border-bottom:1px solid var(--ink)}
+.item .feng{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 23px/1.6 var(--serif);margin:6px 0 8px}
+.item:hover h2{color:var(--zhu)}
+.item p{color:var(--ink2);font-size:15px}
+.item .meta{font:12px var(--mono);color:var(--ink2);margin-top:10px;letter-spacing:.05em}
+/* 正文 */
+article{max-width:34em;margin:0 auto;padding:64px 24px 40px;font-size:var(--fs)}
+article .head{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+article .feng{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+article h1{font:900 1.75em/1.45 var(--serif);letter-spacing:.04em;margin:10px 0 14px}
+article .meta{font:13px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.body{font-family:var(--serif);line-height:2;text-align:justify}
+.body p{margin:0 0 1.15em}
+.body h2{font:600 1.15em/1.6 var(--serif);margin:2.2em 0 .9em;padding-left:14px;border-left:3px solid var(--zhu)}
+.body h3{font:600 1.05em var(--serif);margin:1.8em 0 .7em}
+.body blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 18px;color:var(--ink2);margin:1.4em 0}
+.body ul,.body ol{padding-left:1.6em;margin:0 0 1.15em}
+.body strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(178,58,43,.16) 0)}
+.body hr{border:0;text-align:center;margin:2.4em 0}.body hr::after{content:"· · ·";color:var(--ink2);letter-spacing:.6em}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.4em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.body img{max-width:100%}
+.note{max-width:34em;margin:0 auto;padding:0 24px 24px;font-size:13px;color:var(--ink2)}
+.note .box{border-top:1px solid var(--ink);padding-top:16px}
+.pager{max-width:34em;margin:0 auto;padding:8px 24px 64px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border:0;color:var(--ink2)}.pager a:hover{color:var(--zhu)}
+footer{max-width:1080px;margin:0 auto;padding:40px 32px 56px;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:center;font:600 14px var(--serif);letter-spacing:.2em}
+@media(max-width:600px){article{padding-top:40px}.list{padding-top:48px}nav .in{padding:0 16px}}
+@media print{nav,#bar,.pager,footer{display:none}body{background:#fff}}
+
+.js nav .brand svg path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw .9s cubic-bezier(.6,0,.2,1) forwards}
+.js nav .brand svg path:nth-child(2){animation-delay:.12s}.js nav .brand svg path:nth-child(3){animation-delay:.24s}
+@keyframes e-draw{to{stroke-dashoffset:0}}
+.js nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;animation:e-rule 1.1s cubic-bezier(.7,0,.2,1) .1s forwards}
+nav{position:sticky}
+@keyframes e-rule{to{transform:scaleX(1)}}
+.js .e-in{opacity:0;animation:e-ink .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k,0) * 90ms)}
+@keyframes e-ink{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.js nav .brand svg path,.js nav::after,.js .e-in{animation:none;opacity:1;stroke-dashoffset:0;transform:none;filter:none}}
+</style><script>document.documentElement.classList.add('js')</script></head><body>
+<nav><div class="in"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="on" href="../engines/">引擎</a><a class="" href="../lecture/">讲义</a><a class="" href="../eval/">评测</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button data-fs="-1" aria-label="缩小字号">A−</button><button data-fs="1" aria-label="放大字号">A＋</button><button id="night" aria-label="夜读">夜读</button></div></div></nav>
+<div id="bar"></div>
+<article>
+<div class="head"><div class="feng">议论之风 · 王小波体</div>
+<h1>客套里的冗余</h1>
+<div class="meta">2026-12-13 · 约 1406 字 · 读完约 3 分钟</div></div>
+<div class="body"><p>前阵子我在电梯里看见一块屏幕，循环播放一门沟通课，主打“三句话让人喜欢你”。我看了一会儿，心里挺佩服。倒不是佩服课程本身，是佩服它把一件很难的事说得像查字典：喜欢是一种主观感受，它偏偏能给你三句话的标准答案，仿佛人不是人，是台可以远程配置的机器。</p>
+<p>这让我想起信息论里的一个概念，冗余。冗余原本是个好东西。一条消息要通过有噪声的信道，比方说电话线，你就得重复关键部分。对方听不清“明天见”，你就说“明天见，明天见”。第二个“明天见”不携带新信息，专门用来对抗听不清。冗余是为了让信息活着。可假如反过来，把冗余拉到百分之百，信息量就归零。打个比方，你收到一条短信，写的是“在吗在吗在吗在吗”，你看了半天，最想知道的那件事还是没出现。你好就是你好，不需要第二个你好；如果一句话里全是“请多指教”“受益匪浅”“缘分哪”，拆开来看，每一个字都认识，合起来却发现真正想说的部分一个比特都没有。它安全，平整，包得住一切，又不带任何滋味。</p>
+<p>这样推一步：如果每句话都提前写成安全客套，那么两个人坐在咖啡馆里聊了一小时，本质上只是交换了一堆空数据包。男的问“最近忙吗”，女的说“瞎忙，您呢”，男的说“还是老样子”。这三句话加起来，信息熵趋近于零。它甚至不如一声咳嗽，咳嗽至少说明呼吸道有情况。再推一步，假如全社会都上过这种课，人人开口即协议，句句是“收到”“明白”“感恩”，那语言就不再是交流，而变成了两台机器在互相 ping。ping 了一晚上，延迟极低，握手极快，第二天双方都觉得“今天聊得真愉快，情商得到了提升”。这就好比两个路由器互相确认了一夜彼此在线，居然产生了一种深厚的友谊。我以为人为什么非要长嘴，不是为了确认在线的。</p>
+<p>当然，话术之所以有市场，是因为现实里确实有噪声。说真话可能刺耳，提意见可能尴尬，表达好感可能被打脸。为了把这些噪声滤掉，人们就拼命加冗余，客套话越厚，真实信号越弱。这个方向本身可以理解，但凡事怕推到底。如果为了避免尴尬而把每句话都打磨成鹅卵石，那么尴尬倒是没了，人也一起没了。我见过一些饭局，满座的人都在说一种温柔而正确的话，那种对话就是反复拷贝的磁带，人人都说音质真好，却没人记得里面唱的是什么。那样的场合安全到极点，唯一的问题是，里面的人还活着，而且还要举杯说“下次再聚”。</p>
+<p>说到这里，得承认我自己也不是什么能手。我情商不高，嘴也笨，三句话不一定会让人喜欢，很多时候三句话就能把人气死。让我去说“您讲得太对了，我如痴如醉”，我说不出口，脸要先红半天。可我还是顽固地觉得，人和人之间之所以还能碰出点火花，靠的不是提前写好的脚本，而是那点不可预测的惊险：一句话没说圆，一个观点说偏了，大脑临时改道，这才有思维的乐趣。如果每句话都在预料之中，那不叫聊天，叫回放；如果每句喜欢都是按流程确认，那不叫交情，叫协议执行。</p>
+<p>所以，一门教人“三句话让人喜欢你”的课，在我看来信息量是很低的。它教给你的不是怎么表达，而是怎么沉默得比较响。它不增加信道容量，只往信道里灌棉花。棉花这东西你也知道，占地方，还不保鲜。真正有用的对话，有时候得像写实验报告，先承认数据不足，再暴露推理漏洞，最后允许结论是错的。这样的人或许不够可爱，但他说出来的每个比特，都是自己刚生成的，不是从哪个模板里批量导出的。</p>
+<p>比方说我现在坐在这里写这篇文章，骨子里也是在加冗余。但我希望至少有几个比特，不是提前排练好的。这大概就是我那点没出息的坚持。</p>
+<blockquote>
+<p>综合创作。</p>
+</blockquote></div></article>
+<div class="note"><div class="box">本文是引擎 <code>wangxiaobo-writing</code> 的模型产出示例，不是语料原文。
+源文件：<a href="https://github.com/Greatbeing/writing-engines/blob/master/engines/wangxiaobo-writing/examples/2026-12-13-客套里的冗余.md">engines/wangxiaobo-writing/examples/2026-12-13-客套里的冗余.md</a></div></div>
+<div class="pager"><a href="2026-12-13-luxun.html">← 四十二个“收到”</a><a href="2026-12-13-mao.html">为什么“把话说清楚”在单位里越来越吃亏 →</a></div>
+<footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG<a class="ensite" href="https://greatbeing.github.io/writing-engines/en/" style="margin-left:auto;border:0;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ink2)">English site ↗</a></footer>
+<script>
+const b=document.body,k='cf-read';
+const s=JSON.parse(localStorage.getItem(k)||'{}');
+if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px');
+if(s.night)b.classList.add('night');
+function save(){localStorage.setItem(k,JSON.stringify(s))}
+document.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{
+  s.fs=Math.min(24,Math.max(15,(s.fs||18)+(+x.dataset.fs)));
+  document.documentElement.style.setProperty('--fs',s.fs+'px');save()});
+const n=document.getElementById('night');
+if(n)n.onclick=()=>{s.night=!s.night;b.classList.toggle('night',s.night);save()};
+const bar=document.getElementById('bar');
+if(bar)addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+
+(()=>{let k=0;document.querySelectorAll('main > *, body > section, body > article, body > .how').forEach(el=>{
+  if(k>5)return;el.classList.add('e-in');el.style.setProperty('--k',k++)});
+ setTimeout(()=>document.querySelectorAll('.e-in').forEach(el=>{el.classList.remove('e-in')}),2200)})();
+</script></body></html>
