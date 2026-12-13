@@ -1,0 +1,16 @@
+name: Feature request
+description: A new engine, atom, tool capability or documentation improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: What writing task is hard today, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What you would like added or changed. For a new style engine, name the author/style and sample texts if you have them.
