@@ -26,21 +26,25 @@
 | 示例齐全 | `maintain.py` 内置 | 每个引擎至少 1 篇 examples |
 | 英文站 | `en_site.py --dry-run`（临时目录） | clone/构建成功；缺译（原子、讲义、范文）>0 记 ⚠️ 警告 |
 
-## 英文站（caifeng-en）
+## 英文站（docs/en/）
 
-`build` 模式在中文站之后调用 `tools/maint/en_site.py`：
+英文站**已并入本仓库**，路径 `docs/en/`，线上是 <https://greatbeing.github.io/writing-engines/en/>。
+不再有独立的 `caifeng-en` 仓库，也不再 clone/push 第二个仓库。
 
-1. `../caifeng-en`（或 `$CAIFENG_EN_DIR`）不存在则 clone `Greatbeing/caifeng-en`；
-2. `git pull` → `build_en_site.py --out <该目录>`；
-3. 有改动才 commit（Greatbeing / todobeing@gmail.com，提交信息含源仓库短哈希）并 push 到 `main`；
-   无改动打印 `en site: no changes`。
+`build` 模式的生成器列表里，`tools/build_en_site.py` 排在 `tools/seal_seo.py` **之前**：
 
-失败不中断中文站步骤，只让退出码非 0；`audit` 的“英文站”一行会记 ❌。
-凭据：clone URL 由本仓库 `origin` 推出（同协议、同凭据形式，仓库名换成 `caifeng-en`），
-所以 being 上推 writing-engines 用什么凭据，推 caifeng-en 就用什么——该凭据须对 caifeng-en 有写权限。
+1. `build_en_site.py` 把英文页写进 `docs/en/`（源文本在 `i18n/en/`）；
+2. `seal_seo.py` 按 `docs/` 实际路径回填 canonical 与 og:*，英文页一并处理
+   （英文页的 `og:site_name` 用 Caifeng）；
+3. `build_sitemap.py` 把英文页收进同一份 sitemap；
+4. 全部产物随中文站一起提交、推送——只有一个仓库、一次提交。
+
+缺译（某篇讲义/文章还没有英文版）不阻断构建：英文页缺译时链中文站并标 (Chinese)，
+`audit` 的「英文站」一行报缺译数。
 
 ```bash
-python3 tools/maint/en_site.py --dry-run --dir /tmp/caifeng-en   # 构建、比对，不提交
+python3 tools/build_en_site.py                    # 只重建英文站到 docs/en/
+python3 tools/maint/en_site.py --dry-run          # 临时目录重建一次，拿缺译数，不碰 docs/en
 ```
 
 ## 三条安全边界

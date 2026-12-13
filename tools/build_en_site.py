@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""采风英文站（独立 GitHub Pages：https://greatbeing.github.io/caifeng-en/）。
+"""采风英文站（并入中文站，路径 docs/en/：https://greatbeing.github.io/writing-engines/en/）。
 
-输出到仓库外的 caifeng-en/ 目录（可用 --out 指定），站点根即英文首页：
+输出到 docs/en/（可用 --out 指定），站点根即英文首页：
   /            English home
   engines/     engines overview
   atoms/       atom library + atoms/<id>.html（来自 atoms/en.json、atoms/en/*.json）
   lectures/    lectures：i18n/en/lectures/<同名>.md 有则生成英文页，无则链中文站并标 (Chinese)
   eval/        evaluation（英文文本 i18n/en/eval.html）
-站内链接全部相对路径；需要中文时链中文站绝对 URL 并标 (Chinese)。
+站内链接全部相对路径（相对英文站根，与挂载位置无关）；需要中文时链中文站绝对 URL。
+
+必须在 seal_seo.py 与 build_sitemap.py **之前**运行：那两步按 docs/ 实际路径
+回填 canonical 与 sitemap，英文页要能被它们扫到。
 
 用法：python tools/build_en_site.py [--out DIR]
 """
@@ -25,7 +28,7 @@ from build_articles import page, ROOT  # noqa: E402
 from build_site import GH, CSS, ATOM_CSS, ATOM_SVG, ATOM_JS, counts, mark  # noqa: E402
 
 ZH = "https://greatbeing.github.io/writing-engines/"
-OUT = ROOT.parent / "caifeng-en"
+OUT = ROOT / "docs" / "en"
 I18N = ROOT / "i18n/en"
 
 # 英文站所有文本输出统一 LF（Windows 上默认会写 CRLF，造成假改动）
@@ -501,7 +504,6 @@ def main():
     build_en_eval(c)
     fav = (ROOT / "docs/favicon.svg").read_text(encoding="utf-8").replace("\r\n", "\n")
     (OUT / "favicon.svg").write_text(fav, encoding="utf-8", newline="\n")
-    (OUT / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
     print(f"built en site → {OUT}; lectures missing: {miss}; articles missing: {amiss}")
 
 

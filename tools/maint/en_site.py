@@ -1,40 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""英文站（Greatbeing/caifeng-en）生成与推送，由 maintain.py --mode build 调用，也可单独跑。
+"""英文站构建与缺译统计（已并入中文站 docs/en/，不再单独 clone/push 仓库）。
 
-步骤：目录不存在则 clone → pull → build_en_site.py --out <目录> → 有改动才 commit + push。
-凭据：与 writing-engines 相同——沿用本仓库 origin 的协议/凭据形式（ssh 或 https + credential
-helper / 内嵌 token），只把仓库名换成 caifeng-en；不另配凭据。
+构建本身由 maintain.py 的生成器列表调用 tools/build_en_site.py 完成；
+本模块负责跑一次构建并解析「缺译」数，供体检报告使用。
 
-    python3 tools/maint/en_site.py                 # 构建并推送
-    python3 tools/maint/en_site.py --dry-run       # 构建、比对，不 commit/push
-    python3 tools/maint/en_site.py --dir /tmp/x    # 指定工作目录（默认 ../caifeng-en，或 $CAIFENG_EN_DIR）
+    python3 tools/maint/en_site.py            # 构建到 docs/en
+    python3 tools/maint/en_site.py --dry-run  # 构建到临时目录，不碰 docs/en
 """
 import argparse
 import os
 import re
 import subprocess
 import sys
-import time
+import tempfile
 from pathlib import Path
 
 ROOT = Path(os.environ.get("WRITING_HOME", Path(__file__).resolve().parents[2])).resolve()
-DEFAULT_URL = "https://github.com/Greatbeing/caifeng-en.git"
-IDENT = ["-c", "user.name=Greatbeing", "-c", "user.email=todobeing@gmail.com"]
+OUT = ROOT / "docs" / "en"
+BUILDER = ROOT / "tools" / "build_en_site.py"
 
 
-def run(cmd, cwd, timeout=600):
+def run(cmd, cwd, timeout=900):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
                           encoding="utf-8", errors="replace", timeout=timeout)
-
-
-def clone_url():
-    """按 writing-engines 的 origin 类推：同协议、同凭据形式，仓库名换成 caifeng-en。"""
-    r = run(["git", "remote", "get-url", "origin"], ROOT)
-    u = (r.stdout or "").strip()
-    if r.returncode == 0 and re.search(r"writing-engines(\.git)?/?$", u):
-        return re.sub(r"writing-engines(\.git)?/?$", "caifeng-en.git", u)
-    return DEFAULT_URL
 
 
 def parse_missing(out):
@@ -46,54 +35,32 @@ def parse_missing(out):
 
 
 def en_site(dry_run=False, workdir=None):
-    """返回 dict(ok, changed, pushed, missing, log)。不抛异常。"""
-    res = {"ok": False, "changed": False, "pushed": False, "missing": {}, "log": []}
+    """构建英文站，返回 dict(ok, pages, missing, log)。不抛异常。"""
+    res = {"ok": False, "pages": 0, "missing": {}, "log": []}
     log = res["log"]
-    d = Path(workdir or os.environ.get("CAIFENG_EN_DIR") or ROOT.parent / "caifeng-en").resolve()
     try:
-        if not (d / ".git").exists():
-            url = clone_url()
-            r = run(["git", "clone", url, str(d)], ROOT.parent if d.parent.exists() else None)
-            if r.returncode != 0:
-                log.append(f"en site: clone 失败：{(r.stderr or '')[-300:]}")
+        if dry_run:
+            with tempfile.TemporaryDirectory(prefix="caifeng-en-") as tmp:
+                dest = Path(tmp) / "en"
+                b = run([sys.executable, str(BUILDER), "--out", str(dest)], ROOT)
+                res["missing"] = parse_missing(b.stdout)
+                if b.returncode != 0:
+                    log.append(f"en site: 构建失败：{(b.stderr or '')[-300:]}")
+                    return res
+                res["pages"] = len(list(dest.rglob("*.html")))
+                res["ok"] = True
+                log.append(f"en site: dry-run 构建 {res['pages']} 页（未写入 docs/en）")
                 return res
-            log.append(f"en site: 已 clone 到 {d}")
-        r = run(["git", "pull", "--rebase", "--autostash", "origin", "main"], d)
-        if r.returncode != 0:
-            log.append(f"en site: pull 失败：{(r.stderr or '')[-300:]}")
-            return res
-        b = run([sys.executable, str(ROOT / "tools/build_en_site.py"), "--out", str(d)], ROOT, 900)
+
+        dest = Path(workdir).resolve() if workdir else OUT
+        b = run([sys.executable, str(BUILDER), "--out", str(dest)], ROOT)
         res["missing"] = parse_missing(b.stdout)
         if b.returncode != 0:
             log.append(f"en site: 构建失败：{(b.stderr or '')[-300:]}")
             return res
-        dirty = run(["git", "status", "--porcelain"], d).stdout.strip()
-        if not dirty:
-            print("en site: no changes")
-            log.append("en site: no changes")
-            res["ok"] = True
-            return res
-        res["changed"] = True
-        n = len(dirty.splitlines())
-        if dry_run:
-            log.append(f"en site: dry-run，检测到 {n} 个文件有改动，未提交")
-            res["ok"] = True
-            return res
-        src = run(["git", "rev-parse", "--short", "HEAD"], ROOT).stdout.strip() or "unknown"
-        run(["git", "add", "-A"], d)
-        c = run(["git", *IDENT, "commit", "-m", f"build: regenerate from writing-engines@{src} ({n} files)"], d)
-        if c.returncode != 0:
-            log.append(f"en site: commit 失败：{(c.stderr or c.stdout or '')[-300:]}")
-            return res
-        for i in range(1, 6):
-            p = run(["git", "push", "origin", "HEAD:main"], d)
-            if p.returncode == 0:
-                res["pushed"] = res["ok"] = True
-                log.append(f"en site: 已提交 {n} 个文件并推送（源 {src}）")
-                return res
-            run(["git", "pull", "--rebase", "--autostash", "origin", "main"], d)
-            time.sleep(8 * i)
-        log.append(f"en site: push 失败：{(p.stderr or '')[-300:]}")
+        res["pages"] = len(list(dest.rglob("*.html")))
+        res["ok"] = True
+        log.append(f"en site: 已生成 {res['pages']} 页 → {dest}")
         return res
     except Exception as exc:  # noqa: BLE001 —— 失败不让整个维护挂掉
         log.append(f"en site: 出错：{type(exc).__name__}: {exc}")

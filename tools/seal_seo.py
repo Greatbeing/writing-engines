@@ -59,10 +59,12 @@ def seal_one(p: Path) -> tuple[bool, str]:
     else:
         # 目录首页是集合页，用 website；单篇内容用 article
         og_type = "website" if rel.endswith("/index.html") or rel == "index.html" else "article"
+        # 英文站（docs/en/）用英文站名，避免中文站名出现在英文页的分享卡片里
+        site_name = "Caifeng" if rel.startswith("en/") else "采风"
         block = (
             f'<link rel="canonical" href="{url}">'
             f'<meta property="og:type" content="{og_type}">'
-            f'<meta property="og:site_name" content="采风">'
+            f'<meta property="og:site_name" content="{site_name}">'
             f'<meta property="og:title" content="{html.escape(title)}">'
             f'<meta property="og:description" content="{html.escape(desc)}">'
             f'<meta property="og:url" content="{url}">'

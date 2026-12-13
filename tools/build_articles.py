@@ -152,7 +152,7 @@ def site_nav(rel):
             '<a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div>')
 
 
-EN_SITE = "https://greatbeing.github.io/caifeng-en/"
+EN_SITE = "https://greatbeing.github.io/writing-engines/en/"
 EN_SITE_LINK = (f'<a class="ensite" href="{EN_SITE}" style="margin-left:auto;border:0;font:400 12px var(--mono);'
                 'letter-spacing:.12em;color:var(--ink2)">English site ↗</a>')
 
