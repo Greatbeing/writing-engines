@@ -10,6 +10,13 @@
 <p align="center"><sub>中文 ｜ <a href="README.en.md">English</a></sub></p>
 
 <p align="center">
+  <a href="https://github.com/Greatbeing/writing-engines/actions/workflows/tests.yml"><img src="https://github.com/Greatbeing/writing-engines/actions/workflows/tests.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Greatbeing/writing-engines/releases"><img src="https://img.shields.io/github/v/release/Greatbeing/writing-engines" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+</p>
+
+
+<p align="center">
   <a href="https://greatbeing.github.io/writing-engines/"><img src="assets/atoms-network.png" width="840" alt="原子总库：外圈是各家文风，内圈是公共手法族，丝线是同一套手法在不同文风里的走线"></a>
 </p>
 
