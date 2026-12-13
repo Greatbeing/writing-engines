@@ -40,7 +40,7 @@ def en_site(dry_run=False, workdir=None):
     log = res["log"]
     try:
         if dry_run:
-            with tempfile.TemporaryDirectory(prefix="caifeng-en-") as tmp:
+            with tempfile.TemporaryDirectory(prefix="writing-en-") as tmp:
                 dest = Path(tmp) / "en"
                 b = run([sys.executable, str(BUILDER), "--out", str(dest)], ROOT)
                 res["missing"] = parse_missing(b.stdout)
