@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-14-acheng",
+  "engine": "acheng-writing",
+  "topic": "夜市炒粉摊：凌晨收摊后，摊主自己坐在马路牙子上吃的那一碗",
+  "angle": "从收摊后摊主自己炒的那碗粉起笔，写他怎么把一次性筷子掰开，长的插进碗里，汤汁溅在裤腿上也不擦。",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-14T16:34:33",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-14T16:41:33",
+  "checker": 0.0,
+  "title": "收摊",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 5,
+      "most_like": "粉条上带着冰碴，一根根硬撑着。",
+      "least_like": "热浪扑上来，脸埋进一片白汽里，像洗脸。",
+      "fix_from": "热浪扑上来，脸埋进一片白汽里，像洗脸。",
+      "fix_to": "热浪扑上来，脸埋进白汽里。",
+      "stars": 4,
+      "note": "动作硬，唯有一处比喻软了。",
+      "lesson": "删掉全文唯一比喻，让白汽只是白汽。",
+      "gem": "粉条上带着冰碴，一根根硬撑着。",
+      "gem_why": "以物之态写人之韧，不提一个苦字。"
+    }
+  ],
+  "published": "engines/acheng-writing/examples/2026-12-14-收摊.md"
+}
