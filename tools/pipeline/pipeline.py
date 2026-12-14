@@ -395,7 +395,7 @@ SKILL.md：
     # 拿完 meta 对应的选题目录，避免占用轮换
     (PIPE / meta["id"]).joinpath("meta.json").unlink(missing_ok=True)
     if winner == "new":
-        p = ROOT / eng / "SKILL.md"
+        p = ROOT / "engines" / eng / "SKILL.md"
         full = p.read_text(encoding="utf-8")
         backup = full
         p.write_text(full.replace(old, new, 1), encoding="utf-8")
