@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-14-wangzengqi-2",
+  "engine": "wangzengqi-writing",
+  "topic": "冬菜坛子",
+  "angle": "入冬霜降后，江南人家腌冬菜：大缸、青石、竹匾、雪里蕻与黄芋，阿婆用手插进菜里试咸淡；开春坛底剩的一点，炒了螺蛳。",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-14T06:59:15",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-14T07:13:38",
+  "checker": 0.0,
+  "title": "冬菜坛子",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "我踢着石子过去，揭开布闻一下。闻不出什么，只觉得有一股冲鼻的凉。",
+      "least_like": "真正惦记的，是开春坛底剩的那一点。",
+      "fix_from": "真正惦记的，是开春坛底剩的那一点。",
+      "fix_to": "倒是后来离家，想起开春的坛底。",
+      "stars": 4,
+      "note": "名物核准，点题句和警句收淡后，可以发表。",
+      "lesson": "写腌菜只写手、盐、缸、卤，别写“真正惦记”。",
+      "gem": "她把手插进菜里，插到缸沿底下，停一停，再拿出来。",
+      "gem_why": "动作分解很细，咸淡全在指缝里，无一个情字。"
+    }
+  ],
+  "published": "engines/wangzengqi-writing/examples/2026-12-14-冬菜坛子.md"
+}
