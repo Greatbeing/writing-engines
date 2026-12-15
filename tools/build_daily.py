@@ -31,13 +31,16 @@ from build_articles import page, ROOT  # noqa: E402
 DAILY = ROOT / "drafts" / "daily"
 OUT = ROOT / "docs" / "daily"
 
+# 引擎目录名 → 批改台显示的中文名。必须与 engines/*-writing 一一对应：
+# 漏条目会直接显示英文 id，写错名（如「哲选体」）会被当成正式称呼。
+# tools/tests/test_engine_labels.py 会校验这张表。
 ENGINE_CN = {
     "sanlian-writing": "三联体", "sushi-writing": "苏轼白话体", "luxun-writing": "鲁迅体",
     "wangxiaobo-writing": "王小波体", "zhangailing-writing": "张爱玲体", "lijuan-writing": "李娟体",
-    "yuhua-writing": "余华体", "standup-writing": "脱口秀体", "rmrb-writing": "人民日报体",
+    "yuhua-writing": "余华体", "standup-writing": "脱口秀体", "acheng-writing": "阿城体",
     "wangzengqi-writing": "汪曾祺体", "jinyong-writing": "金庸体", "mao-writing": "毛泽东体",
-    "guanfang-writing": "官方体", "feature-writing": "特稿体",
-    "gongwen-writing": "公文体", "zhexuan-writing": "哲选体",
+    "guanfang-writing": "官方体", "feature-writing": "特稿体", "versailles-writing": "凡尔赛体",
+    "gongwen-writing": "公文体", "zhexuan-writing": "浙宣体",
 }
 
 CSS = """
@@ -248,14 +251,24 @@ def pipeline_days():
     return out
 
 
+def score_txt(v):
+    """机检分：None / 空串 → —，别在页面上留一块空白。"""
+    return "—" if v is None or v == "" else str(v)
+
+
+def num_txt(v):
+    """星级等数值：None / 空串 → —。绝不把 Python 的 None 拼到页面上。"""
+    return "—" if v is None or v == "" else str(v)
+
+
 def day_page(date, run, review, proc, gems, lesson):
     eng = run.get("engine", "")
     title = run.get("title", "")
     parts = [f'<article class="dl"><div class="sub">采风 · 批改台 · {esc(date)}</div>',
              f"<h1>{esc(title)}</h1>",
-             f'<div class="meta">{esc(ENGINE_CN.get(eng, eng))}　·　机检 {esc(run.get("score"))}'
+             f'<div class="meta">{esc(ENGINE_CN.get(eng, eng))}　·　机检 {esc(score_txt(run.get("score")))}'
              + (f'　·　评审 <span class="v-{esc(review.get("verdict"))}">'
-                f'{esc(VERDICT.get(review.get("verdict"), ""))} {esc(review.get("stars"))}/5</span>'
+                f'{esc(VERDICT.get(review.get("verdict"), ""))} {esc(num_txt(review.get("stars")))}/5</span>'
                 if review else "") + "</div>",
              '<hr class="rule">']
 
@@ -267,7 +280,7 @@ def day_page(date, run, review, proc, gems, lesson):
             win = a.get("passed")
             why = "通过门禁" if win else "打回：" + "；".join(a.get("bad") or [])
             parts.append(f'<div class="step{" win" if win else ""}"><b>第 {a.get("n")} 稿</b>'
-                         f'　《{esc(a.get("title"))}》　机检 {esc(a.get("score"))}'
+                         f'　《{esc(a.get("title"))}》　机检 {esc(score_txt(a.get("score")))}'
                          f'<div class="why">{esc(why)}</div>')
             if not win and a.get("text"):
                 parts.append(f'<details><summary>展开这一稿</summary>'
@@ -390,7 +403,7 @@ def main():
         if n:
             one += f"　·　{n} 稿定稿"
         if review:
-            one += f"　·　评审 {VERDICT.get(review.get('verdict'), '')} {review.get('stars')}/5"
+            one += f"　·　评审 {VERDICT.get(review.get('verdict'), '')} {num_txt(review.get('stars'))}/5"
         g = f'<div class="g">{esc(gems[0]["text"])}</div>' if gems else ""
         items.append(f'<a class="ditem" href="{slug}.html"><div class="no">{esc(date)}</div>'
                      f'<h2>{esc(run.get("title"))}</h2><div class="one">{esc(one)}</div>{g}</a>')

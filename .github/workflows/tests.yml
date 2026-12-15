@@ -37,6 +37,9 @@ jobs:
       - name: 引擎契约 lint（E1–E11 + A1–A3）
         run: python tools/lint_skill.py --all
 
+      - name: 引擎中文显示名齐全
+        run: python tools/tests/test_engine_labels.py
+
       - name: checker 回归
         run: python tools/tests/test_checker.py
 
