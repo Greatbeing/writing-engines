@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉水孤舟来朔客，襄阳落日送降书 · 采风</title>
+<meta name="description" content="咸淳九年，襄樊被围，汉水瘦成一道枯黄的疤。渡口孤驿三间破屋，檐角挂着一张褪了字的酒旗。驿外老柳树上系着一叶扁舟，舟上蓑衣终年干燥，舟子独眼，渡客唤他“芦中人”。">
+<!--SEO-->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--ink:#1A1A1A;--ink2:#5A564E;--rule:#D8D1C2;--zhu:#B23A2B;
+--serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+--sans:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
+::selection{background:var(--zhu);color:var(--paper)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-color:var(--zhu)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
+nav .in{gap:24px}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}
+nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}
+nav .snav a:hover{color:var(--zhu)}
+nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:600px){nav .snav{gap:14px;letter-spacing:.06em}nav .snav a:last-child{display:none}}
+nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}
+nav .tools a,nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}
+nav .tools button:hover,nav .tools a:hover{border-color:var(--zhu);color:var(--zhu)}
+#bar{position:fixed;top:56px;left:0;height:2px;background:var(--zhu);width:0;z-index:6}
+/* 列表 */
+.list{max-width:760px;margin:0 auto;padding:72px 32px 40px}
+.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.12em}
+.list .intro{color:var(--ink2);margin:12px 0 48px}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:28px 0}
+.item:last-child{border-bottom:1px solid var(--ink)}
+.item .feng{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 23px/1.6 var(--serif);margin:6px 0 8px}
+.item:hover h2{color:var(--zhu)}
+.item p{color:var(--ink2);font-size:15px}
+.item .meta{font:12px var(--mono);color:var(--ink2);margin-top:10px;letter-spacing:.05em}
+/* 正文 */
+article{max-width:34em;margin:0 auto;padding:64px 24px 40px;font-size:var(--fs)}
+article .head{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+article .feng{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+article h1{font:900 1.75em/1.45 var(--serif);letter-spacing:.04em;margin:10px 0 14px}
+article .meta{font:13px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.body{font-family:var(--serif);line-height:2;text-align:justify}
+.body p{margin:0 0 1.15em}
+.body h2{font:600 1.15em/1.6 var(--serif);margin:2.2em 0 .9em;padding-left:14px;border-left:3px solid var(--zhu)}
+.body h3{font:600 1.05em var(--serif);margin:1.8em 0 .7em}
+.body blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 18px;color:var(--ink2);margin:1.4em 0}
+.body ul,.body ol{padding-left:1.6em;margin:0 0 1.15em}
+.body strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(178,58,43,.16) 0)}
+.body hr{border:0;text-align:center;margin:2.4em 0}.body hr::after{content:"· · ·";color:var(--ink2);letter-spacing:.6em}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.4em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.body img{max-width:100%}
+.note{max-width:34em;margin:0 auto;padding:0 24px 24px;font-size:13px;color:var(--ink2)}
+.note .box{border-top:1px solid var(--ink);padding-top:16px}
+.pager{max-width:34em;margin:0 auto;padding:8px 24px 64px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border:0;color:var(--ink2)}.pager a:hover{color:var(--zhu)}
+footer{max-width:1080px;margin:0 auto;padding:40px 32px 56px;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:center;font:600 14px var(--serif);letter-spacing:.2em}
+@media(max-width:600px){article{padding-top:40px}.list{padding-top:48px}nav .in{padding:0 16px}}
+@media print{nav,#bar,.pager,footer{display:none}body{background:#fff}}
+
+.js nav .brand svg path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw .9s cubic-bezier(.6,0,.2,1) forwards}
+.js nav .brand svg path:nth-child(2){animation-delay:.12s}.js nav .brand svg path:nth-child(3){animation-delay:.24s}
+@keyframes e-draw{to{stroke-dashoffset:0}}
+.js nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;animation:e-rule 1.1s cubic-bezier(.7,0,.2,1) .1s forwards}
+nav{position:sticky}
+@keyframes e-rule{to{transform:scaleX(1)}}
+.js .e-in{opacity:0;animation:e-ink .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k,0) * 90ms)}
+@keyframes e-ink{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.js nav .brand svg path,.js nav::after,.js .e-in{animation:none;opacity:1;stroke-dashoffset:0;transform:none;filter:none}}
+</style><script>document.documentElement.classList.add('js')</script></head><body>
+<nav><div class="in"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="on" href="../engines/">引擎</a><a class="" href="../lecture/">讲义</a><a class="" href="../eval/">评测</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button data-fs="-1" aria-label="缩小字号">A−</button><button data-fs="1" aria-label="放大字号">A＋</button><button id="night" aria-label="夜读">夜读</button></div></div></nav>
+<div id="bar"></div>
+<article>
+<div class="head"><div class="feng">叙事之风 · 金庸体</div>
+<h1>汉水孤舟来朔客，襄阳落日送降书</h1>
+<div class="meta">2026-12-15 · 约 1922 字 · 读完约 4 分钟</div></div>
+<div class="body"><p>咸淳九年，襄樊被围，汉水瘦成一道枯黄的疤。渡口孤驿三间破屋，檐角挂着一张褪了字的酒旗。驿外老柳树上系着一叶扁舟，舟上蓑衣终年干燥，舟子独眼，渡客唤他“芦中人”。</p>
+<p>刀客迟淮背一口狭刀来得渡口，刀鞘旧得辨不出漆色。他先看那艘舟，再看驿门，最后才将背上铁匣解下，系在腰间。三夜了，他夜夜受恩师遗命，乘濮深的扁舟出江，将这匣沉入江心。恩师临终只道：“沉到水底，莫让人捞着。捞着，是天意；捞不着，是襄樊的命。”</p>
+<p>当夜，元军汉人千户刘瑾带着四个军汉闯进孤驿。刘瑾穿玄色裘衣，靴子却不沾泥，进门先跺了跺脚，抖落并不存在的灰尘。他看迟淮，像看一只待宰的羊。</p>
+<p>“迟师傅，三日了。”刘瑾笑，指尖在匣面上敲了敲，“千岁爷有令，铁匣献上，三千弟兄的命，换你一人活路。”</p>
+<p>迟淮不语，拇指缓缓推开了半寸刀鞘。</p>
+<p>屏风后，瞎眼琴娘柳半妆抱着桐琴出来。她原是守将遗孀，眼盲心亮，摸索着倒茶。茶水泼了半盏在刘瑾靴前，她也不赔罪，只道：“刘千户，襄樊城里还有三千降卒，等你一句话。”</p>
+<p>刘瑾面色一沉，靴尖碾了碾茶水。</p>
+<p>这时，舟子濮深撑着竹篙进来，蓑衣果然滴水不沾。他独眼扫过众人，嗓子像砂纸磨过：“今夜水急，沉匣要趁三更。迟客，你的缆索系牢了么？”</p>
+<p>迟淮看向他。这一瞬，他发现濮深的系舟手正搭在门框上，五根手指青筋暴起，竟似在听屋内的气机。</p>
+<p>刘瑾忽然叹了口气：“濮都统，天色不早了。”</p>
+<p>濮深白眼微抬，篙尖在青砖上一顿：“什么都统？老汉只是个摆渡的。”</p>
+<p>迟淮心知有异，右手已握紧刀柄。恩师曾说，襄樊大势已去，降卒生死悬于一线，此匣关系重大，万万不可落入元军之手。可恩师也说过，若有人强夺，宁可毁匣，不可献匣。</p>
+<p>刘瑾陡然变色，裘衣下抽出腰刀：“迟淮，你是不见棺材不落泪！”</p>
+<p>四个军汉同时扑上。迟淮狭刀出鞘，用的是家传“逆水式”，第一刀不劈人，先斩左侧军汉的足踝。刀锋逆着灯光回旋，像一尾逆流而上的鱼，逼得右侧两人撤步。他本可再进，却停在桌边，因为濮深的缆索已至。</p>
+<p>那根系舟的粗缆被濮深抖开，去势如蟒，招式正是“系舟手”。缆索缠向迟淮双足，要将他倒入江中，永世沉底。迟淮刀劈缆索，岂料索中藏着钢丝，刀锋一涩，火星四溅。濮深欺近，独眼精光四射，掌力如船闸顿开，拍向迟淮肋下。</p>
+<p>迟淮翻身滚到桌边，撞翻茶盏。瓷片四溅中，柳半妆突然拨弦，桐琴发出一声裂帛之音。琴声无律，却扰得濮深耳窍一清，手上慢了半寸。迟淮趁势一刀挑开缆索，刀尖点在濮深咽喉。</p>
+<p>濮深不退，反而大笑：“好刀。可知老夫是谁？”</p>
+<p>刘瑾也笑：“濮都统，演够了么？”</p>
+<p>迟淮刀尖微颤。</p>
+<p>濮深整了整蓑衣，独眼看住迟淮：“老夫濮深，元军水师都统。采石矶一箭，射瞎了左眼。蓑衣终年干燥，因我三十三年来，从不曾下船沾水。我不动则已，一动便封渡。”</p>
+<p>刘瑾在旁阴恻恻道：“迟淮，你呈匣，三千降卒立死；你毁匣，你恩师白死。今日这匣，你交是不交？”</p>
+<p>濮深却一挥手：“捞起来。老夫封了渡，汉水上下三十里，没有第二艘船。”</p>
+<p>两个军汉潜入江心，不多时捞起铁匣。刘瑾抢上前，匣开，内无降书，无军情，只有一叠泛黄的纸。纸上密密麻麻，是三千降卒咬破指头写的绝笔。另有半幅图，画的是襄樊城中空仓——仓底朝天，鼠雀绝迹。</p>
+<p>迟淮才懂恩师为何夜夜沉匣。这匣一露，元军便知城中无粮，必屠襄樊；若呈给宋廷，降卒绝笔公开，亦损守将清名，且朝廷必疑降卒之心，三千人仍是一个死。唯沉江底，匣中冤屈随水而去，降卒方可苟活于元军号令之下，忍辱图存。</p>
+<p>濮深拿过绝笔与空仓图，独眼眯起。刘瑾道：“都统，呈上去，是滔天大功，您老高升，末将也沾光。”</p>
+<p>濮深手指收紧，纸张沙沙作响。他若上报，三千降卒立死，故旧临江侯亦将负万世骂名；若不报，他私瞒军情，亦是死罪。这位水师都统望向窗外汉水，忽然将铁匣掷入江中。</p>
+<p>“江水汤汤，流到临安，流到上都。”濮深道，“今日老夫不曾捞着什么。”</p>
+<p>刘瑾大惊：“濮深！你疯了！”</p>
+<p>濮深系舟手一翻，已扣住刘瑾腕脉，冷冷道：“刘千户，你的裘衣是新的，靴子是干的，连汉水的水气都没沾过。老夫在舟上三十三年，知道什么人配活着过江。”</p>
+<p>他看向迟淮：“你恩师临江侯，是我旧识。他算准了我会封渡，也算准了你沉匣之后，我会亲手捞起，再亲手沉下。他要保的不是匣，是三千个回不了头的降卒。”</p>
+<p>迟淮怔住。原来恩师遗命，不是保匣，是借濮深之手，让这匣永世不见天日。</p>
+<p>濮深一掌拍晕刘瑾，对四个军汉道：“滚回去禀报，汉水夜寒，刘千户失足落水。”</p>
+<p>军汉连滚带爬地去了。濮深独撑扁舟，蓑衣依旧干燥。柳半妆摸索着走到江边，将怀中半块玉佩投入水中，轻声道：“夫君，三千弟兄的命，今夜交给汉水了。”</p>
+<p>迟淮按刀立于驿前。呈匣，则降卒立死；毁匣，则恩师白死。如今匣已沉，两难竟解，又似未解。汉水东流，孤舟如叶，送一个落魄刀客，和三千人不能署名的绝笔，去向无人知晓的下游。</p>
+<blockquote>
+<p>综合创作。</p>
+</blockquote></div></article>
+<div class="note"><div class="box">本文是引擎 <code>jinyong-writing</code> 的模型产出示例，不是语料原文。
+源文件：<a href="https://github.com/Greatbeing/writing-engines/blob/master/engines/jinyong-writing/examples/2026-12-15-汉水孤舟来朔客-襄阳落日送降书.md">engines/jinyong-writing/examples/2026-12-15-汉水孤舟来朔客-襄阳落日送降书.md</a></div></div>
+<div class="pager"><a href="2026-12-15-rmrb.html">← 栈道之变：适老化改造如何托举城市尊严</a><a href="2026-12-14-zhexuan.html">直播间里的“孝感动天”：别让家里的悲欢成了算法的“来料加工” →</a></div>
+<footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG<a class="ensite" href="https://greatbeing.github.io/writing-engines/en/" style="margin-left:auto;border:0;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ink2)">English site ↗</a></footer>
+<script>
+const b=document.body,k='cf-read';
+const s=JSON.parse(localStorage.getItem(k)||'{}');
+if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px');
+if(s.night)b.classList.add('night');
+function save(){localStorage.setItem(k,JSON.stringify(s))}
+document.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{
+  s.fs=Math.min(24,Math.max(15,(s.fs||18)+(+x.dataset.fs)));
+  document.documentElement.style.setProperty('--fs',s.fs+'px');save()});
+const n=document.getElementById('night');
+if(n)n.onclick=()=>{s.night=!s.night;b.classList.toggle('night',s.night);save()};
+const bar=document.getElementById('bar');
+if(bar)addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+
+(()=>{let k=0;document.querySelectorAll('main > *, body > section, body > article, body > .how').forEach(el=>{
+  if(k>5)return;el.classList.add('e-in');el.style.setProperty('--k',k++)});
+ setTimeout(()=>document.querySelectorAll('.e-in').forEach(el=>{el.classList.remove('e-in')}),2200)})();
+</script></body></html>
