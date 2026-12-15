@@ -17,8 +17,21 @@
 | `run_prompts.py` | 按各引擎 `test-prompts.json` 的断言核对 `examples/` 产出（`--all`） | v0.1 |
 | `diagnose.py` | 诊断一篇稿子：命中的原子族估计 + 最缺的三族 + 练习链接 | v0.1 |
 | `pilot_metrics.py` | 汇总写作工作流付费试点的配对结果；只读脱敏指标，不收正文 | 新增 |
+| `build_workbench.py` | 从引擎 SKILL.md 生成静态工作台目录，不依赖第三方包 | 新增 |
 | `tests/test_checker.py` | checker 的回归测试 | v0.2 |
 | `tests/test_pilot_metrics.py` | 试点指标、数据校验与小样本提示回归 | 新增 |
+| `tests/test_workbench_catalog.py` | 验证静态工作台目录与引擎源文件同步 | 新增 |
+
+## 写作工作台
+
+浏览器端入口在 [`docs/workbench/`](../docs/workbench/)：可搜索筛选 17 个引擎、查看能力边界，并把任务、受众、长度、素材与限制整理成可复制/下载的 Markdown 任务单。静态目录由源文件生成：
+
+```bash
+python3 tools/build_workbench.py
+python3 tools/tests/test_workbench_catalog.py
+```
+
+网页在浏览器本地运行，不调用模型、不上传输入、不保存草稿。用户仍需在 AI 宿主安装对应 skill；任务单不会替代完整 `SKILL.md` 或其 references。
 
 ## 商业试点指标：pilot_metrics.py
 

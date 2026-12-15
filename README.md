@@ -111,6 +111,7 @@ cp -r writing-engines/engines/*-writing  你的-skills-目录/
 ## 想更深入
 
 - **[`learn/`](learn/README.md)**——教学层：认原子、看组合、找自己，12 道识别题 + 8 道仿写 + 诊断工具
+- **[写作工作台](https://greatbeing.github.io/writing-engines/workbench/)**——离线优先地搜索 17 个引擎，查看边界，生成可复制任务单
 - **[`eval/`](eval/README.md)**——盲评流程：10 题 × 4 版 × 2 位评分者，判据事先定死
 - **[`REVIEW.md`](REVIEW.md)**——仓库客观评审、证据缺口与 100× 提升路线
 - **[`BUSINESS.md`](BUSINESS.md)**——商业化价值评估、风险、收费路径与 1000× 增长验证方案

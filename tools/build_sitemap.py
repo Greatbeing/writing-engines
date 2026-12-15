@@ -31,7 +31,7 @@ PRIORITY_HUB = "0.9"
 PRIORITY_PAGE = "0.6"
 
 HUBS = {"index.html", "eval/mirror/index.html", "engines/index.html",
-        "lecture/index.html", "eval/index.html", "atoms/index.html",
+        "lecture/index.html", "eval/index.html", "workbench/index.html", "atoms/index.html",
         "articles/index.html", "daily/index.html"}
 
 

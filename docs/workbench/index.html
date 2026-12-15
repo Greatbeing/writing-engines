@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2ea">
+<meta name="description" content="离线优先的采风写作工作台：查找写作引擎，整理素材，生成可复制的任务单。">
+<link rel="canonical" href="https://greatbeing.github.io/writing-engines/workbench/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="采风"><meta property="og:title" content="写作工作台 · 采风"><meta property="og:description" content="查找写作引擎，查看能力边界，并在本地生成写作任务单。"><meta property="og:url" content="https://greatbeing.github.io/writing-engines/workbench/">
+<title>写作工作台 · 采风</title>
+<style>
+:root{color-scheme:light;--paper:#f5f2ea;--card:#fffdf8;--ink:#24221f;--muted:#6b665e;--rule:#d8d1c5;--accent:#9c3c2c;--soft:#eee8dc;--green:#32634f;--shadow:0 14px 38px #2720190d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:28px 24px 72px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:0 0 14px}.brand{font-weight:800;letter-spacing:.16em;text-decoration:none}.top nav{display:flex;gap:20px;font-size:13px;color:var(--muted)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--accent)}
+.hero{padding:42px 0 30px;display:grid;grid-template-columns:1fr minmax(220px,.48fr);gap:34px;align-items:end}.eyebrow{color:var(--accent);font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.15;letter-spacing:.08em;margin:10px 0 14px}.hero p{margin:0;color:var(--muted);max-width:62ch}.privacy{background:#e7eee5;border:1px solid #cbd8c9;border-radius:12px;padding:16px 18px;color:#294936;font-size:14px}.privacy strong{display:block;margin-bottom:5px}.flow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:24px;align-items:start}.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:18px 20px 14px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{font-size:18px;margin:0}.count{font:12px ui-monospace,monospace;color:var(--muted)}.searchbox{padding:14px 20px 12px;display:flex;gap:10px}.searchbox input{width:100%;border:1px solid var(--rule);background:white;border-radius:9px;padding:11px 12px;outline-color:var(--accent)}.filters{display:flex;gap:8px;overflow:auto;padding:0 20px 12px}.filter{border:1px solid var(--rule);border-radius:999px;background:transparent;padding:5px 11px;white-space:nowrap;font-size:12px;color:var(--muted)}.filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}.engine-list{padding:0 12px 14px;max-height:660px;overflow:auto}.engine{border:1px solid transparent;border-radius:12px;padding:14px 14px 13px;margin:4px 0;cursor:pointer}.engine:hover{background:#faf7f0;border-color:var(--rule)}.engine[aria-pressed="true"]{background:#f5eee4;border-color:#b96b58;box-shadow:inset 3px 0 var(--accent)}.engine-title{display:flex;justify-content:space-between;align-items:start;gap:12px}.engine h3{font-size:16px;margin:0 0 2px;line-height:1.45}.slug{font:11px ui-monospace,monospace;color:var(--muted)}.badge{border:1px solid var(--rule);border-radius:999px;padding:2px 8px;font-size:11px;white-space:nowrap;color:var(--muted)}.engine-desc{font-size:13px;color:#514c45;margin:9px 0 0;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.no-results{padding:30px 16px;color:var(--muted);text-align:center}.work{padding:20px}.selected{display:flex;align-items:start;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:1px solid var(--rule);margin-bottom:16px}.selected h2{font-size:18px;margin:0 0 2px}.selected p{font-size:12px;color:var(--muted);margin:0}.field{margin:15px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.optional{font-weight:400;color:var(--muted);margin-left:5px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--rule);border-radius:9px;background:white;padding:10px 11px;outline-color:var(--accent)}.field textarea{min-height:92px;resize:vertical}.field textarea.long{min-height:145px}.hint{color:var(--muted);font-size:12px;margin:5px 0 0}.boundary{background:#f7f3ec;border-radius:10px;padding:12px 13px;margin:16px 0}.boundary summary{font-weight:700;font-size:13px;cursor:pointer}.boundary-text{font-size:12px;white-space:pre-wrap;color:#514c45;margin-top:9px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}.btn{border:1px solid var(--ink);border-radius:9px;padding:9px 13px;background:var(--ink);color:white;font-weight:700;font-size:13px}.btn:hover{background:var(--accent);border-color:var(--accent)}.btn.secondary{background:transparent;color:var(--ink)}.btn.secondary:hover{color:white}.output{margin-top:18px}.output label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}.output textarea{min-height:190px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f9f8f4}.status{min-height:24px;color:var(--green);font-size:12px}.warning{font-size:12px;color:#745638;background:#f4eddf;border-radius:9px;padding:10px 12px;margin:12px 0}.foot{border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.hidden{display:none!important}:focus-visible{outline:3px solid #bd7a4b!important;outline-offset:2px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.engine-list{max-height:440px}.top nav{gap:12px}}@media(max-width:520px){.wrap{padding:18px 14px 48px}.top{align-items:start}.top nav{flex-wrap:wrap;justify-content:flex-end}.hero{padding-top:30px}.panel-head,.searchbox{padding-left:14px;padding-right:14px}.filters{padding-left:14px;padding-right:14px}.engine-list{padding-left:8px;padding-right:8px}.work{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../">采风 · CAIFENG</a><nav aria-label="主导航"><a href="../">首页</a><a href="../engines/">引擎库</a><a href="https://github.com/Greatbeing/writing-engines">GitHub</a></nav></header>
+<section class="hero"><div><div class="eyebrow">Local-first writing workflow</div><h1>写作工作台</h1><p>先按任务找引擎，再把目标、受众和素材整理成一份清楚的任务单。不会替你调用模型，也不会把你的输入发到服务器。</p></div><aside class="privacy"><strong>隐私优先 · 本地处理</strong>搜索、筛选和任务单生成都在浏览器完成。页面仅加载随站点发布的引擎目录索引；输入内容不会写入文件或上传。</aside></section>
+<main class="flow">
+<section class="panel" aria-labelledby="catalog-title"><div class="panel-head"><h2 id="catalog-title">选择写作引擎</h2><span class="count" id="engine-count">正在读取…</span></div><div class="searchbox"><input id="search" type="search" autocomplete="off" placeholder="搜任务、题材或引擎名，例如：请示、人物、段子" aria-label="搜索引擎"></div><div class="filters" id="filters" aria-label="按类别筛选"></div><div class="engine-list" id="engine-list" role="listbox" aria-label="写作引擎"></div></section>
+<section class="panel" aria-labelledby="composer-title"><div class="panel-head"><h2 id="composer-title">整理任务单</h2><span class="count">无需账号 · 不上传</span></div><div class="work"><div class="selected"><div><h2 id="selected-title">先选择一个引擎</h2><p id="selected-slug">任务单会在此生成</p></div><span class="badge" id="selected-category">未选择</span></div>
+<div class="field"><label for="task">你要完成什么 <span style="color:var(--accent)">必填</span></label><textarea id="task" placeholder="例如：把这份访谈素材整理成一篇 1200 字的人物特稿，重点写出主人公的职业转折。"></textarea></div>
+<div class="field"><label for="audience">读者 / 使用场景 <span class="optional">可选</span></label><input id="audience" placeholder="例如：城市生活类公众号的普通读者"></div>
+<div class="field"><label for="length">长度或交付格式 <span class="optional">可选</span></label><input id="length" placeholder="例如：约 1200 字；先给结构，再给完整稿"></div>
+<div class="field"><label for="facts">你提供的事实与素材 <span class="optional">可选</span></label><textarea id="facts" class="long" placeholder="粘贴事实、数据、原话或素材摘要。没有提供的事实不要让模型补编；敏感内容请勿粘贴到不可信设备或服务。"></textarea><p class="hint">任务单只留在当前页面内存；刷新或关闭页面会清空。</p></div>
+<div class="field"><label for="constraints">额外边界 <span class="optional">可选</span></label><textarea id="constraints" placeholder="例如：保留原观点；不出现真实姓名；引用必须逐字核对。"></textarea></div>
+<details class="boundary" id="boundary-box"><summary>引擎能力边界（帮助确认是否选对）</summary><div class="boundary-text" id="boundary-text"></div></details>
+<div class="warning">使用前请在你的 AI 宿主中安装所选引擎，以便它读取完整 SKILL.md 与 references。任务单只包含引擎简介和边界，不会复制完整技能正文，也不保证宿主一定触发该技能。</div>
+<div class="actions"><button class="btn" id="generate" type="button">生成任务单</button><button class="btn secondary" id="copy" type="button" disabled>复制</button><button class="btn secondary" id="download" type="button" disabled>下载 .md</button></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="output"><label for="output"><span>可复制的任务单</span><span class="count" id="output-size"></span></label><textarea id="output" readonly placeholder="选择引擎并填写任务后，任务单会显示在这里。"></textarea></div>
+</div></section></main>
+<footer class="foot"><span>采风 · 公开写作技能的本地任务整理器</span><span>不调用模型 · 不上传输入 · 任务单不是质量保证</span></footer>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const list = $('engine-list');
+  const filtersBox = $('filters');
+  const state = {catalog: [], selected: null, category: '全部'};
+  let outputName = 'caifeng-task.md';
+
+  function node(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function renderFilters() {
+    const categories = ['全部', ...new Set(state.catalog.map((item) => item.category))];
+    filtersBox.replaceChildren();
+    categories.forEach((category) => {
+      const button = node('button', 'filter', category);
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(state.category === category));
+      button.addEventListener('click', () => {
+        state.category = category;
+        renderFilters();
+        renderCatalog();
+      });
+      filtersBox.append(button);
+    });
+  }
+
+  function renderCatalog() {
+    const query = $('search').value.trim().toLocaleLowerCase();
+    const matches = state.catalog.filter((item) => {
+      const categoryMatch = state.category === '全部' || item.category === state.category;
+      const searchable = `${item.id} ${item.title} ${item.category} ${item.description} ${item.boundary}`.toLocaleLowerCase();
+      return categoryMatch && (!query || searchable.includes(query));
+    });
+    $('engine-count').textContent = `${matches.length} / ${state.catalog.length} 个引擎`;
+    list.replaceChildren();
+    if (!matches.length) {
+      list.append(node('p', 'no-results', '没有找到匹配项。试试更短的关键词，或切换到“全部”。'));
+      return;
+    }
+    matches.forEach((item) => {
+      const card = node('div', 'engine');
+      card.setAttribute('role', 'option');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-selected', String(state.selected === item.id));
+      card.setAttribute('aria-pressed', String(state.selected === item.id));
+      const header = node('div', 'engine-title');
+      const name = node('div');
+      name.append(node('h3', '', item.title), node('div', 'slug', item.id));
+      header.append(name, node('span', 'badge', item.category));
+      card.append(header, node('p', 'engine-desc', item.description));
+      const choose = () => selectEngine(item.id);
+      card.addEventListener('click', choose);
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          choose();
+        }
+      });
+      list.append(card);
+    });
+  }
+
+  function selectEngine(id) {
+    state.selected = id;
+    const item = state.catalog.find((entry) => entry.id === id);
+    if (!item) return;
+    $('selected-title').textContent = item.title;
+    $('selected-slug').textContent = item.id;
+    $('selected-category').textContent = item.category;
+    $('boundary-text').textContent = item.boundary;
+    $('boundary-box').open = false;
+    outputName = `caifeng-${item.id}-task.md`;
+    $('status').textContent = `已选择 ${item.title}。请核对能力边界，并补充真实素材。`;
+    renderCatalog();
+  }
+
+  function clean(value) { return value.trim(); }
+
+  function makeTask() {
+    const item = state.catalog.find((entry) => entry.id === state.selected);
+    const request = clean($('task').value);
+    if (!item) {
+      $('status').textContent = '请先选择一个引擎。';
+      return;
+    }
+    if (!request) {
+      $('status').textContent = '请先写明要完成的任务。';
+      $('task').focus();
+      return;
+    }
+    const audience = clean($('audience').value) || '未指定；如影响写法，请先询问';
+    const length = clean($('length').value) || '未指定；按任务需要控制，不要为了凑字数注水';
+    const facts = clean($('facts').value) || '用户未提供事实素材。不要把推测写成事实；如任务依赖真实细节，先向用户询问或标记待核。';
+    const constraints = clean($('constraints').value) || '遵守所选技能的能力边界、红线和工作流；不确定时先澄清。';
+    const text = [
+      '# 采风写作任务单',
+      '',
+      `- 推荐引擎：${item.title}（\`${item.id}\`）`,
+      `- 类别：${item.category}`,
+      '- 使用要求：请先读取已安装的完整技能及其必要 references；若当前宿主无法读取，请说明，不要假装已经应用。',
+      '',
+      '## 引擎简介',
+      item.description,
+      '',
+      '## 能力边界摘要',
+      item.boundary,
+      '',
+      '## 本次任务',
+      request,
+      '',
+      '## 目标读者 / 场景',
+      audience,
+      '',
+      '## 长度 / 交付格式',
+      length,
+      '',
+      '## 用户提供的事实与素材',
+      facts,
+      '',
+      '## 额外要求',
+      constraints,
+      '',
+      '## 交付前自检',
+      '- 先确认任务与所选技能适配；不适配时说明原因并建议更合适的技能。',
+      '- 区分已提供事实、推断与待核信息；不得伪造引语、来源、数据或真实人物经历。',
+      '- 保留用户原意。若资料不足以安全完成，先提出最少量的澄清问题。',
+      '- 按技能工作流完成后，简短列出需要用户核对的事实与风险；不要声称已经外部核验。',
+      '',
+      '> 本任务单由本地工作台生成。简介和边界只是索引，不替代完整技能文件；最终效果取决于宿主、模型、输入材料与人工审核。'
+    ].join('\n');
+    $('output').value = text;
+    $('output-size').textContent = `${text.length.toLocaleString()} 字符`;
+    $('copy').disabled = false;
+    $('download').disabled = false;
+    $('status').textContent = '任务单已生成。复制到已安装所选技能的 AI 宿主中使用。';
+  }
+
+  async function copyOutput() {
+    const text = $('output').value;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      $('output').focus();
+      $('output').select();
+      const ok = document.execCommand('copy');
+      if (!ok) {
+        $('status').textContent = '自动复制失败；任务单已选中，请使用键盘复制。';
+        return;
+      }
+    }
+    $('status').textContent = '已复制到剪贴板。';
+  }
+
+  function downloadOutput() {
+    const blob = new Blob([$('output').value], {type: 'text/markdown;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = outputName;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $('status').textContent = '任务单已下载。请妥善保管其中的素材信息。';
+  }
+
+  $('search').addEventListener('input', renderCatalog);
+  $('generate').addEventListener('click', makeTask);
+  $('copy').addEventListener('click', copyOutput);
+  $('download').addEventListener('click', downloadOutput);
+
+  fetch('./engines.json', {cache: 'no-store'})
+    .then((response) => {
+      if (!response.ok) throw new Error('catalog unavailable');
+      return response.json();
+    })
+    .then((catalog) => {
+      if (!Array.isArray(catalog) || !catalog.length) throw new Error('empty catalog');
+      state.catalog = catalog;
+      renderFilters();
+      renderCatalog();
+    })
+    .catch(() => {
+      $('engine-count').textContent = '目录读取失败';
+      list.replaceChildren(node('p', 'no-results', '引擎目录未能读取。请从仓库运行 python tools/build_workbench.py 并通过站点服务访问此页面。'));
+      $('status').textContent = '离线文件访问可能限制读取目录；请通过本地 HTTP 服务或已发布站点打开。';
+    });
+})();
+</script>
+</body>
+</html>
