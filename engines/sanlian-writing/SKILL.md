@@ -150,5 +150,5 @@ ENDING：不是A而是B金句 + 松弛哲学（落到一顿饭／一张脸／一
 - `references/atoms.md` — 21 原子详解：定义、跨篇例句、常见错误
 - `references/structure.md` — 厂牌签名装置：5 个标题公式、开头／素材／收尾公式、署名装置
 - `references/techniques.md` — 语言层技法库（句式／节奏／可信度工程）
-- `sources/INDEX.md` — 11 篇语料篇目与技法映射（不存全文）
+- `sources/INDEX.md` — 语料出处索引（21 篇元数据，不存全文）
 - `examples/2026-11-18-厉娜体试水文章.md` — 完整产出示例

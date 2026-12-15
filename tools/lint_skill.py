@@ -183,6 +183,8 @@ def lint_engine(engine_dir, strict=False):
         if ref.startswith(("http", "~", "/")) or "*" in ref:
             continue
         # 三个合法的解析位置：引擎目录下、引擎的 references/ 下、仓库根下。
+        # 约定：引擎自己的文件写引擎相对（references/xxx.md），
+        # 跨引擎共享的文件写仓库相对（sources/INDEX.md、tools/ai-flavor-checker.py）。
         # 最后一个是必须的——sources/INDEX.md 是全库共享的语料索引；
         # 中间那个是为了容忍正文里写简称（`case-studies.md` 指 references/case-studies.md）。
         cands = [engine_dir / ref, engine_dir / "references" / ref, ROOT / ref, ROOT / "engines" / ref]

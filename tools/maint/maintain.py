@@ -140,15 +140,26 @@ def check_links():
 
 
 def check_pending():
-    """统计语料里还挂着“待核 / 未逐字核对”的篇目，提醒人工处理。"""
+    """统计引文未经逐字核对的引擎。
+
+    这是**已知限制**，不是失败：需要人工对书核对，代码修不了。所以按
+    check_en_site 处理缺译的方式上报 —— ok=True + ⚠️ 警告，计数精确，
+    但不会让体检永远挂着"有问题"（永久红灯会让人开始忽略体检）。
+    """
     n_unverified = 0
     files = []
+    # 同义写法都要算：「未逐字核对」「未经…逐字核对」「待核」。
+    # 只匹配字面串会漏掉换过措辞的声明（实测漏掉 4 个引擎）。
+    _unverified = re.compile(r"未逐字核对|待核|未经[^。\n]{0,12}逐字核对")
     for f in (ROOT).glob("engines/*-writing/references/sources.md"):
         t = f.read_text(encoding="utf-8")
-        if "未逐字核对" in t or "待核" in t:
+        if _unverified.search(t):
             n_unverified += 1
             files.append(f.parent.parent.name)
-    return n_unverified == 0, f"{n_unverified} 个引擎的 sources.md 仍标未核对：" + "、".join(files[:6])
+    if not n_unverified:
+        return True, "全部引擎的引文都已逐字核对"
+    return True, (f"⚠️ {n_unverified} 个引擎的引文未经逐字核对（需人工对书，"
+                  f"见各自 references/sources.md）：" + "、".join(files[:6]))
 
 
 def check_examples():
@@ -179,6 +190,18 @@ def check_en_site():
         return False, f"检查出错：{type(exc).__name__}: {exc}"
 
 
+def check_live():
+    """线上真实 URL 是否可达（audit_live --quick）。
+
+    check_links 只验本地 docs/ 内部的链接是否落得到文件，验不了
+    "GitHub Pages 真的把它发出去了"：404、重定向、base 路径错、缓存旧版
+    都只能在真实 URL 上看到。--quick 只查关键页，几秒完成。
+    """
+    r = sh([sys.executable, "tools/audit_live.py", "--quick"])
+    tail = [l for l in (r.stdout or "").strip().splitlines() if l.strip()][-1:]
+    return r.returncode == 0, (tail[0] if tail else f"退出码 {r.returncode}")[:200]
+
+
 CHECKS = [
     ("引擎契约 lint", check_lint),
     ("引擎断言", check_prompts),
@@ -188,6 +211,7 @@ CHECKS = [
     ("示例齐全", check_examples),
     ("语料待核", check_pending),
     ("英文站", check_en_site),
+    ("线上可达", check_live),
 ]
 
 
