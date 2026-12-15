@@ -205,9 +205,38 @@ def page(title, body, rel, reader=False, desc=None):
 """
 
 
+# slug 清单：src 路径 → 已发布的 slug。文章 URL 一旦上线就不能再变，
+# 所以固化到文件里，而不是每次按排序位置重算。
+SLUGMAP = ROOT / "docs" / "articles" / "_slugs.json"
+
+
+def _load_slugmap():
+    try:
+        import json as _json
+        return _json.loads(SLUGMAP.read_text(encoding="utf-8"))
+    except Exception:                       # noqa: BLE001
+        return {}
+
+
+def _save_slugmap(m):
+    import json as _json
+    SLUGMAP.parent.mkdir(parents=True, exist_ok=True)
+    SLUGMAP.write_text(_json.dumps(m, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+                       encoding="utf-8", newline="\n")
+
+
+def _stem_slug(stem):
+    """文件名主干 → ASCII slug。去掉中文与标点，只留字母数字与连字符。"""
+    import re as _re
+    s = _re.sub(r"[^a-zA-Z0-9]+", "-", stem).strip("-").lower()
+    return s or "x"
+
+
 def collect():
     arts = []
-    used = set()  # 同日同引擎可能有多篇；slug 撞车会让一篇覆盖另一篇
+    slugmap = _load_slugmap()
+    first_run = not slugmap          # 首次：按原公式播种，保证已有 URL 不变
+    used = set(slugmap.values())  # 同日同引擎可能有多篇；slug 撞车会让一篇覆盖另一篇
     for eng, (feng, kind, short) in ENGINES.items():
         for k, f in enumerate(sorted((ROOT / "engines" / eng / "examples").glob("*.md")), 1):
             text = f.read_text(encoding="utf-8")
@@ -224,17 +253,23 @@ def collect():
             plain = re.sub(r"[*_`]", "", paras[0]) if paras else ""
             plain = plain.replace("××万元", "某笔金额").replace("×××", "某某").replace("××", "某某")
             chars = len(re.sub(r"\s|[#>*_`|\-]", "", body_md))
-            slug = f"{date}-{short}" if date else f"{short}-{k}"  # 引擎内编号：加引擎不会挪动别家的链接
-            if slug in used:
-                n = 2
-                while f"{slug}-{n}" in used:
+            src_rel = f.relative_to(ROOT).as_posix()
+            slug = slugmap.get(src_rel)
+            if slug is None:
+                # 首次播种沿用原公式；之后新增的稿子用文件名主干，位置再变也不影响。
+                base = (f"{date}-{short}" if date
+                        else (f"{short}-{k}" if first_run else f"{short}-{_stem_slug(f.stem)}"))
+                slug, n = base, 2
+                while slug in used:
+                    slug = f"{base}-{n}"
                     n += 1
-                slug = f"{slug}-{n}"
+                slugmap[src_rel] = slug
             used.add(slug)
             arts.append(dict(src=f.relative_to(ROOT).as_posix(), title=title, md=body_md, date=date,
                              feng=feng, kind=kind, eng=eng, excerpt=clip_excerpt(plain, 90),
                              chars=chars, mins=max(1, round(chars / 450)), slug=slug))
     arts.sort(key=lambda a: a["date"], reverse=True)
+    _save_slugmap(slugmap)
     return arts
 
 

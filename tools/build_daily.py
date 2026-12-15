@@ -237,7 +237,10 @@ def pipeline_days():
             rvdir = DAILY / "reviews"
             rvdir.mkdir(parents=True, exist_ok=True)
             rvp = rvdir / f"{d.name}.md"
-            rvp.write_text(_review_md(m, title), encoding="utf-8")
+            # 内容没变就不写：既避免无意义的 diff，也避免"生成物把工作区弄脏"。
+            _md = _review_md(m, title)
+            if not rvp.exists() or rvp.read_text(encoding="utf-8") != _md:
+                rvp.write_text(_md, encoding="utf-8")
             review = {"date": date, "engine": run["engine"], "title": title,
                       "stars": last.get("stars"), "verdict": _verdict(last.get("stars")),
                       "file": str(rvp.relative_to(ROOT)), "by": "god"}

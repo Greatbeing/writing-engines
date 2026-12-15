@@ -36,33 +36,49 @@ def mark(only=None, w=120):
 
 
 def counts():
+    """所有数字都从**源文件**算，不从 docs/ 产物反推。
+
+    反推会带来一个隐性缺陷：单独跑 build_site.py 时，产物还是上一轮的，
+    首页就显示旧数字；只有"按正确顺序跑完整链"才对。源文件是唯一真值。
+    切换前实测源计数与产物计数一致（讲义 22、文章 105、天数 14），站点数字不变。
+    """
     engines = sorted(p.parent.name for p in ROOT.glob("engines/*-writing/SKILL.md"))
-    lectures = sorted((DOCS / "lecture").glob("[0-9][0-9].html"))
-    arts = [p for p in (DOCS / "articles").glob("*.html") if p.name != "index.html" and p.stat().st_size > 2000]
+    lectures = sorted((ROOT / "lecture").glob("*.md"))
+    arts = sorted((ROOT / "engines").glob("*-writing/examples/*.md"))
     try:
         j = json.loads((ROOT / "atoms/index.json").read_text(encoding="utf-8"))
-        atoms = len(j) if isinstance(j, list) else len(j.get("atoms") or j.get("items") or [])
-    except Exception:
-        atoms = 0
-    # 批改台按“不同日期”计天：同一天可以出多篇（2026-12-06.html / -2 / -3 …），
-    # 早先按文件数算，会把 8 天报成 22 天。
-    days = {re.match(r"(\d{4}-\d{2}-\d{2})", p.name).group(1)
-            for p in (DOCS / "daily").glob("20*.html")
-            if re.match(r"(\d{4}-\d{2}-\d{2})", p.name)}
-    pieces = len(list((DOCS / "daily").glob("20*.html")))
+    except Exception as exc:  # noqa: BLE001
+        # 绝不静默渲染成"0 个原子"：那会让首页显示假数字，而且构建还成功。
+        raise SystemExit(f"[counts] 读不了 atoms/index.json，请先跑 tools/build_atoms.py：{exc}")
+    atoms = len(j) if isinstance(j, list) else len(j.get("atoms") or j.get("items") or [])
+    # 批改台按“不同日期”计天：同一天可以出多篇（2026-12-06.html / -2 / -3 …）。
+    days = set()
+    try:
+        _st = json.loads((ROOT / "drafts/daily/state.json").read_text(encoding="utf-8"))
+        days |= {r.get("date") for r in _st.get("runs", []) if r.get("date")}
+    except Exception:                     # noqa: BLE001  state.json 不存在是允许的（全新克隆）
+        pass
+    for _md in (ROOT / "drafts/pipeline").glob("*/meta.json"):
+        try:
+            _m = json.loads(_md.read_text(encoding="utf-8"))
+        except Exception:                 # noqa: BLE001
+            continue
+        _d = (_m.get("created") or "")[:10]
+        if _d and sorted(_md.parent.glob("draft-v*.md")):
+            days.add(_d)
     try:
         items = j if isinstance(j, list) else (j.get("atoms") or j.get("items") or [])
         fl = [a.get("family") for a in items]
         notes = sum(1 for a in items if a.get("engine") == "anyu")
         fams, uniq = len(set(fl) - {"独有"}), fl.count("独有")
-    except Exception:
-        fams = uniq = notes = 0
+    except Exception as exc:  # noqa: BLE001
+        raise SystemExit(f"[counts] atoms/index.json 结构异常，无法统计家族：{exc}")
     try:
         _prof = json.loads((ROOT / "tools/engine_profiles.json").read_text(encoding="utf-8"))
         checkers = len([k for k in _prof.get("profiles", {}) if str(k).endswith("-writing")])
     except Exception:
         checkers = 0
-    return dict(engines=len(engines), lectures=len(lectures), arts=len(arts), atoms=atoms, days=len(days), pieces=pieces, checkers=checkers,
+    return dict(engines=len(engines), lectures=len(lectures), arts=len(arts), atoms=atoms, days=len(days), checkers=checkers,
                 fams=fams, uniq=uniq, notes=notes, engatoms=atoms - notes)
 
 

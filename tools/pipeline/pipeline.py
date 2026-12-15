@@ -588,6 +588,12 @@ def main():
     ap.add_argument("--stale-hours", type=float, default=0, help="只评放了这么久还没人评的稿（评审机不在线时兜底）")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    # 改仓库的命令才需要锁；status 只读，不该被阻塞。
+    _lock = None
+    if a.cmd != "status":
+        sys.path.insert(0, str(ROOT / "tools"))
+        import lockfile as _lf  # noqa: PLC0415
+        _lock = _lf.acquire(ROOT / "drafts" / ".repo.lock", label=f"pipeline:{a.cmd}")
     if a.cmd == "step":
         step(a.batch)
     elif a.cmd == "review":

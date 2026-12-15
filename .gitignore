@@ -20,6 +20,9 @@ __pycache__/
 .venv/
 venv/
 
+# 仓库互斥锁
+*.lock
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db

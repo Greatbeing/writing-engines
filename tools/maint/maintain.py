@@ -190,6 +190,10 @@ def mode_build_zh():
     # 先同步远端：god 也在推稿子，being 本地可能落后
     sh(["git", "pull", "-q", "--rebase", "--autostash", "origin", "master"])
     dirty_src = sh(["git", "status", "--porcelain", "drafts", "engines"]).stdout.strip()
+    # drafts/daily/reviews/ 是 build_daily 的生成物，不是"源改动"。
+    # 不排除它的话，任何一轮失败留下的残留都会让后续每轮重建被永久跳过。
+    dirty_src = "\n".join(
+        l for l in dirty_src.splitlines() if "drafts/daily/reviews/" not in l).strip()
     if dirty_src:
         n = len(dirty_src.splitlines())
         return False, [f"工作区有 {n} 处未提交的源改动，跳过重建（等 loop 跑完再试）"], ""
@@ -360,6 +364,10 @@ def main():
     ap.add_argument("--mode", choices=["build", "audit", "weekly"], required=True)
     ap.add_argument("--no-push", action="store_true")
     a = ap.parse_args()
+    # 与 pipeline 互斥：两边都改同一个 worktree。
+    sys.path.insert(0, str(ROOT / "tools"))
+    import lockfile as _lf  # noqa: PLC0415
+    _lock = _lf.acquire(ROOT / "drafts" / ".repo.lock", label=f"maintain:{a.mode}")
     prune_logs()
     if a.mode == "build":
         ok, log, _ = mode_build()
