@@ -155,6 +155,7 @@ CHECKS = [
     ("引语核对", check_quotes),
     ("站点链接", check_links),
     ("示例齐全", check_examples),
+    ("语料待核", check_pending),
     ("英文站", check_en_site),
 ]
 
@@ -243,7 +244,7 @@ def mode_audit(no_push=False):
         lines.append(f"- 评审不合格待处理：{len(needs)} 篇（最近：{needs[-1].get('title','')}）")
     else:
         lines.append("- 无待处理的评审不合格项")
-    lines.append("- 语料“待核”项需人工对书核对（见上表引语核对一行）")
+    # 「语料待核」已由 CHECKS 里的 check_pending 实际统计并出现在上表，这里不再写静态提示。
 
     MAINT.mkdir(parents=True, exist_ok=True)
     path = MAINT / f"health-{today()}.md"

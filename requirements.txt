@@ -1,0 +1,4 @@
+# 生成器唯一的第三方依赖。
+# tools/ 其余部分、全部测试与 CI 只用标准库。
+# 装法：python -m pip install -r requirements.txt
+markdown>=3.5

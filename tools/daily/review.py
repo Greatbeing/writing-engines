@@ -36,6 +36,8 @@ WORK = Path(tempfile.mkdtemp(prefix="writing-daily-"))
 DAILY = ROOT / "drafts" / "daily"
 STATE = DAILY / "state.json"
 REVDIR = DAILY / "reviews"
+# 只有构建者才重建 docs/：god 端用 PIPE_BUILD=0，产物交给 being 统一生成。
+BUILD_SITE = os.environ.get("PIPE_BUILD", "1") != "0"
 
 
 def sh(cmd, timeout=900):
@@ -222,9 +224,21 @@ X / 5（只给数字）
     })
     save_state(st)
 
-    subprocess.run([sys.executable, "tools/build_daily.py"], cwd=ROOT, capture_output=True)
-    subprocess.run([sys.executable, "tools/build_site.py"], cwd=ROOT, capture_output=True)
-    subprocess.run(["git", "add", "-A"], cwd=ROOT, capture_output=True)
+    # 2026-12-15 审计：这里原来无条件重建 docs/ + `git add -A` + push，没有任何
+    # 返回值检查，也不读 PIPE_BUILD。god 端跑评审同样会改 docs/，是双机 rebase
+    # 冲突（2026-12-08 卡死那次）的成因之一。现在按角色分开：
+    #   构建者：重建全套（含 seal_seo / build_sitemap，否则 SEO 会被抹），只 stage docs/drafts
+    #   非构建者：完全不碰 docs/，只 stage 源码
+    if BUILD_SITE:
+        for gen in ("tools/build_daily.py", "tools/build_site.py",
+                    "tools/seal_seo.py", "tools/build_sitemap.py"):
+            r = subprocess.run([sys.executable, gen], cwd=ROOT, capture_output=True)
+            if r.returncode != 0:
+                print(f"[review] {gen} 失败，不提交产物：{(r.stderr or '')[-200:]}", file=sys.stderr)
+                return 4
+        subprocess.run(["git", "add", "-A", "docs", "drafts"], cwd=ROOT, capture_output=True)
+    else:
+        subprocess.run(["git", "add", "-A", "drafts", "engines"], cwd=ROOT, capture_output=True)
     subprocess.run(["git", "commit", "-m", f"review({engine}): {run['title']} {stars}/5"],
                    cwd=ROOT, capture_output=True)
     for i in range(1, 5):

@@ -335,8 +335,15 @@ def main():
         print("[daily] 站点构建失败，未推送：\n" + (r.stderr or "")[-600:], file=sys.stderr)
         return 4
 
-    sh([sys.executable, "tools/build_daily.py"], timeout=300)
-    sh([sys.executable, "tools/build_site.py"], timeout=300)
+    # 与 build_articles 同样口径：任何一步失败都不推送。
+    # seal_seo / build_sitemap 必须跑在最后，否则批改台与首页的 canonical 会被抹掉
+    # （2026-12-15 实测：漏跑时全站 175 个页面失去 SEO 块）。
+    for gen in ("tools/build_daily.py", "tools/build_site.py",
+                "tools/seal_seo.py", "tools/build_sitemap.py"):
+        g = sh([sys.executable, gen], timeout=600)
+        if g.returncode != 0:
+            print(f"[daily] {gen} 失败，未推送：\n" + (g.stderr or "")[-600:], file=sys.stderr)
+            return 4
     # 同一天重跑时替换旧记录，不要把同一天堆成多篇
     st["runs"] = [r for r in st.get("runs", []) if r.get("date") != today]
     st["runs"].append({
@@ -349,7 +356,7 @@ def main():
         encoding="utf-8")
     save_state(st)
 
-    git("add", "-A")
+    git("add", "-A", "docs", "drafts", "engines")
     cm = git("commit", "-m", f"daily({engine}): {title}")
     if cm.returncode != 0 and "nothing to commit" not in (cm.stdout + cm.stderr):
         print("[daily] commit 失败：" + (cm.stderr or "")[-400:], file=sys.stderr)
