@@ -55,8 +55,10 @@ def push(times=5):
     return False
 
 
-def commit(msg):
-    r = sh(["git", "add", "-A"])
+def commit(msg, paths=("docs", "drafts")):
+    """提交指定路径。绝不 `git add -A`：audit/weekly 只该提交自己的报告，
+    否则会把别人尚未提交的改动卷进提交（2026-12-15 实测发生过）。"""
+    sh(["git", "add", "-A", *paths])
     c = sh(["git", "commit", "-m", msg])
     return c.returncode == 0 and "nothing to commit" not in (c.stdout + c.stderr)
 
@@ -253,7 +255,8 @@ def mode_audit(no_push=False):
     print(f"[maint] 报告 → {path.relative_to(ROOT)}")
 
     if not no_push:
-        if commit(f"chore(maint): 每日体检 {today()}（{len(bad)} 项待处理）"):
+        if commit(f"chore(maint): 每日体检 {today()}（{len(bad)} 项待处理）",
+                  paths=("drafts/maint",)):
             push()
     return not bad, [], ""
 
@@ -322,7 +325,7 @@ def mode_weekly(no_push=False):
     print(f"[maint] 周报 → {path.relative_to(ROOT)}")
 
     if not no_push:
-        if commit(f"chore(maint): 周报 {today()}"):
+        if commit(f"chore(maint): 周报 {today()}", paths=("drafts/maint",)):
             push()
     return True, [], ""
 
