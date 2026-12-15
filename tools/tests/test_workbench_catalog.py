@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from build_workbench import build_catalog, parse_frontmatter  # noqa: E402
+from build_workbench import build_catalog, parse_frontmatter, write_review_assets  # noqa: E402
 
 
 class WorkbenchCatalogTests(unittest.TestCase):
@@ -25,6 +25,14 @@ class WorkbenchCatalogTests(unittest.TestCase):
     def test_checked_in_json_matches_source_documents(self):
         committed = json.loads((ROOT / "docs/workbench/engines.json").read_text(encoding="utf-8"))
         self.assertEqual(committed, build_catalog(ROOT))
+
+    def test_review_assets_stay_in_sync_with_canonical_diagnostics(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            bundle, core = write_review_assets(ROOT, Path(directory))
+            self.assertEqual(bundle.read_bytes(), (ROOT / "docs/workbench/review-data.js").read_bytes())
+            self.assertEqual(core.read_bytes(), (ROOT / "docs/workbench/mirror-core.js").read_bytes())
+            self.assertEqual(core.read_bytes(), (ROOT / "tools/mirror-core.js").read_bytes())
 
     def test_parser_handles_block_and_scalar_descriptions(self):
         text = "---\nname: sample-writing\ndescription: |\n  one line\n  second line\nversion: '1'\n---\n# Sample\n"
@@ -44,6 +52,10 @@ class WorkbenchCatalogTests(unittest.TestCase):
         self.assertIn('id="import-profile"', page)
         self.assertIn('id="export-profile"', page)
         self.assertIn('id="generate"', page)
+        self.assertIn('id="draft"', page)
+        self.assertIn('id="review-draft"', page)
+        self.assertIn('src="./review-data.js"', page)
+        self.assertIn('src="./mirror-core.js"', page)
         self.assertIn("fetch('./engines.json'", page)
         self.assertIn("serviceWorker.register('./sw.js')", page)
         self.assertIn('rel="manifest"', page)
@@ -57,6 +69,8 @@ class WorkbenchCatalogTests(unittest.TestCase):
         sw = (ROOT / "docs/workbench/sw.js").read_text(encoding="utf-8")
         manifest = json.loads((ROOT / "docs/workbench/manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertIn("./engines.json", sw)
+        self.assertIn("./review-data.js", sw)
+        self.assertIn("./mirror-core.js", sw)
         self.assertIn("./index.html", sw)
         self.assertIn("request.method !== 'GET'", sw)
         self.assertLess(sw.index("if (!allowed.includes(url.href)) return"), sw.index("event.respondWith"))

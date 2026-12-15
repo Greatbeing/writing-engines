@@ -12,14 +12,14 @@
 <style>
 :root{color-scheme:light;--paper:#f5f2ea;--card:#fffdf8;--ink:#24221f;--muted:#6b665e;--rule:#d8d1c5;--accent:#9c3c2c;--soft:#eee8dc;--green:#32634f;--shadow:0 14px 38px #2720190d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:28px 24px 72px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:0 0 14px}.brand{font-weight:800;letter-spacing:.16em;text-decoration:none}.top nav{display:flex;gap:20px;font-size:13px;color:var(--muted)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--accent)}
-.hero{padding:42px 0 30px;display:grid;grid-template-columns:1fr minmax(220px,.48fr);gap:34px;align-items:end}.eyebrow{color:var(--accent);font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.15;letter-spacing:.08em;margin:10px 0 14px}.hero p{margin:0;color:var(--muted);max-width:62ch}.privacy{background:#e7eee5;border:1px solid #cbd8c9;border-radius:12px;padding:16px 18px;color:#294936;font-size:14px}.privacy strong{display:block;margin-bottom:5px}.flow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:24px;align-items:start}.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:18px 20px 14px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{font-size:18px;margin:0}.count{font:12px ui-monospace,monospace;color:var(--muted)}.searchbox{padding:14px 20px 12px;display:flex;gap:10px}.searchbox input{width:100%;border:1px solid var(--rule);background:white;border-radius:9px;padding:11px 12px;outline-color:var(--accent)}.filters{display:flex;gap:8px;overflow:auto;padding:0 20px 12px}.filter{border:1px solid var(--rule);border-radius:999px;background:transparent;padding:5px 11px;white-space:nowrap;font-size:12px;color:var(--muted)}.filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}.engine-list{padding:0 12px 14px;max-height:660px;overflow:auto}.engine{border:1px solid transparent;border-radius:12px;padding:14px 14px 13px;margin:4px 0;cursor:pointer}.engine:hover{background:#faf7f0;border-color:var(--rule)}.engine[aria-pressed="true"]{background:#f5eee4;border-color:#b96b58;box-shadow:inset 3px 0 var(--accent)}.engine-title{display:flex;justify-content:space-between;align-items:start;gap:12px}.engine h3{font-size:16px;margin:0 0 2px;line-height:1.45}.slug{font:11px ui-monospace,monospace;color:var(--muted)}.badge{border:1px solid var(--rule);border-radius:999px;padding:2px 8px;font-size:11px;white-space:nowrap;color:var(--muted)}.engine-desc{font-size:13px;color:#514c45;margin:9px 0 0;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.no-results{padding:30px 16px;color:var(--muted);text-align:center}.work{padding:20px}.selected{display:flex;align-items:start;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:1px solid var(--rule);margin-bottom:16px}.selected h2{font-size:18px;margin:0 0 2px}.selected p{font-size:12px;color:var(--muted);margin:0}.field{margin:15px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.optional{font-weight:400;color:var(--muted);margin-left:5px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--rule);border-radius:9px;background:white;padding:10px 11px;outline-color:var(--accent)}.field textarea{min-height:92px;resize:vertical}.field textarea.long{min-height:145px}.hint{color:var(--muted);font-size:12px;margin:5px 0 0}.boundary{background:#f7f3ec;border-radius:10px;padding:12px 13px;margin:16px 0}.boundary summary{font-weight:700;font-size:13px;cursor:pointer}.boundary-text{font-size:12px;white-space:pre-wrap;color:#514c45;margin-top:9px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}.btn{border:1px solid var(--ink);border-radius:9px;padding:9px 13px;background:var(--ink);color:white;font-weight:700;font-size:13px}.btn:hover{background:var(--accent);border-color:var(--accent)}.btn.secondary{background:transparent;color:var(--ink)}.btn.secondary:hover{color:white}.output{margin-top:18px}.output label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}.output textarea{min-height:190px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f9f8f4}.status{min-height:24px;color:var(--green);font-size:12px}.warning{font-size:12px;color:#745638;background:#f4eddf;border-radius:9px;padding:10px 12px;margin:12px 0}.foot{border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.hidden{display:none!important}:focus-visible{outline:3px solid #bd7a4b!important;outline-offset:2px}
+.hero{padding:42px 0 30px;display:grid;grid-template-columns:1fr minmax(220px,.48fr);gap:34px;align-items:end}.eyebrow{color:var(--accent);font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.15;letter-spacing:.08em;margin:10px 0 14px}.hero p{margin:0;color:var(--muted);max-width:62ch}.privacy{background:#e7eee5;border:1px solid #cbd8c9;border-radius:12px;padding:16px 18px;color:#294936;font-size:14px}.privacy strong{display:block;margin-bottom:5px}.flow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:24px;align-items:start}.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:18px 20px 14px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{font-size:18px;margin:0}.count{font:12px ui-monospace,monospace;color:var(--muted)}.searchbox{padding:14px 20px 12px;display:flex;gap:10px}.searchbox input{width:100%;border:1px solid var(--rule);background:white;border-radius:9px;padding:11px 12px;outline-color:var(--accent)}.filters{display:flex;gap:8px;overflow:auto;padding:0 20px 12px}.filter{border:1px solid var(--rule);border-radius:999px;background:transparent;padding:5px 11px;white-space:nowrap;font-size:12px;color:var(--muted)}.filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}.engine-list{padding:0 12px 14px;max-height:660px;overflow:auto}.engine{border:1px solid transparent;border-radius:12px;padding:14px 14px 13px;margin:4px 0;cursor:pointer}.engine:hover{background:#faf7f0;border-color:var(--rule)}.engine[aria-pressed="true"]{background:#f5eee4;border-color:#b96b58;box-shadow:inset 3px 0 var(--accent)}.engine-title{display:flex;justify-content:space-between;align-items:start;gap:12px}.engine h3{font-size:16px;margin:0 0 2px;line-height:1.45}.slug{font:11px ui-monospace,monospace;color:var(--muted)}.badge{border:1px solid var(--rule);border-radius:999px;padding:2px 8px;font-size:11px;white-space:nowrap;color:var(--muted)}.engine-desc{font-size:13px;color:#514c45;margin:9px 0 0;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.no-results{padding:30px 16px;color:var(--muted);text-align:center}.work{padding:20px}.selected{display:flex;align-items:start;justify-content:space-between;gap:10px;padding:0 0 14px;border-bottom:1px solid var(--rule);margin-bottom:16px}.selected h2{font-size:18px;margin:0 0 2px}.selected p{font-size:12px;color:var(--muted);margin:0}.field{margin:15px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.optional{font-weight:400;color:var(--muted);margin-left:5px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--rule);border-radius:9px;background:white;padding:10px 11px;outline-color:var(--accent)}.field textarea{min-height:92px;resize:vertical}.field textarea.long{min-height:145px}.hint{color:var(--muted);font-size:12px;margin:5px 0 0}.boundary{background:#f7f3ec;border-radius:10px;padding:12px 13px;margin:16px 0}.boundary summary{font-weight:700;font-size:13px;cursor:pointer}.boundary-text{font-size:12px;white-space:pre-wrap;color:#514c45;margin-top:9px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}.btn{border:1px solid var(--ink);border-radius:9px;padding:9px 13px;background:var(--ink);color:white;font-weight:700;font-size:13px}.btn:hover{background:var(--accent);border-color:var(--accent)}.btn.secondary{background:transparent;color:var(--ink)}.btn.secondary:hover{color:white}.output{margin-top:18px}.output label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}.output textarea{min-height:190px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f9f8f4}.review-box{margin-top:20px}.review-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.review-stat{background:#f7f3ec;border-radius:9px;padding:10px}.review-stat b{display:block;font-size:18px}.review-stat span{font-size:11px;color:var(--muted)}.review-evidence{border-top:1px solid var(--rule);padding:12px 0}.review-evidence h4{margin:0 0 5px;font-size:13px}.review-evidence blockquote{border-left:2px solid var(--accent);padding-left:10px;margin:6px 0;color:#514c45;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.review-evidence p,.review-small{font-size:12px;color:var(--muted);margin:4px 0}.status{min-height:24px;color:var(--green);font-size:12px}.warning{font-size:12px;color:#745638;background:#f4eddf;border-radius:9px;padding:10px 12px;margin:12px 0}.foot{border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.hidden{display:none!important}:focus-visible{outline:3px solid #bd7a4b!important;outline-offset:2px}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.engine-list{max-height:440px}.top nav{gap:12px}}@media(max-width:520px){.wrap{padding:18px 14px 48px}.top{align-items:start}.top nav{flex-wrap:wrap;justify-content:flex-end}.hero{padding-top:30px}.panel-head,.searchbox{padding-left:14px;padding-right:14px}.filters{padding-left:14px;padding-right:14px}.engine-list{padding-left:8px;padding-right:8px}.work{padding:15px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top"><a class="brand" href="../">采风 · CAIFENG</a><nav aria-label="主导航"><a href="../">首页</a><a href="../engines/">引擎库</a><a href="https://github.com/Greatbeing/writing-engines">GitHub</a></nav></header>
-<section class="hero"><div><div class="eyebrow">Local-first writing workflow</div><h1>写作工作台</h1><p>先按任务找引擎，再把目标、受众和素材整理成一份清楚的任务单。不会替你调用模型，也不会把你的输入发到服务器。</p></div><aside class="privacy"><strong>隐私优先 · 可安装 / 离线</strong>首次打开需加载静态站点，之后会缓存工作台页面与公开引擎索引，可离线启动。搜索、筛选和任务单生成都在浏览器完成；输入默认仅留在当前页面内存、不上传。只有你主动点击下载时，才会在设备生成任务单或配置文件。</aside></section>
+<section class="hero"><div><div class="eyebrow">Local-first writing workflow</div><h1>写作工作台</h1><p>先按任务找引擎、整理目标与素材；拿到草稿后，再用同一套本地诊断核心定位表层信号并生成二次修改单。不会替你调用模型，也不会把你的输入发到服务器。</p></div><aside class="privacy"><strong>隐私优先 · 可安装 / 离线</strong>首次打开需加载静态站点，之后会缓存工作台页面与公开引擎索引，可离线启动。搜索、筛选和任务单生成都在浏览器完成；输入默认仅留在当前页面内存、不上传。只有你主动点击下载时，才会在设备生成任务单或配置文件。</aside></section>
 <main class="flow">
 <section class="panel" aria-labelledby="catalog-title"><div class="panel-head"><h2 id="catalog-title">选择写作引擎</h2><span class="count" id="engine-count">正在读取…</span></div><div class="searchbox"><input id="search" type="search" autocomplete="off" placeholder="搜任务、题材或引擎名，例如：请示、人物、段子" aria-label="搜索引擎"></div><div class="filters" id="filters" aria-label="按类别筛选"></div><div class="engine-list" id="engine-list" role="listbox" aria-label="写作引擎"></div></section>
 <section class="panel" aria-labelledby="composer-title"><div class="panel-head"><h2 id="composer-title">整理任务单</h2><span class="count">无需账号 · 不上传</span></div><div class="work"><div class="selected"><div><h2 id="selected-title">先选择一个引擎</h2><p id="selected-slug">任务单会在此生成</p></div><span class="badge" id="selected-category">未选择</span></div>
@@ -39,15 +39,25 @@
 <div class="actions"><button class="btn" id="generate" type="button">生成任务单</button><button class="btn secondary" id="copy" type="button" disabled>复制</button><button class="btn secondary" id="download" type="button" disabled>下载 .md</button></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <div class="output"><label for="output"><span>可复制的任务单</span><span class="count" id="output-size"></span></label><textarea id="output" readonly placeholder="选择引擎并填写任务后，任务单会显示在这里。"></textarea></div>
+<details class="boundary review-box" id="review-box"><summary>草稿复核：定位表层信号，生成二次修改单</summary>
+<p class="hint">把 AI 宿主生成的草稿粘贴到这里。复核复用仓库现有诊断核心，在浏览器本地运行；分数只表示词表/句式表层信号，不判断好坏、事实真伪或是否由 AI 写成。</p>
+<div class="field"><label for="draft">待复核草稿</label><textarea id="draft" class="long" maxlength="30000" placeholder="粘贴草稿（最多 30,000 字符）；不会上传或自动保存。"></textarea></div>
+<div class="actions"><button class="btn" id="review-draft" type="button">本地复核</button><button class="btn secondary" id="copy-review" type="button" disabled>复制二次修改单</button></div>
+<div class="status" id="review-status" role="status" aria-live="polite"></div>
+<div id="review-results" aria-live="polite"></div>
+<div class="output hidden" id="review-note-wrap"><label for="review-notes"><span>建议的二次修改单</span><span class="count">先审阅证据，再决定采不采纳</span></label><textarea id="review-notes" readonly aria-label="建议的二次修改单"></textarea></div>
+</details>
 </div></section></main>
-<footer class="foot"><span>采风 · 公开写作技能的本地任务整理器</span><span>不调用模型 · 不上传输入 · 任务单不是质量保证</span></footer>
+<footer class="foot"><span>采风 · 本地写作任务与草稿复核</span><span>不调用模型 · 不上传输入 · 复核仅为表层启发式</span></footer>
 </div>
+<script src="./review-data.js"></script>
+<script src="./mirror-core.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const list = $('engine-list');
   const filtersBox = $('filters');
-  const state = {catalog: [], selected: null, category: '全部'};
+  const state = {catalog: [], selected: null, category: '全部', review: null};
   let outputName = 'caifeng-task.md';
 
   function node(tag, className, text) {
@@ -109,7 +119,142 @@
     });
   }
 
+  function clearDraftReview(message) {
+    state.review = null;
+    $('review-results').replaceChildren();
+    $('review-notes').value = '';
+    $('review-note-wrap').classList.add('hidden');
+    $('copy-review').disabled = true;
+    $('review-status').textContent = message || '';
+  }
+
+  function reviewDraft() {
+    const item = state.catalog.find((entry) => entry.id === state.selected);
+    const text = $('draft').value;
+    if (!item) {
+      $('review-status').textContent = '先在左侧选择一个引擎。';
+      return;
+    }
+    if (!text.trim()) {
+      $('review-status').textContent = '请粘贴待复核草稿。';
+      $('draft').focus();
+      return;
+    }
+    if (text.length > 30000) {
+      $('review-status').textContent = '草稿超过 30,000 字符上限；为保证浏览器响应，请先缩短或分段复核。';
+      return;
+    }
+    if (!window.MirrorCore || !window.MIRROR_DATA) {
+      $('review-status').textContent = '本地诊断组件未加载；请重新加载页面后重试。';
+      return;
+    }
+
+    const data = window.MIRROR_DATA;
+    const input = {
+      profiles: data.profiles,
+      familyCount: data.familyCount,
+      familyEngines: data.familyEngines,
+      sharedFamilies: data.sharedFamilies,
+      extraEngines: [item.id]
+    };
+    let result;
+    try {
+      result = window.MirrorCore.diagnose(text, input);
+    } catch (_) {
+      $('review-status').textContent = '本地规则无法处理这段文本；正文没有离开浏览器。';
+      return;
+    }
+    if (!result) {
+      $('review-status').textContent = '清理格式后没有可分析的正文。';
+      return;
+    }
+
+    const output = $('review-results');
+    output.replaceChildren();
+    const stats = node('div', 'review-stats');
+    const score = result.scores[item.id];
+    const generic = result.scores.generic;
+    const stat = (label, value) => {
+      const box = node('div', 'review-stat');
+      box.append(node('b', '', value), node('span', '', label));
+      return box;
+    };
+    stats.append(
+      stat('净正文字符', String(result.chars)),
+      stat('平均句长', String(result.avg_len)),
+      stat(`${item.title}表层特征分`, score ? `${score.total} / 100` : '不可用')
+    );
+    output.append(stats);
+
+    const caveat = result.chars < 300
+      ? '文本少于 300 字，结构与技法信号会更稀疏；本结果只能作线索。'
+      : '分数只计词表和句式等表层特征，不判断质量、事实真伪或 AI 来源。';
+    output.append(node('p', 'review-small', caveat));
+    if (score) {
+      output.append(node('p', 'review-small',
+        `通用表层分 ${generic.total}/100；${item.title}表层分 ${score.total}/100（该配置门槛 ${score.pass_below}）。分数低不代表稿件更好。`
+      ));
+    }
+
+    const evidence = window.MirrorCore.lineEvidence(text, result, 6);
+    output.append(node('h3', '', '可定位的规则证据'));
+    if (!evidence.length) {
+      output.append(node('p', 'review-small', '当前规则没有定位到具体行；这不表示稿件没有问题。'));
+    } else {
+      evidence.forEach((entry) => {
+        const card = node('div', 'review-evidence');
+        const location = entry.whole ? '全文统计' : `第 ${entry.line_no} 行`;
+        card.append(node('h4', '', `${location} · ${entry.family} · 强度 ${entry.strength}/3`));
+        card.append(node('blockquote', '', entry.line || entry.snippet));
+        card.append(node('p', '', entry.basis));
+        output.append(card);
+      });
+    }
+
+    output.append(node('h3', '', '规则未检出的可观察族（不等于缺失）'));
+    const unchecked = (result.missing || []).slice(0, 5).map((entry) => entry[3]);
+    output.append(node('p', 'review-small', unchecked.length
+      ? unchecked.join('、')
+      : '没有可列出的项目；规则覆盖范围有限。'));
+
+    const notes = [
+      '# 二次修改任务单（本地启发式复核）',
+      '',
+      `目标引擎：${item.title}（${item.id}）`,
+      `表层特征分：${score ? score.total + '/100' : '不可用'}；通用分：${generic.total}/100。`,
+      '',
+      '请把以下项目当作待核线索，不要为了降分机械改写。先检查每条证据是否真的影响清晰度、真实感或团队规范；有价值的内容与原意应保留。',
+      ...evidence.flatMap((entry) => [
+        '',
+        `- ${entry.whole ? '全文统计' : '第 ' + entry.line_no + ' 行'}｜${entry.family}：${entry.basis}`,
+        entry.line || entry.snippet
+      ]),
+      '',
+      `规则未检出的可观察族（不是缺失结论）：${unchecked.join('、') || '无'}`,
+      '',
+      '请只提出有证据支持的修改；不得新增事实、引语或来源。列出修改前后差异，并保留用户原意。工具没有验证事实，也没有判断稿件是否由 AI 生成。'
+    ].join('\n');
+    state.review = {text: notes, source: text, engine: item.id};
+    $('review-notes').value = notes;
+    $('review-note-wrap').classList.remove('hidden');
+    $('copy-review').disabled = false;
+    $('review-status').textContent = `已在本地复核 ${result.chars} 字；证据仅用于复查，不是质量判决。`;
+  }
+
+  async function copyReview() {
+    if (!state.review) return;
+    try {
+      await navigator.clipboard.writeText(state.review.text);
+      $('review-status').textContent = '二次修改单已复制；发送前请删除不应交给模型的敏感素材。';
+    } catch (_) {
+      $('review-notes').focus();
+      $('review-notes').select();
+      $('review-status').textContent = '自动复制失败；二次修改单已选中，请使用键盘复制。';
+    }
+  }
+
   function selectEngine(id) {
+    clearDraftReview('切换引擎后请重新运行草稿复核。');
     state.selected = id;
     const item = state.catalog.find((entry) => entry.id === id);
     if (!item) return;
@@ -285,6 +430,9 @@
   $('import-profile').addEventListener('click', () => $('profile-file').click());
   $('profile-file').addEventListener('change', importProfile);
   $('export-profile').addEventListener('click', exportProfile);
+  $('review-draft').addEventListener('click', reviewDraft);
+  $('copy-review').addEventListener('click', copyReview);
+  $('draft').addEventListener('input', () => clearDraftReview('草稿已变化；重新运行复核以更新证据。'));
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});

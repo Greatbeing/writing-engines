@@ -6,6 +6,8 @@ const APP_SHELL = [
   './',
   './index.html',
   './engines.json',
+  './review-data.js',
+  './mirror-core.js',
   './manifest.webmanifest'
 ];
 

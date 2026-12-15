@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,9 +106,32 @@ def write_catalog(root: Path = ROOT, output: Path | None = None) -> Path:
     return destination
 
 
+def write_review_assets(root: Path = ROOT, output_dir: Path | None = None) -> tuple[Path, Path]:
+    """Build the browser reviewer from the canonical Python-derived diagnostics."""
+    destination = output_dir or (root / "docs" / "workbench")
+    destination.mkdir(parents=True, exist_ok=True)
+    tools_dir = root / "tools"
+    if str(tools_dir) not in sys.path:
+        sys.path.insert(0, str(tools_dir))
+    import build_mirror  # noqa: E402
+
+    consts, data = build_mirror.build_data()
+    bundle = (
+        "window.MIRROR_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+        + "window.MIRROR_CONST=" + json.dumps(consts, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    )
+    bundle_path = destination / "review-data.js"
+    core_path = destination / "mirror-core.js"
+    bundle_path.write_text(bundle, encoding="utf-8")
+    shutil.copyfile(tools_dir / "mirror-core.js", core_path)
+    return bundle_path, core_path
+
+
 def main() -> None:
     destination = write_catalog()
+    bundle, core = write_review_assets()
     print(f"built {destination.relative_to(ROOT)} ({len(build_catalog())} engines)")
+    print(f"built {bundle.relative_to(ROOT)} and {core.relative_to(ROOT)} (shared review engine)")
 
 
 if __name__ == "__main__":

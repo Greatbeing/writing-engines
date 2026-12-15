@@ -43,8 +43,11 @@ jobs:
       - name: 商业试点指标工具回归
         run: python tools/tests/test_pilot_metrics.py
 
-      - name: 写作工作台目录一致性
+      - name: 写作工作台目录与本地隐私回归
         run: python tools/tests/test_workbench_catalog.py
+
+      - name: 工作台共享诊断核心冒烟
+        run: python tools/tests/test_workbench_review.py
 
       - name: mirror ↔ diagnose 逐字段一致
         run: python tools/test_mirror_parity.py
@@ -55,6 +58,9 @@ jobs:
             echo "未安装 Chrome，跳过页面端到端（脚本自身会在超时/缺浏览器时返回 0）"
           fi
           python tools/test_mirror_page.py
+
+      - name: 写作工作台端到端（无头 Chrome，缺失则自动跳过）
+        run: python tools/test_workbench_page.py
 
       - name: 引号体检
         run: python tools/check_quotes.py
