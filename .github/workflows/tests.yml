@@ -65,12 +65,17 @@ jobs:
       - name: mirror ↔ diagnose 逐字段一致
         run: python tools/test_mirror_parity.py
 
-      - name: mirror 页面端到端（无头 Chrome，缺失则自动跳过）
+      - name: mirror 页面端到端（无头 Chrome）
         run: |
-          if ! command -v google-chrome >/dev/null 2>&1; then
-            echo "未安装 Chrome，跳过页面端到端（脚本自身会在超时/缺浏览器时返回 0）"
-          fi
+          set +e
           python tools/test_mirror_page.py
+          rc=$?
+          set -e
+          if [ "$rc" -eq 2 ]; then
+            echo "::warning::页面端到端被跳过（缺浏览器或 headless 挂起）；渲染断言未执行"
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
 
       - name: 引号体检
         run: python tools/check_quotes.py

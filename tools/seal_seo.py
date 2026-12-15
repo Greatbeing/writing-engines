@@ -73,6 +73,11 @@ def seal_one(p: Path) -> tuple[bool, str]:
 
     if MARK in t:
         new = t.replace(MARK, block, 1)
+    elif not block:
+        # noindex 页没有 SEO 要写（block 为空），也没有占位符 —— 无事可做。
+        # 这里若落到下面的 else 分支，会往 </title> 后插一个空行，且每跑一次多一行
+        # （实测 report.html 行数 2 → 3 → 4），属非幂等。
+        return False, ""
     elif '<link rel="canonical"' in t:
         # 已经补过：整体替换旧块
         new = re.sub(r'<link rel="canonical"[^>]*>(?:<meta property="og:[^>]*>|<meta name="twitter:[^>]*>)*',

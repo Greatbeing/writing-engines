@@ -355,6 +355,18 @@ def main():
     for r in reviews:
         if r.get("file") and not _resolve(r["file"]).exists():
             missing.append(r.get("file"))
+    # 流水线稿也要预检：稿子被删后 pipeline_days() 会静默 continue，
+    # 那一天的批改台页面会无声消失，退出码仍是 0。
+    for _md in PIPE.glob("*/meta.json"):
+        try:
+            _m = json.loads(_md.read_text(encoding="utf-8"))
+        except Exception:                      # noqa: BLE001
+            continue
+        _drafts = sorted(_md.parent.glob("draft-v*.md"))
+        if _drafts and _m.get("status") in ("published", "approved", "reviewed"):
+            _f = _drafts[-1]
+            if not _f.exists():
+                missing.append(str(_f.relative_to(ROOT)))
     if missing:
         print(f"!! {len(missing)} 个日稿源文件缺失，拒绝重建以免覆盖线上内容：")
         for m_ in missing[:5]:
@@ -362,8 +374,8 @@ def main():
         raise SystemExit(1)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("*.html"):
-        old.unlink()
+    # 先写后删：重建期间页面始终存在，中途失败也不会留下空目录。
+    written = set()
 
     items = []
     days = []
@@ -394,6 +406,7 @@ def main():
         while slug in used:
             slug, i = f"{date}-{i}", i + 1
         used.add(slug)
+        written.add(f"{slug}.html")
         (OUT / f"{slug}.html").write_text(
             page(run.get("title", date) + " · 批改台", day_page(date, run, review, proc, gems, lesson)
                  + f"<style>{CSS}</style>", "../",
@@ -414,6 +427,7 @@ def main():
            '这里不只放成品：每一稿为什么被打回、评审挑出哪一句、改完学到什么，都摊开给你看。</p>'
            '<div class="tabs"><a href="gems.html">句库与经验</a><a href="../lecture/">讲义</a></div>'
            + ("".join(items) or '<p class="empty">还没有每日稿。</p>') + "</section>")
+    written.add("index.html")
     (OUT / "index.html").write_text(page("采风 · 批改台", idx + f"<style>{CSS}</style>", "../", desc="批改台：每天一篇引擎稿，机检打回、评审核对，全程留档。"), encoding="utf-8")
 
     gl = "".join(
@@ -433,7 +447,15 @@ def main():
           + (gl or '<p class="empty">还没有够格的句子。</p>')
           + f'<h2 id="lessons" style="font:600 20px var(--serif);margin:44px 0 6px">经验库　<span class="stars">{len(lessons)}</span></h2>'
           + (ll or '<p class="empty">还没有。</p>') + "</section>")
+    written.add("gems.html")
     (OUT / "gems.html").write_text(page("句库与经验 · 采风", gp + f"<style>{CSS}</style>", "../", desc="从每日批改里提炼出的句库与经验。"), encoding="utf-8")
+    # 所有页面都写完后，才删掉不再需要的旧页（例如稿子被撤掉的那天）。
+    # 打印出来，避免"页面无声消失"。
+    stale = [f for f in OUT.glob("*.html") if f.name not in written]
+    for f in stale:
+        f.unlink()
+        print(f"  删 daily/{f.name}（源已不在）")
+
     print(f"built daily: {len(items)} day(s), {len(all_gems)} gem(s), {len(lessons)} lesson(s)")
 
 

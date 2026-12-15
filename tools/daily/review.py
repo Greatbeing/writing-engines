@@ -37,7 +37,7 @@ DAILY = ROOT / "drafts" / "daily"
 STATE = DAILY / "state.json"
 REVDIR = DAILY / "reviews"
 # 只有构建者才重建 docs/：god 端用 PIPE_BUILD=0，产物交给 being 统一生成。
-BUILD_SITE = os.environ.get("PIPE_BUILD", "1") != "0"
+BUILD_SITE = os.environ.get("PIPE_BUILD", "0") == "1"
 
 
 def sh(cmd, timeout=900):

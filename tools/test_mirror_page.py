@@ -66,7 +66,9 @@ def main(argv=None):
     chrome = find_chrome()
     if not chrome:
         print("[skip] 找不到 Chrome")
-        return 0
+        # 2 = 跳过，与 0 = 通过区分开：这条是 CI 唯一的端到端断言，
+        # 原来"跳过"和"通过"同为 0，等于它可以自己宣告通过。
+        return 2
     if not MIRROR.exists():
         raise SystemExit("[error] 先跑 python tools/build_mirror.py")
 
@@ -102,7 +104,7 @@ def main(argv=None):
                 tmp.unlink(missing_ok=True)
                 print("[skip] headless Chrome 挂起，跳过渲染断言；"
                       "规则一致性见 test_mirror_parity.py")
-                return 0
+                return 2
             # 截图是给人看的，失败不致命
             try:
                 shot = Path(tempfile.gettempdir()) / "mirror-result.png"

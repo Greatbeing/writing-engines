@@ -45,9 +45,21 @@ def today():
     return dt.date.today().isoformat()
 
 
+def _abort_broken_rebase():
+    """pull --rebase 冲突会留下 rebase 中间态（detached HEAD / 未合并路径）。
+    不 abort 的话，下一个 job 会看到坏 worktree —— 2026-12-08 就这样停摆过。"""
+    g = ROOT / ".git"
+    if (g / "rebase-merge").exists() or (g / "rebase-apply").exists():
+        sh(["git", "rebase", "--abort"])
+
+
 def push(times=5):
     for i in range(1, times + 1):
-        sh(["git", "pull", "--rebase", "--autostash", "origin", "master"])
+        p = sh(["git", "pull", "--rebase", "--autostash", "origin", "master"])
+        if p.returncode != 0:
+            _abort_broken_rebase()
+            time.sleep(8 * i)
+            continue
         r = sh(["git", "push", "origin", "HEAD:master"])
         if r.returncode == 0:
             return True

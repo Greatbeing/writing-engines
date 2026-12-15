@@ -236,9 +236,21 @@ def git(*args):
     return sh(["git", *args], timeout=300)
 
 
+def _abort_broken_rebase():
+    """pull --rebase 冲突留下的中间态必须清掉，否则下一个 job 看到坏 worktree。"""
+    g = ROOT / ".git"
+    if (g / "rebase-merge").exists() or (g / "rebase-apply").exists():
+        git("rebase", "--abort")
+
+
 def push(times=5):
     for i in range(1, times + 1):
-        git("pull", "--rebase", "--autostash", "origin", "master")
+        p = git("pull", "--rebase", "--autostash", "origin", "master")
+        if p.returncode != 0:
+            print(f"  pull 第 {i} 次失败：{((p.stderr or p.stdout).strip()[-200:])}", file=sys.stderr)
+            _abort_broken_rebase()
+            time.sleep(8 * i)
+            continue
         r = git("push", "origin", "HEAD:master")
         if r.returncode == 0:
             return True

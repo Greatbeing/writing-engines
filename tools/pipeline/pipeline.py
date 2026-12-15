@@ -413,7 +413,10 @@ SKILL.md：
 # 两台都重建 docs/ 再各自 push，必然在 docs/articles/*.html 上 rebase 冲突——
 # 2026-12-08 实测：being 卡在 rebase 中间、detached HEAD，机器直接停摆。
 # 规则：非构建者只写源码（drafts/、engines/*/examples/），不碰 docs/。
-BUILD_SITE = os.environ.get("PIPE_BUILD", "1") != "0"
+# 构建者身份必须显式 opt-in：只有 PIPE_BUILD=1 的机器才写 docs/。
+# 原来默认 True，方向是反的——任何忘记设 PIPE_BUILD=0 的机器都会去写产物，
+# 与另一台撞在 docs/articles/*.html 上（2026-12-08 实测卡死过一次）。
+BUILD_SITE = os.environ.get("PIPE_BUILD", "0") == "1"
 
 # 重建站点必须跑的生成器。seal_seo / build_sitemap 一定要在最后：
 # 它们按 docs/ 实际路径回填 canonical 与 sitemap，跑在生成器之前等于没跑。

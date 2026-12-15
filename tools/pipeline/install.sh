@@ -50,10 +50,10 @@ retire(){
 off(){ systemctl --user disable --now "writing-daily-$1.timer" 2>/dev/null || true; }
 case "$ROLE" in
   # 两台错峰、各自闭环，各跑 2 轮约 2 篇。
-  # 只有 being 生成站点产物（PIPE_BUILD 默认开）；god 设 PIPE_BUILD=0，
+  # 只有 being 生成站点产物；构建者身份必须显式声明 PIPE_BUILD=1（代码默认关）。god 设 PIPE_BUILD=0，
   # 只写 drafts/ 与 engines/*/examples/，避免两边同时改 docs/ 造成 rebase 冲突。
   loop-a)   retire; off write; off review; unit loop "loop --rounds 2 --batch 1" "Environment=PIPE_BUILD=0" "*-*-* 02:00:00" "*-*-* 10:00:00"; unit evolve "evolve" "" "Sun *-*-* 08:00:00" ;;
-  loop-b)   retire; off write; off review; unit loop "loop --rounds 2 --batch 1" "" "*-*-* 06:00:00" "*-*-* 14:00:00" ;;
+  loop-b)   retire; off write; off review; unit loop "loop --rounds 2 --batch 1" "Environment=PIPE_BUILD=1" "*-*-* 06:00:00" "*-*-* 14:00:00" ;;
   scout)    unit scout "scout" "" "*-*-* 00:00:00" ;;
   # 兼容旧角色名
   writer)   off write; unit step "step" "" "*-*-* 01:00:00" "*-*-* 05:00:00" "*-*-* 09:00:00" ;;
