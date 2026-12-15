@@ -16,14 +16,14 @@ OUT = ROOT / "docs" / "compare"
 VERSIONS = [  # 文件名, 标签, 副标, 是否引擎
     ("baseline.md",    "裸模型",   "不加载任何引擎", False),
     ("sanlian.md", "城市之风", "三联体 · sanlian-writing", True),
-    ("zhexuan.md",    "庙堂之风", "官方体 · zhexuan-writing", True),
-    ("feature.md",     "人间之风", "特稿 · feature-writing", True),
+    ("zhexuan.md",    "庙堂之风", "浙宣体 · zhexuan-writing", True),
+    ("feature.md",     "人间之风", "特稿体 · feature-writing", True),
     ("luxun.md",       "议论之风", "鲁迅体 · luxun-writing", True),
     ("acheng.md",      "白描之风", "阿城体 · acheng-writing", True),
     ("wangzengqi.md",  "散文之风", "汪曾祺体 · wangzengqi-writing", True),
     ("yuhua.md",       "叙事之风", "余华体 · yuhua-writing", True),
     ("versailles.md",  "凡尔赛之风", "凡尔赛体 · versailles-writing", True),
-    ("standup.md",     "实用之风", "脱口秀 · standup-writing", True),
+    ("standup.md",     "实用之风", "脱口秀体 · standup-writing", True),
 ]
 
 CSS = """

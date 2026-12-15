@@ -82,7 +82,7 @@ EN_CSS = """
 """
 EN_ENGINES = [
     ("sanlian-writing", "Lived-in city observation (Sanlian Life Lab style)", "Ready"),
-    ("zhexuan-writing", "Official commentary (Zhejiang Propaganda style)", "Ready"),
+    ("zhexuan-writing", "Zhejiang Propaganda commentary (浙宣体)", "Ready"),
     ("feature-writing", "Profile features (<i>Renwu</i> magazine style)", "Ready"),
     ("gongwen-writing", "Government official documents (GB/T 9704-2012)", "Ready"),
     ("sushi-writing", "Su Shi-style vernacular essays (苏轼体)", "Trial"),
@@ -93,7 +93,7 @@ EN_ENGINES = [
     ("yuhua-writing", "Yu Hua-style detached narration (余华体)", "Trial"),
     ("standup-writing", "Chinese stand-up comedy scripts (脱口秀稿)", "Trial"),
     ("versailles-writing", "&ldquo;Versailles&rdquo; humblebrag (凡尔赛体)", "Trial"),
-    ("guanfang-writing", "<i>People&rsquo;s Daily</i> commentary (人民日报评论体)", "Trial"),
+    ("guanfang-writing", "<i>People&rsquo;s Daily</i> commentary (官方体)", "Trial"),
     ("wangzengqi-writing", "Wang Zengqi-style prose (汪曾祺体)", "Trial"),
     ("jinyong-writing", "Jin Yong-style wuxia narrative (金庸体)", "Trial"),
     ("acheng-writing", "Ah Cheng-style plain-sketch narrative (阿城体)", "Trial"),

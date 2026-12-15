@@ -37,7 +37,7 @@ HERE = Path(__file__).resolve().parent
 ENGINES = ["baseline", "sanlian-writing", "zhexuan-writing", "feature-writing"]
 LABELS = ["A", "B", "C", "D"]
 SHORT = {"baseline": "baseline", "sanlian-writing": "三联体",
-         "zhexuan-writing": "官方体", "feature-writing": "特稿"}
+         "zhexuan-writing": "浙宣体", "feature-writing": "特稿"}
 BORDA = {0: 4, 1: 3, 2: 2, 3: 1}   # 第 1 名 4 分，第 4 名 1 分
 
 

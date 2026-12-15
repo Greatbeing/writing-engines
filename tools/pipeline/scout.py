@@ -36,7 +36,7 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.3
 
 SOURCES = {
     # 浙江在线“浙江宣传”栏目全文转载公众号文章，云机可直连
-    "浙江宣传": {"engine": "guanfang-writing", "list": "https://zjnews.zjol.com.cn/zjxc/",
+    "浙江宣传": {"engine": "zhexuan-writing", "list": "https://zjnews.zjol.com.cn/zjxc/",
                 "pattern": r'href="([^"]*zjxc/20\d{4}/t\d+_\d+\.shtml)"'},
     "人民日报评论": {"engine": "guanfang-writing",
                  "list": "http://opinion.people.com.cn/GB/223228/index.html",
