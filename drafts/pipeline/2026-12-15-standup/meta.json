@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-15-standup",
+  "engine": "standup-writing",
+  "topic": "教爸妈用智能手机：同一个视频开关教八遍，第二天照样点错",
+  "angle": "从同一个视频通话开关教了八遍、我妈第二天依然点开拍抖音切入，写数字时代的亲子倒置：当年他们教我们拿勺子，现在我们教他们拿手机，而两代人用的是同一套“点最红的那个”逻辑",
+  "status": "published",
+  "version": 2,
+  "created": "2026-12-15T18:15:14",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 3/5 → reviewed",
+    "v2 修改 checker=0.0",
+    "v2 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-15T18:33:48",
+  "checker": 0.0,
+  "title": "教我妈用手机的第八天",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "画得跟靶场似的。",
+      "least_like": "红色在她的人生算法里，从“禁止”一路升级成“确认”。",
+      "fix_from": "这就是数字时代的亲子倒置。",
+      "fix_to": "现在，掉个儿了。",
+      "stars": 3,
+      "note": "观察细腻，但议论和抒情压过了段子，standup的骨头被散文肉裹住了。",
+      "lesson": "删掉“这就是”“说到底”，让人物自己把道理演出来。",
+      "gem": "绿的不旺财。",
+      "gem_why": "用民间信仰推翻教学指令，四字完成预期落空。"
+    },
+    {
+      "version": 2,
+      "readability": 5,
+      "most_like": "我说，是命。",
+      "least_like": "我特别欣慰，觉得八遍没白教。",
+      "fix_from": "我特别欣慰，觉得八遍没白教。",
+      "fix_to": "八遍没白教。",
+      "stars": 4,
+      "note": "结构、口吻、道具回扣都稳，个别说明句可再收紧。",
+      "lesson": "让关键道具前后出现两次，第二次换语境。",
+      "gem": "配文：我家儿子。",
+      "gem_why": "不解释，只把母子关系压成四个字。"
+    }
+  ],
+  "published": "engines/standup-writing/examples/2026-12-15-教我妈用手机的第八天.md"
+}
