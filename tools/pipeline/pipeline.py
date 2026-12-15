@@ -448,14 +448,20 @@ def rebuild_site():
 
 
 def commit(msg):
+    """提交本轮的产出。
+
+    显式路径，不 `git add -A`：全仓 stage 会把别人尚未提交的改动卷进流水线提交
+    （2026-12-15 实测：maintain 的 audit 就这样把一份评审修复卷进了「每日体检」）。
+    commit 失败也不再 push——原来无条件 push，冲突或钩子拒绝时会推空提交或别人的状态。
+    """
     rebuild_site()
-    W.git("add", "-A", "drafts/pipeline")
-    if BUILD_SITE:
-        W.git("add", "-A")
-    else:
-        for _p in ("drafts", "engines"):     # 只提交源码与稿件，绝不碰 docs/
-            W.git("add", "-A", _p)
-    W.git("commit", "-m", msg)
+    paths = ("docs", "drafts", "engines") if BUILD_SITE else ("drafts", "engines")
+    for _p in paths:
+        W.git("add", "-A", _p)
+    c = W.git("commit", "-m", msg)
+    if c.returncode != 0 and "nothing to commit" not in (c.stdout + c.stderr):
+        print(f"[提交] commit 失败，未推送：{((c.stderr or c.stdout or '')[-300:])}", file=sys.stderr)
+        return
     W.push()
 
 
