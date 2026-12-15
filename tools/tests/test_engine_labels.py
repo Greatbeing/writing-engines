@@ -5,22 +5,34 @@
 历史事故：zhexuan-writing（浙江宣传体）被写成「哲选体」；
 versailles-writing / acheng-writing 漏了条目，批改台直接显示英文 id。
 这些错误都不会让任何测试失败，只会安静地上线，所以需要这一条。
+
+用 ast 静态读取 ENGINE_CN，不 import build_daily——那个模块依赖 markdown，
+而 CI 刻意保持零第三方依赖。
 """
+import ast
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-import build_daily as bd  # noqa: E402
-
+SRC = ROOT / "tools" / "build_daily.py"
 RE_LATIN = re.compile(r"[A-Za-z]")
+
+
+def load_engine_cn():
+    tree = ast.parse(SRC.read_text(encoding="utf-8"), filename=str(SRC))
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id == "ENGINE_CN":
+                    return ast.literal_eval(node.value)
+    raise SystemExit("✗ 在 tools/build_daily.py 里找不到 ENGINE_CN")
 
 
 def main():
     engines = sorted(p.name for p in (ROOT / "engines").iterdir()
                      if p.is_dir() and p.name.endswith("-writing"))
-    cn = dict(bd.ENGINE_CN)
+    cn = load_engine_cn()
     bad = []
     for e in engines:
         if e not in cn:
