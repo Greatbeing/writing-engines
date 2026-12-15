@@ -40,6 +40,9 @@ jobs:
       - name: checker 回归
         run: python tools/tests/test_checker.py
 
+      - name: 商业试点指标工具回归
+        run: python tools/tests/test_pilot_metrics.py
+
       - name: mirror ↔ diagnose 逐字段一致
         run: python tools/test_mirror_parity.py
 

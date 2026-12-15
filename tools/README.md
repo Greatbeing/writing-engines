@@ -3,7 +3,7 @@
 > 评测器是“教人写作”产品的核心反馈环——写完不是结束，打过分才是开始。
 > 但打分必须可信，否则它只是一个更快的偏见。
 
-## 三个工具
+## 工具总览
 
 | 工具 | 干什么 | 状态 |
 |---|---|---|
@@ -16,7 +16,20 @@
 | `build_compare.py` | 把 `demo/<题号>/` 的四版生成为同题对照页 | — |
 | `run_prompts.py` | 按各引擎 `test-prompts.json` 的断言核对 `examples/` 产出（`--all`） | v0.1 |
 | `diagnose.py` | 诊断一篇稿子：命中的原子族估计 + 最缺的三族 + 练习链接 | v0.1 |
+| `pilot_metrics.py` | 汇总写作工作流付费试点的配对结果；只读脱敏指标，不收正文 | 新增 |
 | `tests/test_checker.py` | checker 的回归测试 | v0.2 |
+| `tests/test_pilot_metrics.py` | 试点指标、数据校验与小样本提示回归 | 新增 |
+
+## 商业试点指标：pilot_metrics.py
+
+用于验证一项写作工作流是否给目标团队带来可测结果，而不是用仓库指标或模型评分替代客户价值。输入仅包含匿名配对 ID、耗时、客户是否采纳、返工轮次、事实错误数和目标读者评分；工具拒绝自由文本列，不上传数据。
+
+```bash
+python3 tools/pilot_metrics.py tools/pilot/template.csv
+python3 tools/tests/test_pilot_metrics.py
+```
+
+试点设计、字段定义和推断限制见 [`pilot/README.md`](pilot/README.md)。输出中的 bootstrap 区间是描述性结果，不是因果证明；真实试点 CSV 与报告不要提交到仓库。
 
 ## ai-flavor-checker.py v0.2
 
