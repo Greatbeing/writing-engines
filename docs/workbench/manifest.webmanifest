@@ -1,0 +1,19 @@
+{
+  "name": "采风写作工作台",
+  "short_name": "采风工作台",
+  "description": "本地优先的写作引擎选择与任务整理工具",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ea",
+  "theme_color": "#f5f2ea",
+  "icons": [
+    {
+      "src": "../favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

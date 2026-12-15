@@ -39,12 +39,30 @@ class WorkbenchCatalogTests(unittest.TestCase):
         self.assertIn('id="search"', page)
         self.assertIn('id="task"', page)
         self.assertIn('id="facts"', page)
+        self.assertIn('id="brand-voice"', page)
+        self.assertIn('id="profile-file"', page)
+        self.assertIn('id="import-profile"', page)
+        self.assertIn('id="export-profile"', page)
         self.assertIn('id="generate"', page)
         self.assertIn("fetch('./engines.json'", page)
+        self.assertIn("serviceWorker.register('./sw.js')", page)
+        self.assertIn('rel="manifest"', page)
+        self.assertEqual(page.count("fetch("), 1)
         self.assertNotIn("innerHTML", page)
         self.assertNotIn("localStorage", page)
         self.assertNotIn("XMLHttpRequest", page)
         self.assertNotIn("sendBeacon", page)
+
+    def test_offline_cache_is_limited_to_public_app_shell(self):
+        sw = (ROOT / "docs/workbench/sw.js").read_text(encoding="utf-8")
+        manifest = json.loads((ROOT / "docs/workbench/manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertIn("./engines.json", sw)
+        self.assertIn("./index.html", sw)
+        self.assertIn("request.method !== 'GET'", sw)
+        self.assertLess(sw.index("if (!allowed.includes(url.href)) return"), sw.index("event.respondWith"))
+        self.assertLess(sw.index("event.respondWith"), sw.index("cache.put(request"))
+        self.assertEqual(manifest["scope"], "./")
+        self.assertEqual(manifest["start_url"], "./")
 
     def test_parser_rejects_missing_or_unterminated_frontmatter(self):
         with self.assertRaisesRegex(ValueError, "missing YAML frontmatter"):

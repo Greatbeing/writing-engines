@@ -24,14 +24,14 @@
 
 ## 写作工作台
 
-浏览器端入口在 [`docs/workbench/`](../docs/workbench/)：可搜索筛选 17 个引擎、查看能力边界，并把任务、受众、长度、素材与限制整理成可复制/下载的 Markdown 任务单。静态目录由源文件生成：
+浏览器端入口在 [`docs/workbench/`](../docs/workbench/)：可搜索筛选 17 个引擎、查看能力边界，把任务、受众、长度、素材与限制整理成可复制/下载的 Markdown 任务单；还可导入/导出团队自有的品牌口吻 JSON 配置（version 1）。静态目录由源文件生成：
 
 ```bash
 python3 tools/build_workbench.py
 python3 tools/tests/test_workbench_catalog.py
 ```
 
-网页在浏览器本地运行，不调用模型、不上传输入、不保存草稿。用户仍需在 AI 宿主安装对应 skill；任务单不会替代完整 `SKILL.md` 或其 references。
+网页首次在线加载后可安装为 PWA，离线缓存仅包含公开页面与引擎目录，不缓存用户输入。它不调用模型、不上传输入、不保存草稿。用户仍需在 AI 宿主安装对应 skill；任务单不会替代完整 `SKILL.md` 或其 references。
 
 ## 商业试点指标：pilot_metrics.py
 

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f2ea">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="离线优先的采风写作工作台：查找写作引擎，整理素材，生成可复制的任务单。">
 <link rel="canonical" href="https://greatbeing.github.io/writing-engines/workbench/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="采风"><meta property="og:title" content="写作工作台 · 采风"><meta property="og:description" content="查找写作引擎，查看能力边界，并在本地生成写作任务单。"><meta property="og:url" content="https://greatbeing.github.io/writing-engines/workbench/">
@@ -18,7 +19,7 @@
 <body>
 <div class="wrap">
 <header class="top"><a class="brand" href="../">采风 · CAIFENG</a><nav aria-label="主导航"><a href="../">首页</a><a href="../engines/">引擎库</a><a href="https://github.com/Greatbeing/writing-engines">GitHub</a></nav></header>
-<section class="hero"><div><div class="eyebrow">Local-first writing workflow</div><h1>写作工作台</h1><p>先按任务找引擎，再把目标、受众和素材整理成一份清楚的任务单。不会替你调用模型，也不会把你的输入发到服务器。</p></div><aside class="privacy"><strong>隐私优先 · 本地处理</strong>搜索、筛选和任务单生成都在浏览器完成。页面仅加载随站点发布的引擎目录索引；输入内容不会写入文件或上传。</aside></section>
+<section class="hero"><div><div class="eyebrow">Local-first writing workflow</div><h1>写作工作台</h1><p>先按任务找引擎，再把目标、受众和素材整理成一份清楚的任务单。不会替你调用模型，也不会把你的输入发到服务器。</p></div><aside class="privacy"><strong>隐私优先 · 可安装 / 离线</strong>首次打开需加载静态站点，之后会缓存工作台页面与公开引擎索引，可离线启动。搜索、筛选和任务单生成都在浏览器完成；输入默认仅留在当前页面内存、不上传。只有你主动点击下载时，才会在设备生成任务单或配置文件。</aside></section>
 <main class="flow">
 <section class="panel" aria-labelledby="catalog-title"><div class="panel-head"><h2 id="catalog-title">选择写作引擎</h2><span class="count" id="engine-count">正在读取…</span></div><div class="searchbox"><input id="search" type="search" autocomplete="off" placeholder="搜任务、题材或引擎名，例如：请示、人物、段子" aria-label="搜索引擎"></div><div class="filters" id="filters" aria-label="按类别筛选"></div><div class="engine-list" id="engine-list" role="listbox" aria-label="写作引擎"></div></section>
 <section class="panel" aria-labelledby="composer-title"><div class="panel-head"><h2 id="composer-title">整理任务单</h2><span class="count">无需账号 · 不上传</span></div><div class="work"><div class="selected"><div><h2 id="selected-title">先选择一个引擎</h2><p id="selected-slug">任务单会在此生成</p></div><span class="badge" id="selected-category">未选择</span></div>
@@ -27,6 +28,12 @@
 <div class="field"><label for="length">长度或交付格式 <span class="optional">可选</span></label><input id="length" placeholder="例如：约 1200 字；先给结构，再给完整稿"></div>
 <div class="field"><label for="facts">你提供的事实与素材 <span class="optional">可选</span></label><textarea id="facts" class="long" placeholder="粘贴事实、数据、原话或素材摘要。没有提供的事实不要让模型补编；敏感内容请勿粘贴到不可信设备或服务。"></textarea><p class="hint">任务单只留在当前页面内存；刷新或关闭页面会清空。</p></div>
 <div class="field"><label for="constraints">额外边界 <span class="optional">可选</span></label><textarea id="constraints" placeholder="例如：保留原观点；不出现真实姓名；引用必须逐字核对。"></textarea></div>
+<details class="boundary profile-box" id="profile-box"><summary>可选：团队 / 品牌口吻规则（本地配置）</summary><p class="hint">导入、填写和导出都在当前浏览器完成。不要把客户机密或个人信息写进共享配置。</p>
+<div class="field"><label for="brand-name">团队或品牌名称 <span class="optional">可选</span></label><input id="brand-name" maxlength="120" placeholder="例如：北岸城市观察"></div>
+<div class="field"><label for="brand-voice">口吻与原则 <span class="optional">可选</span></label><textarea id="brand-voice" maxlength="2000" placeholder="例如：克制、有现场感；优先用事实和具体动作；不写夸张承诺。"></textarea></div>
+<div class="field"><label for="brand-terms">术语偏好 <span class="optional">可选 · 每行一条</span></label><textarea id="brand-terms" maxlength="2000" placeholder="例如：用户 → 读者\n产品 → 服务"></textarea></div>
+<div class="field"><label for="brand-avoid">避免用语 / 必须遵守 <span class="optional">可选 · 每行一条</span></label><textarea id="brand-avoid" maxlength="2000" placeholder="例如：不使用绝对化效果承诺\n涉及数据时必须有来源"></textarea></div>
+<div class="actions"><input id="profile-file" class="hidden" type="file" accept="application/json,.json"><button class="btn secondary" id="import-profile" type="button">导入 JSON 配置</button><button class="btn secondary" id="export-profile" type="button">导出 JSON 配置</button></div><p class="hint">配置仅存在当前页面内存，刷新会清空；导出文件由你自行保存与分享。</p></details>
 <details class="boundary" id="boundary-box"><summary>引擎能力边界（帮助确认是否选对）</summary><div class="boundary-text" id="boundary-text"></div></details>
 <div class="warning">使用前请在你的 AI 宿主中安装所选引擎，以便它读取完整 SKILL.md 与 references。任务单只包含引擎简介和边界，不会复制完整技能正文，也不保证宿主一定触发该技能。</div>
 <div class="actions"><button class="btn" id="generate" type="button">生成任务单</button><button class="btn secondary" id="copy" type="button" disabled>复制</button><button class="btn secondary" id="download" type="button" disabled>下载 .md</button></div>
@@ -118,6 +125,69 @@
 
   function clean(value) { return value.trim(); }
 
+  function readProfile() {
+    return {
+      name: clean($('brand-name').value),
+      voice: clean($('brand-voice').value),
+      preferredTerms: clean($('brand-terms').value),
+      avoidRules: clean($('brand-avoid').value)
+    };
+  }
+
+  function profileText(profile) {
+    return [
+      profile.name && `- 团队 / 品牌：${profile.name}`,
+      profile.voice && `- 口吻与原则：\n${profile.voice}`,
+      profile.preferredTerms && `- 术语偏好（每行一条）：\n${profile.preferredTerms}`,
+      profile.avoidRules && `- 避免用语 / 必须遵守（每行一条）：\n${profile.avoidRules}`
+    ].filter(Boolean).join('\n');
+  }
+
+  async function importProfile() {
+    const file = $('profile-file').files[0];
+    if (!file) return;
+    if (file.size > 16384) {
+      $('status').textContent = '配置文件过大；请使用不超过 16 KB 的纯文本 JSON。';
+      $('profile-file').value = '';
+      return;
+    }
+    try {
+      const data = JSON.parse(await file.text());
+      if (!data || Array.isArray(data) || data.version !== 1) throw new Error('版本不支持；需要 version: 1');
+      const keys = {
+        name: 'brand-name', voice: 'brand-voice',
+        preferredTerms: 'brand-terms', avoidRules: 'brand-avoid'
+      };
+      const normalized = {};
+      for (const [key, id] of Object.entries(keys)) {
+        const value = data[key] === undefined ? '' : data[key];
+        if (typeof value !== 'string' || value.length > (key === 'name' ? 120 : 2000)) {
+          throw new Error(`字段 ${key} 格式错误或超过长度限制`);
+        }
+        normalized[id] = value;
+      }
+      for (const [id, value] of Object.entries(normalized)) $(id).value = value;
+      $('status').textContent = '品牌口吻配置已载入当前页面内存；刷新后会清空。';
+    } catch (error) {
+      $('status').textContent = `无法载入配置：${error.message}`;
+    } finally {
+      $('profile-file').value = '';
+    }
+  }
+
+  function exportProfile() {
+    const profile = readProfile();
+    const data = {version: 1, ...profile};
+    const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], {type: 'application/json;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'caifeng-brand-profile.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $('status').textContent = '配置已导出。配置文件可能含内部写作规范，请按团队规则保管。';
+  }
+
   function makeTask() {
     const item = state.catalog.find((entry) => entry.id === state.selected);
     const request = clean($('task').value);
@@ -134,6 +204,7 @@
     const length = clean($('length').value) || '未指定；按任务需要控制，不要为了凑字数注水';
     const facts = clean($('facts').value) || '用户未提供事实素材。不要把推测写成事实；如任务依赖真实细节，先向用户询问或标记待核。';
     const constraints = clean($('constraints').value) || '遵守所选技能的能力边界、红线和工作流；不确定时先澄清。';
+    const profile = profileText(readProfile()) || '未提供；只按所选技能与本次任务要求执行。';
     const text = [
       '# 采风写作任务单',
       '',
@@ -161,6 +232,9 @@
       '',
       '## 额外要求',
       constraints,
+      '',
+      '## 团队 / 品牌口吻配置',
+      profile,
       '',
       '## 交付前自检',
       '- 先确认任务与所选技能适配；不适配时说明原因并建议更合适的技能。',
@@ -208,6 +282,13 @@
   $('generate').addEventListener('click', makeTask);
   $('copy').addEventListener('click', copyOutput);
   $('download').addEventListener('click', downloadOutput);
+  $('import-profile').addEventListener('click', () => $('profile-file').click());
+  $('profile-file').addEventListener('change', importProfile);
+  $('export-profile').addEventListener('click', exportProfile);
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 
   fetch('./engines.json', {cache: 'no-store'})
     .then((response) => {
