@@ -112,6 +112,8 @@ cp -r writing-engines/engines/*-writing  你的-skills-目录/
 
 - **[`learn/`](learn/README.md)**——教学层：认原子、看组合、找自己，12 道识别题 + 8 道仿写 + 诊断工具
 - **[`eval/`](eval/README.md)**——盲评流程：10 题 × 4 版 × 2 位评分者，判据事先定死
+- **[`REVIEW.md`](REVIEW.md)**——仓库客观评审、证据缺口与 100× 提升路线
+- **[`BUSINESS.md`](BUSINESS.md)**——商业化价值评估、风险、收费路径与 1000× 增长验证方案
 - **[`cangjie/`](cangjie/SKILL.md)**——给不写代码的人：贴三篇文章，拆出作者真正在做的动作
 - **[`tools/`](tools/README.md)**——AI 味检查、合规检查、断言核对、站点构建
 - **[`CONTRIBUTING.md`](CONTRIBUTING.md)**——想贡献新引擎，先看四条准入门槛

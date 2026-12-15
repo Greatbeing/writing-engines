@@ -250,13 +250,10 @@ Details in [`tools/README.md`](tools/README.md).
 → win rate / distinguishability / inter-rater agreement
 ```
 
-The procedure, prompts, shared material pack, leak blocking, aggregation scripts and criteria are all written.
-**The first round hasn't run yet**; [`eval/RESULTS.md`](eval/RESULTS.md) is all `TBD` —
-so there is no number yet for "how much better is it with an engine than without".
+The procedure, prompts, shared material pack, leak blocking, aggregation scripts and criteria are in place.
+[`eval/RESULTS.md`](eval/RESULTS.md) records a pilot: in 10 tasks, the lived-in and feature engines beat the bare-model baseline in this model-written/model-rated setup; the official engine showed no clear advantage. This is **model-only, small-sample evidence**, not evidence of human preference or learning outcomes. The two ratings per task are clustered by task, so the reported intervals should not be read as 20 fully independent tasks.
 
-To be clear about scope: the first round ranks only 3 mature engines (lived-in / official / feature);
-the other 14 engines **have never been evaluated**. So current evaluation evidence covers 3/17 engines,
-and all 182 atoms in the library (18 families, plus 63 unique) were written to a checkable spec, not selected by win rate.
+Scope matters: the blind comparison covers only 3 of 17 engines; the other 14 have no equivalent controlled comparison. The library's atoms are specified and linted, not selected by demonstrated win rate. See [`REVIEW.md`](REVIEW.md) for the evidence caveats and a measurement-first improvement plan.
 
 The criteria were fixed in advance, including a self-falsification condition:
 
