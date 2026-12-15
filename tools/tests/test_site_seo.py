@@ -67,5 +67,13 @@ def main():
     return 0
 
 
+# 中文 Windows 控制台是 GBK，直接打印 ✓/✗ 会 UnicodeEncodeError（测试其实是通过的）。
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:                          # noqa: BLE001
+    pass
+
+
 if __name__ == "__main__":
     sys.exit(main())

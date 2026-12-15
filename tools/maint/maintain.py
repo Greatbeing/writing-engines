@@ -103,22 +103,39 @@ def check_quotes():
 
 
 def check_links():
-    """docs/ 下所有本地链接是否都能落到文件。"""
+    """docs/ 下所有本地链接与资源是否都能落到文件。
+
+    扫 href 与 src，目录按 index.html 解析。原来只认 href="*.html"，
+    漏掉图片/样式/脚本和目录型链接，读不了的文件还会静默 continue。
+    """
+    from urllib.parse import unquote, urlsplit
+
     bad = []
     base = ROOT / "docs"
-    for p in list(base.glob("**/*.html")):
+    for p in sorted(base.glob("**/*.html")):
         try:
             t = p.read_text(encoding="utf-8")
-        except OSError:
+        except OSError as exc:
+            bad.append(f"{p.relative_to(base)} → 读取失败 {exc}")
             continue
         # 只扫渲染出来的 HTML：<script> 里的 JS 模板串（href="../atoms/'+id+'.html"）
         # 不是真链接，扫进去就是假阳性
         vis = re.sub(r"(?s)<script.*?</script>|<style.*?</style>|<!--.*?-->", "", t)
-        for href in re.findall(r'href="([^"#?]+\.html)"', vis):
-            if href.startswith(("http", "//")):
+        for raw in re.findall(r'(?:href|src)="([^"]+)"', vis):
+            if not raw or raw.startswith(("#", "mailto:", "data:", "javascript:", "tel:")):
                 continue
-            if not (p.parent / href).exists():
-                bad.append(f"{p.relative_to(base)} → {href}")
+            sp = urlsplit(raw)
+            if sp.scheme or raw.startswith("//"):
+                continue
+            path = unquote(sp.path)
+            if not path:
+                continue                      # 纯锚点
+            target = (p.parent / path).resolve()
+            if target.is_dir():
+                if not (target / "index.html").exists():
+                    bad.append(f"{p.relative_to(base)} → {raw}（目录缺 index.html）")
+            elif not target.exists():
+                bad.append(f"{p.relative_to(base)} → {raw}")
     return not bad, f"断裂 {len(bad)} 处" + ("；" + "；".join(bad[:3]) if bad else "")
 
 
