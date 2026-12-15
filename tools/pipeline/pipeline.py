@@ -320,11 +320,9 @@ def do_publish(d, meta):
     title = _title_of(text, meta.get("topic", ""))
     dst = ROOT / "engines" / meta["engine"] / "examples" / f"{W.slug(title, meta['id'][:10])}.md"
     dst.write_text(text, encoding="utf-8")
-    if BUILD_SITE:
-        r = W.sh([sys.executable, "tools/build_articles.py"], timeout=600)
-        if r.returncode != 0:
-            print("[发布] 站点构建失败，暂缓：" + (r.stderr or "")[-300:], file=sys.stderr)
-            return
+    if BUILD_SITE and not _run_site_gens():
+        print("[发布] 站点构建失败，暂缓", file=sys.stderr)
+        return
     meta.update(status="published", published=dst.relative_to(ROOT).as_posix(), title=title)
     meta["history"].append("发布")
     save(d, meta)
@@ -417,18 +415,36 @@ SKILL.md：
 # 规则：非构建者只写源码（drafts/、engines/*/examples/），不碰 docs/。
 BUILD_SITE = os.environ.get("PIPE_BUILD", "1") != "0"
 
+# 重建站点必须跑的生成器。seal_seo / build_sitemap 一定要在最后：
+# 它们按 docs/ 实际路径回填 canonical 与 sitemap，跑在生成器之前等于没跑。
+# 2026-12-15 实测：漏掉这两步时，每轮闭环会抹掉全站 175 个页面的 SEO 块，
+# 要等次日 maint-build 才补回来。
+SITE_GENS = ("tools/build_articles.py", "tools/build_daily.py", "tools/build_site.py",
+             "tools/seal_seo.py", "tools/build_sitemap.py")
+
+
+def _run_site_gens(timeout=600):
+    """跑一遍站点生成器；单个失败不中断，返回是否全部成功。"""
+    import subprocess
+    ok = True
+    for gen in SITE_GENS:
+        try:
+            r = subprocess.run([sys.executable, str(ROOT / gen)], cwd=str(ROOT),
+                               capture_output=True, timeout=timeout)
+            if r.returncode != 0:
+                ok = False
+                print(f"[站点] {gen} 失败：{(r.stderr or '')[-200:]}", file=sys.stderr)
+        except Exception as exc:                    # noqa: BLE001
+            ok = False
+            print(f"[站点] {gen} 出错：{type(exc).__name__}: {exc}", file=sys.stderr)
+    return ok
+
 
 def rebuild_site():
     """把这一轮的产出立刻反映到站点（批改台 + 首页计数）。失败不阻塞流水线。"""
     if not BUILD_SITE:
         return                      # 非构建者：产物交给构建者统一生成
-    import subprocess
-    for gen in ("tools/build_daily.py", "tools/build_site.py"):
-        try:
-            subprocess.run([sys.executable, str(ROOT / gen)], cwd=str(ROOT),
-                           capture_output=True, timeout=300)
-        except Exception:
-            pass
+    _run_site_gens()                # 失败不阻塞流水线，由下一轮或 maint-build 补
 
 
 def commit(msg):

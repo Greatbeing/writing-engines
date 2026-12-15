@@ -37,6 +37,9 @@ jobs:
       - name: 引擎契约 lint（E1–E11 + A1–A3）
         run: python tools/lint_skill.py --all
 
+      - name: 站点 SEO 完整（无占位符残留、canonical 齐全）
+        run: python tools/tests/test_site_seo.py
+
       - name: 引擎中文显示名齐全
         run: python tools/tests/test_engine_labels.py
 
