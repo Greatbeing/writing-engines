@@ -5,7 +5,9 @@
 三条不变量：
   1. ENGINE_CN 与 engines/*-writing 一一对应，中文名非空、不含拉丁字母；
   2. 同一个中文名不能同时指向两个引擎（跨页面串台）；
-  3. 每个引擎在批改台（ENGINE_CN）与文章页（build_articles.ENGINES）都用同一个基名。
+  3. 每个引擎在批改台（ENGINE_CN）与文章页（build_articles.ENGINES）都用同一个基名；
+  4. 引擎页模板 tools/templates/engines.html 的卡片名也一致
+     （该页每次重建都从模板生成，改产物会被覆盖——这条专门防这个）。
 
 历史事故：
   · zhexuan-writing（浙江宣传体）被写成「哲选体」；
@@ -91,6 +93,18 @@ def main():
             continue
         if base_name(a) != base_name(cn[e]):
             bad.append(f"跨页面名称不一致：{e} 批改台「{cn[e]}」 vs 文章页「{a}」")
+
+    # 4. 引擎页模板：<h4>名称</h4> 紧跟 <div class="slug">引擎</div>
+    tpl = TOOLS / "templates" / "engines.html"
+    if tpl.exists():
+        html = tpl.read_text(encoding="utf-8")
+        pairs = re.findall(r"<h4>([^<]+)</h4>\s*<div class=\"slug\">([^<]+)</div>", html)
+        for name, eng in pairs:
+            eng = eng.strip()
+            if eng not in cn:
+                bad.append(f"模板里的引擎不在 ENGINE_CN：{eng}")
+            elif name.strip() != cn[eng]:
+                bad.append(f"模板卡片名不一致：{eng} 模板「{name.strip()}」 vs ENGINE_CN「{cn[eng]}」")
 
     if bad:
         for b in bad:
