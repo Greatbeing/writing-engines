@@ -141,8 +141,9 @@ ENTER_JS = """
 SECTION = None  # 由 build_site 显式设置；其余脚本按调用者文件名推断
 _SEC_BY_CALLER = {"build_articles": "engines", "build_compare": "engines", "build_atoms": "engines",
                   "build_lecture": "lecture", "build_daily": "eval", "build_mirror": "eval"}
-# 导航固定三项：体检是评测线里的工具，不占独立导航位
-SITE_NAV = [("engines", "引擎", "engines/"), ("lecture", "讲义", "lecture/"), ("eval", "评测", "eval/")]
+# 主导航入口：写作工作台负责快速选引擎与整理任务，不调用模型、不上传用户输入。
+SITE_NAV = [("engines", "引擎", "engines/"), ("lecture", "讲义", "lecture/"),
+            ("eval", "评测", "eval/"), ("workbench", "工作台", "workbench/")]
 
 
 def site_nav(rel):
