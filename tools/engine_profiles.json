@@ -116,7 +116,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        1000,
+        3000
+      ]
     },
     "lijuan-writing": {
       "label": "李娟体散文",
@@ -134,7 +138,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        600,
+        1500
+      ]
     },
     "luxun-writing": {
       "label": "鲁迅杂文体",
@@ -152,7 +160,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        600,
+        1500
+      ]
     },
     "mao-writing": {
       "label": "毛泽东文章体说理",
@@ -170,7 +182,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        600,
+        1500
+      ]
     },
     "guanfang-writing": {
       "label": "官方体（人民日报评论体）",
@@ -188,7 +204,11 @@
         "colloquial": 0.3,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        1200,
+        5000
+      ]
     },
     "standup-writing": {
       "label": "脱口秀文本",
@@ -224,7 +244,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        500,
+        1500
+      ]
     },
     "wangxiaobo-writing": {
       "label": "王小波体",
@@ -242,7 +266,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        600,
+        1500
+      ]
     },
     "wangzengqi-writing": {
       "label": "汪曾祺体散文",
@@ -260,7 +288,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        600,
+        1500
+      ]
     },
     "yuhua-writing": {
       "label": "余华体叙事",
@@ -278,7 +310,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        800,
+        2000
+      ]
     },
     "zhangailing-writing": {
       "label": "张爱玲体",
@@ -296,7 +332,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        600,
+        1500
+      ]
     },
     "acheng-writing": {
       "label": "阿城体叙事",
@@ -334,8 +374,8 @@
         "dialogue": 1.0
       },
       "length": [
-        250,
-        700
+        100,
+        800
       ]
     }
   }

@@ -248,27 +248,40 @@ def judge(text, engine):
 # 结尾「替读者总结/升华」的信号词。17 个引擎的评审反复点名同一件事：
 # 「删掉解释性、感悟性、总结性的段落」「结尾落在实物和动作上，不要落到感受上」。
 # 但 checker 只测词汇层（官方套话/抽象词/长句/排比），给这类文章 0.0 分。
-ELEVATION = ["其实", "说到底", "归根结底", "换句话说", "这就是", "这大概",
-             "也许这就是", "不得不承认", "原来", "所以我们", "因此我们",
-             "生活总是", "时间会", "人总是", "我们都", "或许这就是"]
+# 结尾「替读者总结/升华」的信号。17 个引擎的评审反复点名同一件事：
+# 「删掉解释性、感悟性、总结性的段落」「结尾落在实物和动作上，不要落到感受上」。
+# 但 checker 只测词汇层（官方套话/长句/排比），给这类文章 0.0 分。
+# ABSTRACT 与 tools/ai-flavor-checker.py 的同名表一致（抽象名词）。
+ELEVATION = ["其实", "说到底", "归根结底", "换句话说", "这就是", "这大概", "也许这就是", "不得不承认", "原来", "所以我们", "因此我们", "生活总是", "时间会", "人总是", "我们都", "或许这就是"]
+ABSTRACT = ["价值", "意义", "未来", "格局", "认知", "智慧", "本质", "真相", "层面", "维度", "系统", "力量", "精神", "灵魂", "境界", "高度", "情怀", "初心", "远方", "使命", "愿景", "担当", "责任", "人生", "生命", "时间", "记忆", "生活", "命运", "时代", "世界"]
 
 
-def ending_elevation(text, tail=3):
+def ending_elevation(text, tail=2):
     """检查结尾是否「飘起来」——替读者总结、升华、点破。
 
-    返回 (命中词列表, 结尾是否有具体落点)。有落点＝停在动作/实物/对话上。
-    这不是硬门禁（避免误杀），而是给评审的上下文，让它每次都查这一项。
+    返回 dict：
+      signal   结尾出现的总结性信号词
+      abstract 结尾出现的抽象名词
+      concrete 结尾是否停在具体落点（对话或动作）
+      risk     True = 疑似说教（有抽象/总结词，且没有具体落点）
+
+    只作给评审的上下文，不做硬门禁 —— 避免误杀。
     """
-    lines = [l.strip() for l in text.strip().splitlines() if l.strip()]
+    lines = [l.strip() for l in (text or "").strip().splitlines() if l.strip()]
     body = [l for l in lines if not l.startswith(("#", ">"))]
     if not body:
-        return [], False
+        return {"signal": [], "abstract": [], "concrete": False, "risk": False}
     tail_txt = "".join(body[-tail:])
-    hits = [w for w in ELEVATION if w in tail_txt]
-    # 具体落点：结尾有引号（对话）或动作动词
-    concrete = bool(re.search(r"[“「][^”」]{2,}[”」]", tail_txt)) or \
-               bool(re.search(r"(说|问|答|走|坐|放|拿|看|笑|哭|转身|低头|抬手|起身|推开|关上)", tail_txt))
-    return hits, concrete
+    last = body[-1]
+    sig = [w for w in ELEVATION if w in tail_txt]
+    abst = [w for w in ABSTRACT if w in tail_txt]
+    # 具体落点只看**最后一行**：评审要的是「结尾停在一个动作或一句话上」，
+    # 倒数第二行有动作不算。上一版在两行里找任何动词，3 篇真实被拒稿全判「落地」，
+    # 检测形同虚设。
+    concrete = bool(re.search(r"[“「][^”」]{2,}[”」]", last)) or bool(re.search(
+        r"(说|问|答|走|坐|放|拿|看|笑|哭|转身|低头|抬手|起身|推开|关上|递|接|夹|舀|切|洗|擦|点|熄|数)", last))
+    risk = bool(sig or abst) and not concrete
+    return {"signal": sig, "abstract": abst, "concrete": concrete, "risk": risk}
 
 
 def slug(title, date):
