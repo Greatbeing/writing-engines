@@ -193,6 +193,30 @@ def check_en_site():
         return False, f"检查出错：{type(exc).__name__}: {exc}"
 
 
+def check_pipeline_health():
+    """pipeline 是否还在出活——读 drafts/pipeline/_health.json。
+
+    原来的 9 项体检没有一项看 pipeline 活性；周报读的是 2026-12-06 起就不再
+    更新的 state.json，所以每周固定误报「发布文章 0 篇」而体检全绿。
+    """
+    import json as _json
+    hp = ROOT / "drafts/pipeline/_health.json"
+    if not hp.exists():
+        return False, "没有 _health.json（pipeline 从未跑过，或版本过旧）"
+    try:
+        h = _json.loads(hp.read_text(encoding="utf-8"))
+    except Exception as exc:                  # noqa: BLE001
+        return False, f"_health.json 读不了：{exc}"
+    n = int(h.get("consecutive_failures", 0))
+    last_ok = h.get("last_ok") or "从未"
+    if n >= 3:
+        return False, (f"连续失败 {n} 次；上次成功 {last_ok}；"
+                       f"最近错误：{(h.get('last_error') or '')[:160]}")
+    if n > 0:
+        return True, f"⚠️ 最近失败 {n} 次（未达 3 次阈值）；上次成功 {last_ok}"
+    return True, f"上次成功 {last_ok}"
+
+
 def check_live():
     """线上真实 URL 是否可达（audit_live --quick）。
 
@@ -215,6 +239,7 @@ CHECKS = [
     ("语料待核", check_pending),
     ("英文站", check_en_site),
     ("线上可达", check_live),
+    ("pipeline 活性", check_pipeline_health),
 ]
 
 

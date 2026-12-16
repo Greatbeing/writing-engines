@@ -703,6 +703,35 @@ def status():
         print(f"{m['id']:28} {m['status']:10} v{m['version']} 评分[{stars}] {m['topic'][:24]}")
 
 
+HEALTH = PIPE / "_health.json"
+
+
+def write_health(ok, error=""):
+    """写失败哨兵并返回连续失败次数。
+
+    这个文件入库，所以「pipeline 是不是死了」可以直接从 git 历史回答，
+    不必人工翻 drafts/pipeline/ 里有没有新目录。
+    """
+    import datetime as _dt
+    prev = {}
+    if HEALTH.exists():
+        try:
+            prev = json.loads(HEALTH.read_text(encoding="utf-8"))
+        except Exception:                     # noqa: BLE001
+            prev = {}
+    n = 0 if ok else int(prev.get("consecutive_failures", 0)) + 1
+    rec = {
+        "last_run": _dt.datetime.now().isoformat(timespec="seconds"),
+        "last_ok": _dt.datetime.now().isoformat(timespec="seconds") if ok
+                   else prev.get("last_ok", ""),
+        "consecutive_failures": n,
+        "last_error": (error or "")[:500],
+    }
+    HEALTH.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n",
+                      encoding="utf-8")
+    return n
+
+
 def sync():
     """在**持锁状态下**同步远端。
 
@@ -739,21 +768,32 @@ def main():
         import lockfile as _lf  # noqa: PLC0415
         _lock = _lf.acquire(ROOT / "drafts" / ".repo.lock", label=f"pipeline:{a.cmd}")
         sync()
-    if a.cmd == "step":
-        step(a.batch)
-    elif a.cmd == "review":
-        review_all(a.stale_hours)
-    elif a.cmd == "loop":
-        loop(a.rounds, a.batch)
-    elif a.cmd == "evolve":
-        evolve(a.engine, a.dry_run)
-        if not a.dry_run:
-            commit(f"evolve: {a.engine or '轮值引擎'}")
-    elif a.cmd == "topic":
-        print(pick_engine()) if a.dry_run else do_topic(a.engine)
-    else:
-        status()
-    return 0
+    _ok, _err = True, ""
+    try:
+        if a.cmd == "step":
+            step(a.batch)
+        elif a.cmd == "review":
+            review_all(a.stale_hours)
+        elif a.cmd == "loop":
+            loop(a.rounds, a.batch)
+        elif a.cmd == "evolve":
+            evolve(a.engine, a.dry_run)
+            if not a.dry_run:
+                commit(f"evolve: {a.engine or '轮值引擎'}")
+        elif a.cmd == "topic":
+            print(pick_engine()) if a.dry_run else do_topic(a.engine)
+        else:
+            status()
+    except Exception as exc:                   # noqa: BLE001
+        _ok, _err = False, f"{type(exc).__name__}: {exc}"
+        print(f"[pipeline] {a.cmd} 失败：{_err}", file=sys.stderr)
+    finally:
+        # 只读命令不写哨兵；其余都写，让失败在 git 历史里留痕
+        if a.cmd != "status":
+            n = write_health(_ok, _err)
+            if not _ok:
+                print(f"[pipeline] 连续失败 {n} 次", file=sys.stderr)
+    return 0 if _ok else 1
 
 
 if __name__ == "__main__":
