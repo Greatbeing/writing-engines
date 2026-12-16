@@ -211,11 +211,16 @@ SLUGMAP = ROOT / "docs" / "articles" / "_slugs.json"
 
 
 def _load_slugmap():
-    try:
-        import json as _json
-        return _json.loads(SLUGMAP.read_text(encoding="utf-8"))
-    except Exception:                       # noqa: BLE001
+    """读 slug 清单。文件不存在＝首次生成，返回 {}；存在但读失败＝必须报错。
+
+    读失败时返回 {} 会让 first_run=True，于是按位置公式重新播种并**覆盖**
+    已提交的清单 —— 全站文章 URL 随之重排，已收录的外链全部 404。
+    「文件不存在」与「文件读不了」必须分开对待。
+    """
+    import json as _json
+    if not SLUGMAP.exists():
         return {}
+    return _json.loads(SLUGMAP.read_text(encoding="utf-8"))
 
 
 def _save_slugmap(m):

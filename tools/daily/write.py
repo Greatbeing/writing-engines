@@ -311,7 +311,11 @@ def main():
         path.write_text(text + ("" if text.endswith("\n") else "\n"), encoding="utf-8")
         bad = judge(text, engine)
         score = check_score(engine, path)
-        if score is not None and score >= limit:
+        if score is None:
+            # checker 崩溃或输出格式变了 → 拿不到分。绝不能当成「没超门槛」放行：
+            # 原来的 `if score is not None` 会让 AI 腔门禁静默消失。
+            bad.append("checker 未返回分数（崩溃或输出格式变化），按未通过处理")
+        elif score >= limit:
             bad.append(f"checker {score} ≥ {limit}")
         print(f"[daily] 第 {attempt} 稿《{title}》 分={score} " + ("通过" if not bad else "打回：" + "；".join(bad)))
         attempts.append({"n": attempt, "title": title, "score": score,

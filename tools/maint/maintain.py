@@ -165,7 +165,10 @@ def check_pending():
 def check_examples():
     """每个引擎至少 1 篇 examples；新引擎常漏。"""
     missing = []
-    for d in sorted(p for p in ROOT.iterdir() if p.is_dir() and p.name.endswith("-writing")):
+    # 引擎在 engines/ 下，不在仓库根。原来的 ROOT.iterdir() 让这项检查恒通过
+    # （实测：仓库根下 *-writing 目录数为 0）。
+    for d in sorted(p for p in (ROOT / "engines").iterdir()
+                    if p.is_dir() and p.name.endswith("-writing")):
         if not list((d / "examples").glob("*.md")):
             missing.append(d.name)
     return not missing, ("缺 examples：" + "、".join(missing)) if missing else "全部有示例"

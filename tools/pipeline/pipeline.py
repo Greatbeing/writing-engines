@@ -159,7 +159,12 @@ def pick_engine():
     pool = [e for e in W.engines() if e not in ENGINE_BLOCKLIST]
     last = {e: "" for e in (pool or W.engines())}
     for _, m in pieces():
-        last[m["engine"]] = max(last.get(m["engine"], ""), m.get("created", ""))
+        # 只统计 pool 内的引擎。原来的写法会把 pool 外的引擎（含黑名单里的
+        # 公文体）写进 last，sorted(last)[0] 就可能选中它 —— 实测复现：
+        # 存在一篇公文体旧稿时 pick_engine() 返回 gongwen-writing。
+        e = m.get("engine")
+        if e in last:
+            last[e] = max(last[e], m.get("created", ""))
     return sorted(last, key=lambda e: (last[e], e))[0]
 
 
@@ -234,20 +239,33 @@ def do_topic(engine=None, tag=None):
 
 
 # ---------- 2. 撰稿 / 4. 修改 ----------
+def _attempted(n):
+    """这一轮真正跑了几次 LLM。0 次 = 模型从未产出正文 = 瞬时故障。"""
+    return n
+
+
+class Transient(RuntimeError):
+    """模型没产出正文（超时/网关故障/空返回）—— 基础设施问题，不是稿件质量问题。"""
+
+
 def write_with_gate(engine, user, skill=None, max_tries=3):
     """撰稿并过机械门禁（字数/违禁词/checker）；最多 max_tries 稿。
 
-    模型超时（返回空串）算「这一轮没结果」，不算「稿子不合格」：
-    再重试只会把 25 分钟的等待乘以 3，所以直接放弃本轮。
-    没过的稿子留着状态不变，下一轮定时器会再试。
+    两种失败必须分开，调用方要区别对待：
+      · 模型没产出正文 → 抛 Transient。调用方**保持状态不变**，下一轮重试。
+      · 三稿都被门禁打回 → 返回 (None, None)。这是质量问题，可以定案 rejected。
+
+    过去两者都返回 (None, None)，调用方一律记成「三稿均未过机械门禁」。
+    实测 28 篇 rejected 里有 9 篇**从未产出过正文**，却被记成质量问题 ——
+    基础设施故障被当成了质量证据。
     """
     system = W.sys_prompt(engine) if skill is None else W.sys_prompt(engine).replace(W.skill_body(engine), skill)
     fb = ""
     for _ in range(max_tries):
         text = llm(system, user + fb)
         if not text:
-            print("[撰稿] 模型超时或返回空，放弃本轮", file=sys.stderr)
-            return None, None
+            print("[撰稿] 模型超时或返回空，放弃本轮（瞬时故障，非质量问题）", file=sys.stderr)
+            raise Transient("模型未产出正文")
         bad = W.judge(text, engine)
         tmp = WORK / "probe.md"
         tmp.write_text(text, encoding="utf-8")
@@ -279,7 +297,8 @@ def _title_of(text, fallback=""):
 def do_draft(d, meta):
     text, sc = write_with_gate(meta["engine"], draft_prompt(meta))
     if not text:
-        meta["status"] = "rejected"; meta["history"].append("撰稿三稿均未过机械门禁")
+        meta["status"] = "rejected"
+        meta["history"].append("撰稿三稿均未过机械门禁（三稿都已生成，是质量问题）")
         return save(d, meta)
     meta["version"] = 1
     (d / "draft-v1.md").write_text(text, encoding="utf-8")
@@ -306,7 +325,12 @@ def _review_comment(d, meta):
 def do_revise(d, meta):
     rv = meta["reviews"][-1]
     prev = last_draft(d, meta)
-    stars = int(rv.get("stars") or 3)
+    if rv.get("stars") is None:
+        # 缺 stars 时绝不能填默认值：实测 2026-12-15-feature v1 的 reviews 缺
+        # stars 键被填成 3，而 review 文件里模型原话是 stars：2。
+        # 伪造的分数会驱动 do_revise，也会进公开的批改台。
+        raise RuntimeError(f"评审记录缺 stars，拒绝伪造分数：keys={sorted(rv)}")
+    stars = int(rv["stars"])
     keep = str(rv.get("most_like") or "").strip()
     kill = str(rv.get("least_like") or "").strip()
     lesson = str(rv.get("lesson") or "").strip()
@@ -336,7 +360,8 @@ def do_revise(d, meta):
     )
     text, sc = write_with_gate(meta["engine"], user)
     if not text:
-        meta["status"] = "rejected"; meta["history"].append("修改稿未过机械门禁")
+        meta["status"] = "rejected"
+        meta["history"].append("修改稿未过机械门禁（稿已生成，是质量问题）")
         return save(d, meta)
     meta["version"] += 1
     (d / f"draft-v{meta['version']}.md").write_text(text, encoding="utf-8")
@@ -388,7 +413,12 @@ def do_review(d, meta):
     rv["lesson"] = str(rv.get("lesson") or "").strip()[:80]
     v = meta["version"]
     (d / f"review-v{v}.md").write_text(rv.pop("text"), encoding="utf-8")
-    stars = int(rv.get("stars") or 3)
+    if rv.get("stars") is None:
+        # 缺 stars 时绝不能填默认值：实测 2026-12-15-feature v1 的 reviews 缺
+        # stars 键被填成 3，而 review 文件里模型原话是 stars：2。
+        # 伪造的分数会驱动 do_revise，也会进公开的批改台。
+        raise RuntimeError(f"评审记录缺 stars，拒绝伪造分数：keys={sorted(rv)}")
+    stars = int(rv["stars"])
     meta.setdefault("reviews", []).append({"version": v, **rv})
     if stars >= PASS_STARS:
         meta["status"] = "approved"
@@ -406,6 +436,13 @@ def do_publish(d, meta):
     text = last_draft(d, meta)
     title = _title_of(text, meta.get("topic", ""))
     dst = ROOT / "engines" / meta["engine"] / "examples" / f"{W.slug(title, meta['id'][:10])}.md"
+    if dst.exists():
+        # slug 截断 24 字，同日同引擎标题相近就会撞名。已发布的范文不能被静默覆盖。
+        n = 2
+        while (dst.parent / f"{dst.stem}-{n}{dst.suffix}").exists():
+            n += 1
+        dst = dst.parent / f"{dst.stem}-{n}{dst.suffix}"
+        print(f"[发布] 同名已存在，改写 {dst.name}（不覆盖已发布范文）")
     dst.write_text(text, encoding="utf-8")
     if BUILD_SITE and not _run_site_gens():
         print("[发布] 站点构建失败，暂缓", file=sys.stderr)
