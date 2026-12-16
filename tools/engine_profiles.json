@@ -332,7 +332,11 @@
         "colloquial": 1.0,
         "concrete": 1.0,
         "dialogue": 1.0
-      }
+      },
+      "length": [
+        250,
+        700
+      ]
     }
   }
 }

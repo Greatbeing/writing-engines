@@ -279,8 +279,10 @@ def write_with_gate(engine, user, skill=None, max_tries=3):
 
 
 def draft_prompt(meta):
+    lo, hi = W.length_range(meta["engine"])
     return (f"用“{meta['engine']}”写一篇中文文章。题目方向：{meta['topic']}。切口：{meta['angle']}。\n"
-            "正文 1000–1400 汉字；第一行 `# 标题`；结尾另起一行 `> 综合创作。`；不点名真人真品牌。"
+            f"正文 {lo}–{hi} 汉字（这是该文体的自然篇幅，超了会腻、少了不成立）；"
+            "第一行 `# 标题`；结尾另起一行 `> 综合创作。`；不点名真人真品牌。"
             "中文引号用全角双引号 “ ”，不用「」。只输出文章。")
 
 
@@ -339,6 +341,7 @@ def do_revise(d, meta):
     note = str(rv.get("note") or "").strip()
     comment = _review_comment(d, meta)
     n_prev = W.chars_of(prev)
+    lo, hi = W.length_range(meta["engine"])
 
     user = (
         f"上一版被评 {stars}/5。要改到 4 分以上才能发，所以这一稿必须动真格。\n\n"
@@ -356,6 +359,12 @@ def do_revise(d, meta):
         "不许用形容词、排比、感叹凑字数。\n"
         f"4. 同一个意思只说一遍。上一版 {n_prev} 字，这一版不要明显更长。\n"
         f"{NO_PADDING}\n\n"
+        "【硬性格式，违反会被机械门禁直接打回】\n"
+        f"· 正文 {lo}–{hi} 汉字。删完如果不够，用新的具体场景、动作或对话补回来，"
+        "不许用形容词、排比、感叹凑字数。\n"
+        "· 第一行必须是 `# 标题`。\n"
+        "· 结尾另起一行 `> 综合创作。`。\n"
+        "· 中文引号用全角双引号 “ ”，不用「」。\n\n"
         f"原稿：\n---\n{prev}\n---\n输出修改后的完整文章。"
     )
     text, sc = write_with_gate(meta["engine"], user)

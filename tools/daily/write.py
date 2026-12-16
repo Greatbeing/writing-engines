@@ -211,20 +211,64 @@ def chars_of(text):
     return len(re.findall(r"[\u4e00-\u9fff]", re.sub(r"^>.*$", "", text, flags=re.M)))
 
 
+def length_range(engine):
+    """该引擎的篇幅区间。默认 850–2200；引擎可在 engine_profiles.json 里覆盖。
+
+    为什么要按引擎：versailles 声明「朋友圈体 ≤200 字、段子体 ≤600 字、800 字以上会腻」，
+    强制它写 1000–1400 字等于逼它注水 —— 实测该引擎发布率 0%，评审抱怨的
+    「叙事太长、心理描写太满」正是注水的症状。契约冲突，不是模型能力问题。
+    """
+    try:
+        prof = json.loads((ROOT / "tools/engine_profiles.json").read_text(encoding="utf-8"))
+        rng = (prof.get("profiles") or {}).get(engine, {}).get("length")
+        if isinstance(rng, (list, tuple)) and len(rng) == 2:
+            return int(rng[0]), int(rng[1])
+    except Exception:                         # noqa: BLE001
+        pass
+    return 850, 2200
+
+
 def judge(text, engine):
     body = re.sub(r"^>.*$", "", text, flags=re.M)
     chars = len(re.findall(r"[\u4e00-\u9fff]", body))
+    lo, hi = length_range(engine)
     bad = []
-    if chars < 850:
-        bad.append(f"字数 {chars} < 850")
-    elif chars > 2200:
-        bad.append(f"字数 {chars} > 2200")
+    if chars < lo:
+        bad.append(f"字数 {chars} < {lo}")
+    elif chars > hi:
+        bad.append(f"字数 {chars} > {hi}")
     hit = [w for w in BANNED if w in body]
     if hit:
         bad.append("违禁词：" + "、".join(hit))
     if not text.lstrip().startswith("# "):
         bad.append("首行不是 `# 标题`")
     return bad
+
+
+# 结尾「替读者总结/升华」的信号词。17 个引擎的评审反复点名同一件事：
+# 「删掉解释性、感悟性、总结性的段落」「结尾落在实物和动作上，不要落到感受上」。
+# 但 checker 只测词汇层（官方套话/抽象词/长句/排比），给这类文章 0.0 分。
+ELEVATION = ["其实", "说到底", "归根结底", "换句话说", "这就是", "这大概",
+             "也许这就是", "不得不承认", "原来", "所以我们", "因此我们",
+             "生活总是", "时间会", "人总是", "我们都", "或许这就是"]
+
+
+def ending_elevation(text, tail=3):
+    """检查结尾是否「飘起来」——替读者总结、升华、点破。
+
+    返回 (命中词列表, 结尾是否有具体落点)。有落点＝停在动作/实物/对话上。
+    这不是硬门禁（避免误杀），而是给评审的上下文，让它每次都查这一项。
+    """
+    lines = [l.strip() for l in text.strip().splitlines() if l.strip()]
+    body = [l for l in lines if not l.startswith(("#", ">"))]
+    if not body:
+        return [], False
+    tail_txt = "".join(body[-tail:])
+    hits = [w for w in ELEVATION if w in tail_txt]
+    # 具体落点：结尾有引号（对话）或动作动词
+    concrete = bool(re.search(r"[“「][^”」]{2,}[”」]", tail_txt)) or \
+               bool(re.search(r"(说|问|答|走|坐|放|拿|看|笑|哭|转身|低头|抬手|起身|推开|关上)", tail_txt))
+    return hits, concrete
 
 
 def slug(title, date):
