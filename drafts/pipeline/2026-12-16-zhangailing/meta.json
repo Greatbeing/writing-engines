@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-16-zhangailing",
+  "engine": "zhangailing-writing",
+  "topic": "旧大衣的纽扣",
+  "angle": "一颗缺失的纽扣，缝补的不是衣服，是那段关系最后的体面与残留的惯性。",
+  "status": "rejected",
+  "version": 1,
+  "created": "2026-12-16T10:00:55",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 3/5 → reviewed",
+    "修改稿未过机械门禁"
+  ],
+  "updated": "2026-12-16T10:09:31",
+  "checker": 0.0,
+  "title": "旧大衣的纽扣",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "如今，扣子掉了，衣服依旧完整，只是松了半寸。",
+      "least_like": "它曾经是某段关系里唯一的锚点。",
+      "fix_from": "它曾经是某段关系里唯一的锚点。",
+      "fix_to": "它曾经扣住两个人的衣襟。",
+      "stars": 3,
+      "note": "物写得准，抽象句和结尾格言露了底。",
+      "lesson": "删掉概念词，让扣子和衣襟自己承担关系。",
+      "gem": "如今，扣子掉了，衣服依旧完整，只是松了半寸。",
+      "gem_why": "以半寸衣缝写分离，不喊疼。"
+    }
+  ]
+}
