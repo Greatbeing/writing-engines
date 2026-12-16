@@ -26,11 +26,11 @@ Environment=WRITING_HOME=$H
 Environment=PATH=/data/home/.local/bin:/usr/local/bin:/usr/bin:/bin
 $e
 EnvironmentFile=-$HOME/.dsh/.env
-# 同步失败不再静默：原来 god 上写的是 git pull ... ; python3 ...
-# 分号吞掉 pull 的退出码，仓库悄悄落后 22 个提交，服务每次 2 秒跑完、
-# 看不到任何新稿，日志里却全是 "Finished"——空转了整整一天没人发现。
-# 现在 pull 失败打一行 ERRSYNC 到 stderr，然后照常跑（用旧代码也比不跑强）。
-ExecStart=/bin/bash -lc "cd $H && (git pull -q --rebase --autostash origin master || echo '[pipeline] ERRSYNC git pull 失败，本次用当前仓库状态继续' >&2) && $PY -u tools/pipeline/pipeline.py $a"
+# 不在这里 pull：pull 必须发生在 pipeline.py 的仓库锁**之内**。
+# 放在 ExecStart 里（拿锁之前）会与 maint-build 的 pull 并发，撞出
+# ref lock 冲突 / 未合并文件 / untracked 覆盖三类错误（2026-12-16 实测）。
+# 同步由 pipeline.py 的 sync() 在持锁后完成，失败打 ERRSYNC 并照常跑。
+ExecStart=/bin/bash -lc "cd $H && $PY -u tools/pipeline/pipeline.py $a"
 StandardOutput=append:$H/drafts/daily/logs/pipe-$n.out
 StandardError=append:$H/drafts/daily/logs/pipe-$n.err
 # 闭环一轮最多 3 次生成（初稿/修改/重评），单次生成上限 1500s（call_llm），

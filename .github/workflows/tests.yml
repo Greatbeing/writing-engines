@@ -82,6 +82,9 @@ jobs:
       - name: 站点 SEO 完整（无占位符残留、canonical 齐全）
         run: python tools/tests/test_site_seo.py
 
+      - name: 模型输出解析（真实失败样本回归）
+        run: python tools/tests/test_pipeline_json.py
+
       - name: 引擎中文显示名齐全
         run: python tools/tests/test_engine_labels.py
 

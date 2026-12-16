@@ -85,10 +85,63 @@ def last_draft(d, meta):
     return (d / f"draft-v{meta['version']}.md").read_text(encoding="utf-8")
 
 
+def _repair_delim_quotes(s):
+    """把「定界位置」的全角引号换回 ASCII 双引号，保留字符串内部的。
+
+    模型常见的坏输出（2026-12-16 实测）：
+        {"candidates": ["单位里的“隐形人”…", “数字枷锁”：当考核变成…", …]}
+    第 2 个元素用全角 “ 开头 —— 不是合法 JSON。
+
+    判据只看「前/后一个非空白字符是不是 JSON 结构符」：
+      · 开头 “ ：前一个是 [ , : { → 它是定界符，换掉
+      · 结尾 ” ：后一个是 ] , } : → 它是定界符，换掉
+      · 其余位置（如「单位里的“隐形人”」里的那对）一律保留 —— 那是正文，
+        用户的排版偏好就是正文用全角引号。
+    只在 strict 解析已失败时调用，所以误伤的风险被限制在「本来就要失败」的输入上。
+    """
+    out = []
+    n = len(s)
+    for i, ch in enumerate(s):
+        if ch not in "“”":
+            out.append(ch)
+            continue
+        prev = ""
+        for j in range(i - 1, -1, -1):
+            if not s[j].isspace():
+                prev = s[j]
+                break
+        nxt = ""
+        for j in range(i + 1, n):
+            if not s[j].isspace():
+                nxt = s[j]
+                break
+        if (ch == "“" and prev in "[,:{") or (ch == "”" and nxt in "],}:"):
+            out.append('"')
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _outer_object(text):
+    """取出最外层 {...}。优先 ```json 围栏里的；否则取第一个 { 到最后一个 }。"""
+    m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.S)
+    if m:
+        return m.group(1)
+    i, j = text.find("{"), text.rfind("}")
+    return text[i:j + 1] if i != -1 and j > i else ""
+
+
 def json_block(text):
-    m = re.search(r"```json\s*(\{.*?\})\s*```", text, re.S) or re.search(r"(\{.*\})", text, re.S)
+    """从模型输出里取出 JSON 对象。strict 失败后尝试修复定界符位置的全角引号。"""
+    raw = _outer_object(text or "")
+    if not raw:
+        return {}
     try:
-        return json.loads(m.group(1)) if m else {}
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        pass
+    try:
+        return json.loads(_repair_delim_quotes(raw))
     except json.JSONDecodeError:
         return {}
 
@@ -111,23 +164,56 @@ def pick_engine():
 
 
 # ---------- 1. 选题 ----------
+JSON_STRICT = (
+    "\n\n【格式硬性要求】上一次输出不是合法 JSON，请严格遵守：\n"
+    "1. JSON 的字符串定界符必须是 ASCII 半角双引号 \"，不是全角 “ ”。\n"
+    "2. 只有中文正文里要用的引号才写全角 “ ”。\n"
+    "3. 只输出一个 JSON 对象，不要任何解释文字、不要尾随逗号。"
+)
+
+
+def llm_json(system, user, need=None, tries=2):
+    """调 LLM 取 JSON；解析失败就带着更严的格式要求重试一次。
+
+    返回 (dict, 原始输出)。need 给定时，该键必须有值才算成功。
+    失败仍抛 RuntimeError —— 但此时已经重试过，且错误信息带上了完整原文，
+    不再是只截前 200 字符（那正是这次排查困难的原因）。
+    """
+    last = ""
+    for i in range(tries):
+        last = llm(system, user if i == 0 else user + JSON_STRICT)
+        j = json_block(last)
+        if j and (need is None or j.get(need)):
+            return j, last
+    raise RuntimeError(f"模型输出无法解析为 JSON（已重试 {tries} 次）：\n{last[:1500]}")
+
+
 def do_topic(engine=None, tag=None):
     engine = engine or pick_engine()
     avoid = W.existing_titles(engine) + [m.get("topic", "") for _, m in pieces()]
-    out = llm("你是一位资深选题编辑。只输出 JSON。",
-              f"""为写作引擎“{engine}”出 3 个选题，再自己挑最好的一个。
+    _TOPIC_USER = f"""为写作引擎“{engine}”出 3 个选题，再自己挑最好的一个。
 
 引擎文档摘要：
 {W.skill_body(engine)[:1500]}
 
 标准：这位作者真的会写的题；有具体场景和人；不追热点、不写真人真品牌。
-中文引号用全角双引号 “ ”，不用「」。
+
+【引号规则，两种场合别混】
+· JSON 语法：字符串定界符必须用 ASCII 半角双引号 "（不是全角 “ ”）。
+· 中文正文：正文里要用的引号写全角 “ ”，不写「」。
+反例（会让解析失败）：{"candidates": [“数字枷锁”...]}
+正例：{"candidates": ["“数字枷锁”：当考核变成…"]}
 避开：{"；".join(avoid[-30:]) or "无"}
 
-输出 ```json {{"candidates":["..","..",".."],"pick":"..","angle":"一句话切口","why":"为什么适合这个引擎"}}```""")
+输出 ```json {{"candidates":["..","..",".."],"pick":"..","angle":"一句话切口","why":"为什么适合这个引擎"}}```"""
+    out = llm("你是一位资深选题编辑。只输出 JSON。", _TOPIC_USER)
     j = json_block(out)
     if not j.get("pick"):
-        raise RuntimeError("选题输出无法解析：" + out[:200])
+        # 严格解析失败 → 带着格式要求重试一次；仍失败才放弃这一轮
+        out = llm("你是一位资深选题编辑。只输出 JSON。", _TOPIC_USER + JSON_STRICT)
+        j = json_block(out)
+    if not j.get("pick"):
+        raise RuntimeError("选题输出无法解析（已重试）：" + out[:1500])
     base = f"{dt.date.today().isoformat()}-{engine.replace('-writing', '')}" + (f"-{tag}" if tag else "")
     # 目录已存在＝同日同引擎已有稿：绝不复用（复用会覆盖原稿），顺次加 -2/-3
     n, d = 2, PIPE / base
@@ -276,7 +362,8 @@ def review_text(engine, text):
 {text}
 ---
 
-先写不超过 300 字的评语，再输出：
+先写不超过 300 字的评语，再输出 JSON（字符串定界符用 ASCII 半角双引号 "，
+中文正文里的引号才写全角 “ ”）：
 ```json
 {{"readability":1-5,"most_like":"最像作者的一句（原文）","least_like":"最不像作者/最像AI的一句（原文）",
 "fix_from":"要改的原句","fix_to":"改后的句子","stars":1-5,"note":"一句话",
@@ -579,6 +666,26 @@ def status():
         print(f"{m['id']:28} {m['status']:10} v{m['version']} 评分[{stars}] {m['topic'][:24]}")
 
 
+def sync():
+    """在**持锁状态下**同步远端。
+
+    必须在锁内做：systemd 的 ExecStart 原本是 `git pull && pipeline.py loop`，
+    pull 发生在拿锁之前，于是与 maint-build 的 pull 并发，撞出
+    ref lock 冲突 / 未合并文件 / untracked 覆盖三类错误（2026-12-16 日志实测）。
+
+    失败不阻塞本轮 —— 与原来 `|| echo ERRSYNC` 的语义一致；
+    但会 abort 掉 rebase 中间态，否则下一个 job 看到的是坏 worktree。
+    """
+    r = W.git("pull", "--rebase", "--autostash", "origin", "master")
+    if r.returncode != 0:
+        print("[pipeline] ERRSYNC git pull 失败，本次用当前仓库状态继续："
+              + (r.stderr or r.stdout or "")[-300:], file=sys.stderr)
+        g = ROOT / ".git"
+        if (g / "rebase-merge").exists() or (g / "rebase-apply").exists():
+            W.git("rebase", "--abort")
+    return r.returncode == 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["step", "review", "evolve", "status", "topic", "loop"])
@@ -594,6 +701,7 @@ def main():
         sys.path.insert(0, str(ROOT / "tools"))
         import lockfile as _lf  # noqa: PLC0415
         _lock = _lf.acquire(ROOT / "drafts" / ".repo.lock", label=f"pipeline:{a.cmd}")
+        sync()
     if a.cmd == "step":
         step(a.batch)
     elif a.cmd == "review":
