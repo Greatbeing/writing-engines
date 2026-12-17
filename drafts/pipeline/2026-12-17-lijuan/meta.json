@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-17-lijuan",
+  "engine": "lijuan-writing",
+  "topic": "菜市场买葱：摊主把葱根削掉，我挑了根最软的，回家发现它比菜心先活",
+  "angle": "从一把被挑剩的软葱写起，写市场里那些将就却认真活下去的东西。",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-17T10:00:58",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-17T10:07:31",
+  "checker": 0.0,
+  "title": "被挑剩的软葱",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "它软得能把塑料袋口扎住，还多绕一圈。",
+      "least_like": "抹布在桌腿那儿打转，像在等我看清什么。",
+      "fix_from": "抹布在桌腿那儿打转，像在等我看清什么。",
+      "fix_to": "抹布在桌腿那儿打转。",
+      "stars": 4,
+      "note": "整体很对，败在比喻太满，删掉一个暗示就干净。",
+      "lesson": "写完动作别急着解释，删掉最巧的比喻。",
+      "gem": "玻璃杯里的水响了一声，很轻。",
+      "gem_why": "用声音收住情绪，不解释。"
+    }
+  ],
+  "published": "engines/lijuan-writing/examples/2026-12-17-被挑剩的软葱.md"
+}
