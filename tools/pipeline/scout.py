@@ -128,6 +128,7 @@ def analyze(engine, name, title, text):
 def main():
     # scout 也会 commit，所以同样先拿锁再同步，避免与 loop / maint 撞车
     if not any(x == "--dry-run" for x in sys.argv):
+        sys.path.insert(0, str(ROOT / "tools"))   # lockfile.py lives in tools/, not tools/pipeline/
         import lockfile as _lf  # noqa: PLC0415
         _lock = _lf.acquire(ROOT / "drafts" / ".repo.lock", label="pipeline:scout")
         if hasattr(P, "sync"):
