@@ -50,3 +50,6 @@ STRATEGY*.md
 PRODUCT.md
 BRAND.md
 SITE.md
+
+# 机器本地 pipeline 活性哨兵：每台机器各自写，绝不入库（双机共写曾致 rebase 冲突）
+drafts/pipeline/_health.json
