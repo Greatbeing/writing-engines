@@ -23,6 +23,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 默认 depth=1：HEAD 没有父提交，`git show --name-only HEAD` 会把全仓
+          # 1988 个文件都当成新增（docs 命中 699）→ 下面的 touched_docs 恒 >0 →
+          # god 的非构建提交也被判「改了 docs 的过期产物」。2026-12-18 起 CI
+          # 连红 9 次，根因就是这一行。取 2 层才能用 HEAD~1 对比。
+          fetch-depth: 2
 
       - uses: actions/setup-python@v5
         with:
@@ -46,14 +52,11 @@ jobs:
           # 推送都会红一次（2026-12-16 实测：唯一差异是「运行中 14 天」→「15 天」）。
           # 而「生成器改了却没重跑」由两条线兜：下面的滞后告警，以及每日 maintain-build。
           # sitemap.xml 的 lastmod 取自 git log，随提交日期前进，属预期漂移，排除。
-          GEN="build_articles build_compare build_daily build_lecture build_atoms
-               build_cangjie build_pilot_report build_mirror build_site
-               build_en_site seal_seo build_sitemap"
+          # 唯一清单在 tools/site_gens.py —— pipeline / write / maintain / CI 共用。
+          # 2026-12-18：pipeline 那份只有 5 个、漏了 build_en_site，being 提交的 docs
+          # 与 CI 全量重建差 docs/en 两行，门禁红。
           run_all() {
-            for g in $GEN; do
-              echo "→ $g"
-              python "tools/$g.py" || { echo "::error::$g 生成失败"; exit 1; }
-            done
+            python tools/site_gens.py || { echo "::error::站点生成器失败"; exit 1; }
           }
           run_all
           rm -rf /tmp/rebuild-1 && cp -r docs /tmp/rebuild-1
@@ -67,7 +70,11 @@ jobs:
           # 产物是否与本次提交一致。分两种情况，判据不同：
           #   · 本次提交动了 docs/ → 必须与重建结果一致，否则是「提交了过期的产物」= 错误
           #   · 本次提交没动 docs/ → 非构建者（god）只提交源码，docs 滞后属预期，只提示
-          touched_docs=$(git show --name-only --format= HEAD | grep -c '^docs/' || true)
+          # 用 HEAD~1..HEAD 对比。浅克隆下 `git show HEAD` 会把全仓文件都当成新增，
+          # touched_docs 恒为 699。fetch-depth: 2 保证父提交在；pull_request 的
+          # merge commit 也适用（第一父 = base）。
+          touched_docs=$(git diff --name-only HEAD~1 HEAD | grep -c '^docs/' || true)
+          echo "touched_docs=$touched_docs"
           if git diff --quiet -- docs ':!docs/sitemap.xml'; then
             echo "✓ 提交的 docs/ 与重建结果一致"
           elif [ "$touched_docs" -gt 0 ]; then

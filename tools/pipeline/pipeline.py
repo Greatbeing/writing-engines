@@ -555,8 +555,12 @@ BUILD_SITE = os.environ.get("PIPE_BUILD", "0") == "1"
 # 它们按 docs/ 实际路径回填 canonical 与 sitemap，跑在生成器之前等于没跑。
 # 2026-12-15 实测：漏掉这两步时，每轮闭环会抹掉全站 175 个页面的 SEO 块，
 # 要等次日 maint-build 才补回来。
-SITE_GENS = ("tools/build_articles.py", "tools/build_daily.py", "tools/build_site.py",
-             "tools/seal_seo.py", "tools/build_sitemap.py")
+sys.path.insert(0, str(ROOT / "tools"))
+from site_gens import SITE_GENS  # noqa: E402  唯一清单见 tools/site_gens.py
+
+# 2026-12-18：这里原来只列 5 个生成器，漏了 build_en_site 等 7 个。
+# being 的 pipeline 提交 docs 后，CI 全量重建出的 docs/en/* 与提交差 2 行，
+# 被「站点重建确定性」门禁判为过期产物 —— 清单必须只有一份。
 
 
 def _run_site_gens(timeout=600):

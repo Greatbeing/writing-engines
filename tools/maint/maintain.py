@@ -268,12 +268,9 @@ def mode_build_zh():
         return False, [f"工作区有 {n} 处未提交的源改动，跳过重建（等 loop 跑完再试）"], ""
     log = []
     ok = True
-    for gen in ("tools/build_articles.py", "tools/build_compare.py",
-                "tools/build_daily.py", "tools/build_lecture.py",
-                "tools/build_atoms.py", "tools/build_cangjie.py",
-                "tools/build_pilot_report.py", "tools/build_mirror.py",
-                "tools/build_site.py", "tools/build_en_site.py",
-                "tools/seal_seo.py", "tools/build_sitemap.py"):
+    sys.path.insert(0, str(ROOT / "tools"))
+    from site_gens import SITE_GENS  # noqa: PLC0415  唯一清单
+    for gen in SITE_GENS:
         r = sh([sys.executable, gen])
         log.append(f"- `{gen}` → {'ok' if r.returncode == 0 else 'FAIL'}"
                    + ("" if r.returncode == 0 else f"：{(r.stderr or '')[-200:]}"))

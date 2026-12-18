@@ -403,16 +403,12 @@ def main():
     (proc_dir / f"{today}.json").write_text(json.dumps(
         {"date": today, "engine": engine, "attempts": attempts}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
-    r = sh([sys.executable, "tools/build_articles.py"], timeout=600)
-    if r.returncode != 0:
-        print("[daily] 站点构建失败，未推送：\n" + (r.stderr or "")[-600:], file=sys.stderr)
-        return 4
-
-    # 与 build_articles 同样口径：任何一步失败都不推送。
-    # seal_seo / build_sitemap 必须跑在最后，否则批改台与首页的 canonical 会被抹掉
-    # （2026-12-15 实测：漏跑时全站 175 个页面失去 SEO 块）。
-    for gen in ("tools/build_daily.py", "tools/build_site.py",
-                "tools/seal_seo.py", "tools/build_sitemap.py"):
+    # 唯一清单见 tools/site_gens.py。这里原来只列了 4 个 + 单独 build_articles，
+    # 漏了 build_en_site 等 7 个 —— 与 pipeline.py 同样的问题。
+    # seal_seo / build_sitemap 必须跑在最后，否则批改台与首页的 canonical 会被抹掉。
+    sys.path.insert(0, str(ROOT / "tools"))
+    import site_gens  # noqa: PLC0415
+    for gen in site_gens.SITE_GENS:
         g = sh([sys.executable, gen], timeout=600)
         if g.returncode != 0:
             print(f"[daily] {gen} 失败，未推送：\n" + (g.stderr or "")[-600:], file=sys.stderr)
