@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-18-zhangailing",
+  "engine": "zhangailing-writing",
+  "topic": "《旧衣回收箱前的十分钟》：断舍离是人发明的最体面的谎言，投进去的不只是衣服，还有某个版本的自己",
+  "angle": "看旧衣回收箱前的人，怎么把一包旧衣服叠成一场不动声色的人生交代。",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-18T14:03:06",
+  "history": [
+    "v1 撰稿 checker=2.1",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-18T14:07:01",
+  "checker": 2.1,
+  "title": "旧衣回收箱前的十分钟",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "人总是这样，扔得掉的先扔，扔不掉的随身带一阵。",
+      "least_like": "算法不复杂，成本是十分钟的空气。",
+      "fix_from": "算法不复杂，成本是十分钟的空气。",
+      "fix_to": "这账人人会算，赔上去的无非是十分钟空气。",
+      "stars": 4,
+      "note": "围巾与票根两笔写得好，唯“算法”一词像术语漏进人情里，漏了气。",
+      "lesson": "写人物取舍只写手上的小动作，别替他总结成术语。",
+      "gem": "手指在酱红上按了一下，又松开。那一秒像按掉了一个没说完的语音。",
+      "gem_why": "以按围巾的微动作写舍弃，不说“不舍”却处处不舍。"
+    }
+  ],
+  "published": "engines/zhangailing-writing/examples/2026-12-18-旧衣回收箱前的十分钟.md"
+}
