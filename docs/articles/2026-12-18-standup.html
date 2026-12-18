@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>请将商品放入装袋区 · 采风</title>
+<meta name="description" content="晚上九点，超市自助收银台。——《请将商品放入装袋区》，脱口秀体体引擎产出范文。">
+<link rel="canonical" href="https://greatbeing.github.io/writing-engines/articles/2026-12-18-standup.html"><meta property="og:type" content="article"><meta property="og:site_name" content="采风"><meta property="og:title" content="请将商品放入装袋区 · 采风"><meta property="og:description" content="晚上九点，超市自助收银台。——《请将商品放入装袋区》，脱口秀体体引擎产出范文。"><meta property="og:url" content="https://greatbeing.github.io/writing-engines/articles/2026-12-18-standup.html"><meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--ink:#1A1A1A;--ink2:#5A564E;--rule:#D8D1C2;--zhu:#B23A2B;
+--serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+--sans:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
+::selection{background:var(--zhu);color:var(--paper)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-color:var(--zhu)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
+nav .in{gap:24px}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}
+nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}
+nav .snav a:hover{color:var(--zhu)}
+nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:600px){nav .snav{gap:14px;letter-spacing:.06em}nav .snav a:last-child{display:none}}
+nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}
+nav .tools a,nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}
+nav .tools button:hover,nav .tools a:hover{border-color:var(--zhu);color:var(--zhu)}
+#bar{position:fixed;top:56px;left:0;height:2px;background:var(--zhu);width:0;z-index:6}
+/* 列表 */
+.list{max-width:760px;margin:0 auto;padding:72px 32px 40px}
+.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.12em}
+.list .intro{color:var(--ink2);margin:12px 0 48px}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:28px 0}
+.item:last-child{border-bottom:1px solid var(--ink)}
+.item .feng{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 23px/1.6 var(--serif);margin:6px 0 8px}
+.item:hover h2{color:var(--zhu)}
+.item p{color:var(--ink2);font-size:15px}
+.item .meta{font:12px var(--mono);color:var(--ink2);margin-top:10px;letter-spacing:.05em}
+/* 正文 */
+article{max-width:34em;margin:0 auto;padding:64px 24px 40px;font-size:var(--fs)}
+article .head{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+article .feng{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+article h1{font:900 1.75em/1.45 var(--serif);letter-spacing:.04em;margin:10px 0 14px}
+article .meta{font:13px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.body{font-family:var(--serif);line-height:2;text-align:justify}
+.body p{margin:0 0 1.15em}
+.body h2{font:600 1.15em/1.6 var(--serif);margin:2.2em 0 .9em;padding-left:14px;border-left:3px solid var(--zhu)}
+.body h3{font:600 1.05em var(--serif);margin:1.8em 0 .7em}
+.body blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 18px;color:var(--ink2);margin:1.4em 0}
+.body ul,.body ol{padding-left:1.6em;margin:0 0 1.15em}
+.body strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(178,58,43,.16) 0)}
+.body hr{border:0;text-align:center;margin:2.4em 0}.body hr::after{content:"· · ·";color:var(--ink2);letter-spacing:.6em}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.4em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.body img{max-width:100%}
+.note{max-width:34em;margin:0 auto;padding:0 24px 24px;font-size:13px;color:var(--ink2)}
+.note .box{border-top:1px solid var(--ink);padding-top:16px}
+.pager{max-width:34em;margin:0 auto;padding:8px 24px 64px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border:0;color:var(--ink2)}.pager a:hover{color:var(--zhu)}
+footer{max-width:1080px;margin:0 auto;padding:40px 32px 56px;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:center;font:600 14px var(--serif);letter-spacing:.2em}
+@media(max-width:600px){article{padding-top:40px}.list{padding-top:48px}nav .in{padding:0 16px}}
+@media print{nav,#bar,.pager,footer{display:none}body{background:#fff}}
+
+.js nav .brand svg path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw .9s cubic-bezier(.6,0,.2,1) forwards}
+.js nav .brand svg path:nth-child(2){animation-delay:.12s}.js nav .brand svg path:nth-child(3){animation-delay:.24s}
+@keyframes e-draw{to{stroke-dashoffset:0}}
+.js nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;animation:e-rule 1.1s cubic-bezier(.7,0,.2,1) .1s forwards}
+nav{position:sticky}
+@keyframes e-rule{to{transform:scaleX(1)}}
+.js .e-in{opacity:0;animation:e-ink .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k,0) * 90ms)}
+@keyframes e-ink{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.js nav .brand svg path,.js nav::after,.js .e-in{animation:none;opacity:1;stroke-dashoffset:0;transform:none;filter:none}}
+</style><script>document.documentElement.classList.add('js')</script></head><body>
+<nav><div class="in"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="on" href="../engines/">引擎</a><a class="" href="../lecture/">讲义</a><a class="" href="../eval/">评测</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button data-fs="-1" aria-label="缩小字号">A−</button><button data-fs="1" aria-label="放大字号">A＋</button><button id="night" aria-label="夜读">夜读</button></div></div></nav>
+<div id="bar"></div>
+<article>
+<div class="head"><div class="feng">实用之风 · 脱口秀体</div>
+<h1>请将商品放入装袋区</h1>
+<div class="meta">2026-12-18 · 约 1563 字 · 读完约 3 分钟</div></div>
+<div class="body"><p>晚上九点，超市自助收银台。</p>
+<p>我买了三样东西：一袋盐、一瓶酱油、一卷垃圾袋。加起来不到三十块。机器让我证明了三次。</p>
+<p>第一次，它说：“请将商品放入装袋区。”
+我把盐放上去。它说：“请稍候。”
+我等了。它又说：“请将商品放入装袋区。”</p>
+<p>我说我放了。它不听。它没有耳朵。</p>
+<p>第二次，我把盐拿起来，又放下去，像给它磕了个头。它说：“检测到异常。”</p>
+<p>第三次，它终于放我走。我举着那袋盐站在那儿，像个刚被保释出来的人。</p>
+<p>（停顿）</p>
+<p>不是我夸张，是那个姿势真的很像。手里攥着一袋盐，肩膀缩着，眼神往保安那边飘。工作人员走过来，帮我按了一下屏幕。我说谢谢。她说没事，天天有。</p>
+<p>天天有。</p>
+<p>我当时想的不是“这机器真笨”，我想的是——完了，她认出我了。她没认出我，她认出了我这个物种。每天九点，一个买三样东西的男人，在机器前反复证明自己没偷盐。</p>
+<p>（停顿）</p>
+<p>我后来复盘了一下，为什么是我被拦，不是别人。</p>
+<p>因为别人很坦然。别人放上去，机器响一下，走人。我不一样，我放上去的时候，手是悬着的。我离那个台面还有两厘米，像在喂一只不认识的猫。</p>
+<p>（学机器语气）“请将商品放入装袋区。”</p>
+<p>我立刻回：“好好好，我放我放。”</p>
+<p>我为什么要跟它说好好好？它又不是我妈。可我当时那个语气，比我跟我妈说话还软。</p>
+<p>这就是问题。不是机器有问题，是我心虚得太熟练。</p>
+<p>（停顿）</p>
+<p>你们懂那种熟练吗？就是那种——明明什么都没干，但一被叫住，条件反射开始回忆自己这辈子的所有行为。</p>
+<p>超市的防盗门响一下，我第一反应不是“门坏了”，是“我是不是把什么东西塞兜里了”。我下意识摸口袋。口袋是空的。我还是摸。</p>
+<p>（act-out，手在裤兜里翻，越翻越快）</p>
+<p>空的。空的。还是空的。</p>
+<p>然后我才想起来，我今天穿的是这条裤子，昨天那条裤子里有张纸巾，纸巾又不能偷。</p>
+<p>（停顿）</p>
+<p>所以我站在装袋区，举着盐，脑子里已经在演一整出戏了：保安过来，我说我没偷，他说那你解释一下，我说我解释了，他说你跟机器解释去。</p>
+<p>我可以跟机器解释。机器听不懂。</p>
+<p>我这个人有个毛病：越没做亏心事，越像个做了亏心事的。真做了亏心事的人，反而特别镇定。我见过那种人，拿了东西，脸上写着“这是我家的”。</p>
+<p>我不行。我拿自己的东西都像在拿别人的。</p>
+<p>（停顿）</p>
+<p>我同事跟我说，他也这样。他说他去便利店买水，扫码没响，他走出门十米又折回来，跟店员说“刚才好像没付上”。</p>
+<p>店员看了一眼，说付上了。</p>
+<p>他说：“那……那我走了。”</p>
+<p>店员说：“你走啊。”</p>
+<p>他说他走出门的时候，店员看他的眼神，像在看一个刚做完义工的人。</p>
+<p>（停顿）</p>
+<p>我们俩总结了一下，这叫良心过敏。不是良心多，是过敏。一点风吹草动，全身起反应。真正有良心的人不用这样，人家心里有数。我们这种，心里没数，全靠反应。</p>
+<p>所以我每次过防盗门，都走得特别快。</p>
+<p>不是坦然，是想赶紧过去。</p>
+<p>（停顿）</p>
+<p>说到这儿我得承认一件事。我那天买盐，是因为家里盐没了。</p>
+<p>但我家里其实还有半袋。</p>
+<p>我为什么又买？因为我站在货架前，想不起来家里有没有。想不起来，就买。买了安心。</p>
+<p>你看，我从货架前就开始心虚了。我对着半袋看不见的盐心虚，然后拎着一整袋看得见的盐，去机器那儿继续心虚。</p>
+<p>（停顿）</p>
+<p>我这个人，一辈子都在向各种东西证明自己。</p>
+<p>向机器证明我放好了。向门禁证明我没夹带。向老板证明我在干活。向体检报告证明我没熬夜。</p>
+<p>说我熬夜，我说没有啊。</p>
+<p>（停顿）</p>
+<p>我熬的。</p>
+<p>所以那天晚上，我举着盐站在那儿，机器第三次让我放商品。我忽然就不急了。</p>
+<p>我想，行吧，你让我放，我就放。你要我证明，我就证明。反正我这辈子也不差这一次。</p>
+<p>我把盐放上去。这次我放得很稳。手没有悬着，也没有喂猫。</p>
+<p>（停顿）</p>
+<p>机器说：“请稍候。”</p>
+<p>我说：“好。”</p>
+<p>它说：“谢谢惠顾。”</p>
+<p>我说：“谢谢。”</p>
+<p>我拎着盐走出门，防盗门没响。</p>
+<p>我走出十米，回头看了一眼。</p>
+<p>（停顿）</p>
+<p>我又走回去了。因为我想起来，我好像没拿垃圾袋。</p>
+<p>垃圾袋在袋子里。</p>
+<p>（停顿）</p>
+<p>我拎着它，站在门口，又一次证明了我这个人确实没救了。</p>
+<blockquote>
+<p>综合创作。</p>
+</blockquote></div></article>
+<div class="note"><div class="box">本文是引擎 <code>standup-writing</code> 的模型产出示例，不是语料原文。
+源文件：<a href="https://github.com/Greatbeing/writing-engines/blob/master/engines/standup-writing/examples/2026-12-18-请将商品放入装袋区.md">engines/standup-writing/examples/2026-12-18-请将商品放入装袋区.md</a></div></div>
+<div class="pager"><a href="2026-12-18-sanlian.html">← 三层七号：这栋楼所有人的第二个门牌</a><a href="2026-12-17-luxun.html">体检报告里的箭头 →</a></div>
+<footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG<a class="ensite" href="https://greatbeing.github.io/writing-engines/en/" style="margin-left:auto;border:0;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ink2)">English site ↗</a></footer>
+<script>
+const b=document.body,k='cf-read';
+const s=JSON.parse(localStorage.getItem(k)||'{}');
+if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px');
+if(s.night)b.classList.add('night');
+function save(){localStorage.setItem(k,JSON.stringify(s))}
+document.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{
+  s.fs=Math.min(24,Math.max(15,(s.fs||18)+(+x.dataset.fs)));
+  document.documentElement.style.setProperty('--fs',s.fs+'px');save()});
+const n=document.getElementById('night');
+if(n)n.onclick=()=>{s.night=!s.night;b.classList.toggle('night',s.night);save()};
+const bar=document.getElementById('bar');
+if(bar)addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+
+(()=>{let k=0;document.querySelectorAll('main > *, body > section, body > article, body > .how').forEach(el=>{
+  if(k>5)return;el.classList.add('e-in');el.style.setProperty('--k',k++)});
+ setTimeout(()=>document.querySelectorAll('.e-in').forEach(el=>{el.classList.remove('e-in')}),2200)})();
+</script></body></html>
