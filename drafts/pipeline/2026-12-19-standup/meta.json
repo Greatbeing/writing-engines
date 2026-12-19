@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-19-standup",
+  "engine": "standup-writing",
+  "topic": "“家里 Wi-Fi 名”：我爸把 Wi-Fi 名改成“来客人了别玩手机”，我妈改成“密码是你生日”，我改成“别偷网”，最后全家用一个群名式密码，谁改密码谁就是家族里最会甩锅的人。",
+  "angle": "把家庭 Wi-Fi 名和密码当成一屋子人的家庭地位说明书，从“谁改密码谁甩锅”切入。",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-19T20:22:00",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-19T20:30:20",
+  "checker": 0.0,
+  "title": "家里 Wi-Fi 名是家庭地位说明书",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "我一下线，全家才敢呼吸。",
+      "least_like": "我家路由器，像一张家庭会议桌。",
+      "fix_from": "信号一格，是边缘。",
+      "fix_to": "信号一格，是蹲边上。",
+      "stars": 4,
+      "note": "结构能跑，部分句子作文腔。",
+      "lesson": "把比喻换成动作，少说“像”，直接写人怎么站。",
+      "gem": "我一下线，全家才敢呼吸。",
+      "gem_why": "用身体反应写家庭关系，短而准。"
+    }
+  ],
+  "published": "engines/standup-writing/examples/2026-12-19-家里-Wi-Fi-名是家庭地位说明书.md"
+}
