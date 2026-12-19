@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-19-lijuan",
+  "engine": "lijuan-writing",
+  "topic": "《我妈的冰箱》",
+  "angle": "从冷冻层最底下那块不知哪年的肉写起，写一个舍不得扔的人怎么给一块肉搬家——从冷冻挪到冷藏，从冷藏挪到案板，最后挪进锅里。",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-19T10:00:18",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-19T10:01:04",
+  "checker": 0.0,
+  "title": "我妈的冰箱",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "“有点味儿，”她说，“不是坏了。”",
+      "least_like": "它挪这么久，走过这么短短一段路。",
+      "fix_from": "它挪这么久，走过这么短短一段路。",
+      "fix_to": "它挪了三天，从最底下一格挪进锅里。",
+      "stars": 4,
+      "note": "对话和细节已经很像李娟，就差管住那句替读者升华的感慨。",
+      "lesson": "感慨冒头时改数脚步、天数或手上的动作，别替读者总结意义。",
+      "gem": "她拆得很慢，像拆一件寄错了的包裹。",
+      "gem_why": "把旧肉比作错投的包裹，“慢拆”写出指尖的犹豫与不舍。"
+    }
+  ],
+  "published": "engines/lijuan-writing/examples/2026-12-19-我妈的冰箱.md"
+}
