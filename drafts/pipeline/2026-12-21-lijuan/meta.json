@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-21-lijuan",
+  "engine": "lijuan-writing",
+  "topic": "菜市场卖豆腐的大姐：她切豆腐的速度比我打字还快，我伸手想拿最上面那块，她说‘别挑，刚点好的’，我愣住，发现整块豆腐都在微微颤",
+  "angle": "通过‘别挑’这两个字的瞬间停顿，捕捉日常交易中那种无需多言的默契与生命力",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-21T14:00:22",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-21T14:00:38",
+  "checker": 0.0,
+  "title": "豆腐是活的",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 5,
+      "most_like": "那豆腐确实不能挑。整块豆腐都在微微颤，像刚醒的猫肚皮。",
+      "least_like": "我有点出糗。刚才伸手的那下，好像我在抢什么似的。",
+      "fix_from": "我有点出糗。刚才伸手的那下，好像我在抢什么似的。其实我不是要挑，我只是觉得那块好看。",
+      "fix_to": "我手僵在半空。想碰那块，是觉得它好看。",
+      "stars": 4,
+      "note": "比喻再收一收，少解释",
+      "lesson": "写物件只写动作和数字，别替它找形容词",
+      "gem": "",
+      "gem_why": ""
+    }
+  ],
+  "published": "engines/lijuan-writing/examples/2026-12-21-豆腐是活的.md"
+}
