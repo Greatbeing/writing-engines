@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-22-sanlian",
+  "engine": "sanlian-writing",
+  "topic": "《代收快递的登记本》",
+  "angle": "从一本只剩三页的代收快递登记本，写一栋楼的人情是怎么被快递柜悄悄接管的",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-22T02:00:19",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-22T02:01:08",
+  "checker": 0.0,
+  "title": "那本只剩三页的快递登记本",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "老赵那儿我能穿着拖鞋去。",
+      "least_like": "这是第一层。第二层是心态。我采访了三个人。",
+      "fix_from": "这是第一层。第二层是心态。我采访了三个人。",
+      "fix_to": "钱的事好说，难说的是人。我找了三个住户聊。",
+      "stars": 4,
+      "note": "场景和结尾有体温，但中段结构词露了引擎骨架，人物介绍格式太齐。",
+      "lesson": "别让‘第一层/第二层’出场，用一句人话换到下一个场景。",
+      "gem": "",
+      "gem_why": ""
+    }
+  ],
+  "published": "engines/sanlian-writing/examples/2026-12-22-那本只剩三页的快递登记本.md"
+}
