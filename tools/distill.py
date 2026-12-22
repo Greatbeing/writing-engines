@@ -113,6 +113,16 @@ def parse_json(text):
                 return json.loads(raw[a:b + 1])
             except json.JSONDecodeError:
                 continue
+    # 容错：模型可能返回拼接的多个 JSON 值或带尾部杂讯；逐位置 raw_decode 取第一个完整值
+    for opener in ("[", "{"):
+        idx = raw.find(opener)
+        if idx == -1:
+            continue
+        try:
+            val, _end = json.JSONDecoder().raw_decode(raw, idx)
+            return val
+        except json.JSONDecodeError:
+            continue
     raise ValueError("模型没有返回可解析的 JSON：" + text[:200])
 
 # ------------------------------------------------------------------ 语料
@@ -208,9 +218,18 @@ def extract(docs, llm, label, fams):
                 f'"trigger":"什么情况下用","evidence":"原文中能证明它的片段，≤{EVID_MAX}字，逐字摘",'
                 f'"family":"从这些族里选最接近的一个：{fam_list}；都不像就写 独有"}}\n'
                 f"输出 JSON 数组。\n\n<<<文章\n{d['text'][:12000]}\n文章>>>")
-        res = parse_json(llm(SYS_BASE, user, f"extract-{d['id']}"))
+        try:
+            res = parse_json(llm(SYS_BASE, user, f"extract-{d['id']}"))
+        except ValueError as e:
+            print(f"  {d['id']} 模型输出不可解析，重试一次：{str(e)[:120]}", file=sys.stderr)
+            try:
+                res = parse_json(llm(SYS_BASE, user, f"extract-{d['id']}-retry"))
+            except ValueError:
+                res = None
         if res is None:
             continue
+        if isinstance(res, dict):  # 模型漏了数组外壳：包一层，避免按 key 迭代
+            res = [res]
         for c in res:
             ev = str(c.get("evidence", ""))[:EVID_MAX]
             # 证据必须真在原文里：模型编造的证据直接丢
