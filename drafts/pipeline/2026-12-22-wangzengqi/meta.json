@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-22-wangzengqi",
+  "engine": "wangzengqi-writing",
+  "topic": "雨季前修伞人的竹骨：旧伞拆开，竹骨断一根，他刷桐油、换篾条，顾客问还能撑几年，他头也不抬，说“看雨”",
+  "angle": "从一把旧伞的竹骨和桐油写起，写修伞人换骨刷油，最后落在“看雨”两个字上",
+  "status": "published",
+  "version": 3,
+  "created": "2026-12-22T23:40:07",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 3/5 → reviewed",
+    "v2 修改 checker=0.0",
+    "v2 评审 3/5 → reviewed",
+    "v3 修改 checker=0.0",
+    "v3 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-23T01:30:48",
+  "checker": 0.0,
+  "title": "雨季前修伞人的竹骨",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "晒到不裂，才算好骨。",
+      "least_like": "他说，伞怕的不是雨，是没人管。",
+      "fix_from": "他说，伞怕的不是雨，是没人管。",
+      "fix_to": "他说，伞搁久了，骨就脆。",
+      "stars": 3,
+      "note": "能读完，但短句过密，金句感重，需把判断放回实物和动作。",
+      "lesson": "写物件先写它被用，别先列镜头。",
+      "gem": "线勒到底，他轻轻一扯。",
+      "gem_why": "用小动作收住，不解释，手劲自见。"
+    },
+    {
+      "version": 2,
+      "readability": 4,
+      "most_like": "他修东西不快，但东西经用。",
+      "least_like": "桐油是桐子榨的，色黑，带松香。",
+      "fix_from": "桐油是桐子榨的，色黑，带松香。",
+      "fix_to": "桐油是桐子榨的，色深，刷上发亮。",
+      "stars": 3,
+      "note": "名物差一处，说明句夹生。",
+      "lesson": "名物写不准就别写气味，只写能看出的颜色。",
+      "gem": "伞面破得多，加几角。",
+      "gem_why": "以价码写人情，不议论。"
+    },
+    {
+      "version": 3,
+      "readability": 4,
+      "most_like": "换一根骨，八角。",
+      "least_like": "雨季前修伞人的竹骨",
+      "fix_from": "雨季前修伞人的竹骨",
+      "fix_to": "雨季前修伞",
+      "stars": 4,
+      "note": "题眼太亮，收淡就顺。",
+      "lesson": "标题用实物和地点，别提炼主题。",
+      "gem": "篾刀刮竹节，刮薄了，能透光。",
+      "gem_why": "以透光收束动作，物性自见。"
+    }
+  ],
+  "published": "engines/wangzengqi-writing/examples/2026-12-22-雨季前修伞人的竹骨.md"
+}
