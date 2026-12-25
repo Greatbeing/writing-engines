@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-25-wangxiaobo",
+  "engine": "wangxiaobo-writing",
+  "topic": "“无会日工作碰头会”",
+  "angle": "从一张改了三次标题的通知，推演“无会日”如何开出一场不叫会议的会。",
+  "status": "published",
+  "version": 1,
+  "created": "2026-12-25T01:05:21",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2026-12-25T01:06:09",
+  "checker": 0.0,
+  "title": "无会日工作碰头会（非会议）",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 5,
+      "most_like": "改的从来是词，不是水。",
+      "least_like": "这三句话连起来读，像一个证明题：前提一条没错，结论不太对劲。",
+      "fix_from": "这三句话连起来读，像一个证明题：前提一条没错，结论不太对劲。",
+      "fix_to": "这三句话连起来读，前提一条没错，结论不太对劲。",
+      "stars": 4,
+      "note": "推理和类比都硬，只差把替读者点题的手收回去。",
+      "lesson": "摆完比喻就停手，别补一句说明它是什么比喻。",
+      "gem": "改的从来是词，不是水。",
+      "gem_why": "两个类比收进五个字，用“水”回扣鲸与海，不解释。"
+    }
+  ],
+  "published": "engines/wangxiaobo-writing/examples/2026-12-25-无会日工作碰头会-非会议.md"
+}
