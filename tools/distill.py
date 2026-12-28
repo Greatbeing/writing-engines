@@ -115,6 +115,8 @@ def parse_json(text):
                 continue
     # 容错：模型可能返回拼接的多个 JSON 值或带尾部杂讯；逐位置 raw_decode 取第一个完整值
     for opener in ("[", "{"):
+        if opener == "{" and raw.lstrip().startswith("["):
+            continue  # 数组被截断：交给下面的抢救逻辑收集完整对象，别只返回第一个 dict
         idx = raw.find(opener)
         if idx == -1:
             continue
