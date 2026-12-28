@@ -123,6 +123,24 @@ def parse_json(text):
             return val
         except json.JSONDecodeError:
             continue
+    # 容错 2：模型把数组输出到一半就截断了（典型：输出 token 用尽）。
+    # 逐个 raw_decode 抢救已经完整的 {...} 对象；只对以 [ 开头的输出生效，不影响其它格式。
+    if raw.lstrip().startswith("["):
+        dec = json.JSONDecoder()
+        got, i = [], raw.find("[") + 1
+        while i < len(raw):
+            j = raw.find("{", i)
+            if j == -1:
+                break
+            try:
+                val, end = dec.raw_decode(raw, j)
+            except json.JSONDecodeError:
+                i = j + 1
+                continue
+            got.append(val)
+            i = end
+        if got:
+            return got
     raise ValueError("模型没有返回可解析的 JSON：" + text[:200])
 
 # ------------------------------------------------------------------ 语料
