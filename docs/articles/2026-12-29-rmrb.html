@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社区图书角的修补箱 · 采风</title>
+<meta name="description" content="一本被旧杂志补过的童书，摊在社区图书角的木桌上。封面裂开处，贴着泛黄的旧杂志页，边角压得平整；内页撕掉的一块，用另一张纸小心补上。管理员戴上老花镜，把折痕一点点抚平；几个孩子围在旁…">
+<link rel="canonical" href="https://greatbeing.github.io/writing-engines/articles/2026-12-29-rmrb.html"><meta property="og:type" content="article"><meta property="og:site_name" content="采风"><meta property="og:title" content="社区图书角的修补箱 · 采风"><meta property="og:description" content="一本被旧杂志补过的童书，摊在社区图书角的木桌上。封面裂开处，贴着泛黄的旧杂志页，边角压得平整；内页撕掉的一块，用另一张纸小心补上。管理员戴上老花镜，把折痕一点点抚平；几个孩子围在旁…"><meta property="og:url" content="https://greatbeing.github.io/writing-engines/articles/2026-12-29-rmrb.html"><meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--ink:#1A1A1A;--ink2:#5A564E;--rule:#D8D1C2;--zhu:#B23A2B;
+--serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+--sans:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+body.night{--paper:#1C1B19;--ink:#E6E0D3;--ink2:#9C968A;--rule:#3A3731}
+/* logo 三道笔触跟随主题：夜间把固定墨色换成 --ink，否则深底上几乎看不见 */
+svg path[stroke="#1A1A1A"]{stroke:var(--ink)}
+svg path[stroke="#B23A2B"]{stroke:var(--zhu)}
+::selection{background:var(--zhu);color:var(--paper)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-color:var(--zhu)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .brand{font:600 17px var(--serif);letter-spacing:.2em;border:0;display:flex;gap:10px;align-items:center}
+nav .in{gap:24px}
+nav .snav{display:flex;gap:26px;font-size:13.5px;letter-spacing:.16em;margin-left:auto}
+nav .snav a{border:0;color:var(--ink2);padding:17px 0 16px;border-bottom:1px solid transparent}
+nav .snav a:hover{color:var(--zhu)}
+nav .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:600px){nav .snav{gap:14px;letter-spacing:.06em}nav .snav a:last-child{display:none}}
+nav .tools{display:flex;gap:6px;font-size:13px;color:var(--ink2)}
+nav .tools a,nav .tools button{border:1px solid var(--rule);background:none;color:inherit;font:13px var(--sans);padding:3px 10px;cursor:pointer}
+nav .tools button:hover,nav .tools a:hover{border-color:var(--zhu);color:var(--zhu)}
+#bar{position:fixed;top:56px;left:0;height:2px;background:var(--zhu);width:0;z-index:6}
+/* 列表 */
+.list{max-width:760px;margin:0 auto;padding:72px 32px 40px}
+.list h1{font:900 34px/1.4 var(--serif);letter-spacing:.12em}
+.list .intro{color:var(--ink2);margin:12px 0 48px}
+.item{display:block;border:0;border-top:1px solid var(--ink);padding:28px 0}
+.item:last-child{border-bottom:1px solid var(--ink)}
+.item .feng{font:600 12px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+.item h2{font:600 23px/1.6 var(--serif);margin:6px 0 8px}
+.item:hover h2{color:var(--zhu)}
+.item p{color:var(--ink2);font-size:15px}
+.item .meta{font:12px var(--mono);color:var(--ink2);margin-top:10px;letter-spacing:.05em}
+/* 正文 */
+article{max-width:34em;margin:0 auto;padding:64px 24px 40px;font-size:var(--fs)}
+article .head{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+article .feng{font:600 13px var(--serif);letter-spacing:.3em;color:var(--zhu)}
+article h1{font:900 1.75em/1.45 var(--serif);letter-spacing:.04em;margin:10px 0 14px}
+article .meta{font:13px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.body{font-family:var(--serif);line-height:2;text-align:justify}
+.body p{margin:0 0 1.15em}
+.body h2{font:600 1.15em/1.6 var(--serif);margin:2.2em 0 .9em;padding-left:14px;border-left:3px solid var(--zhu)}
+.body h3{font:600 1.05em var(--serif);margin:1.8em 0 .7em}
+.body blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 18px;color:var(--ink2);margin:1.4em 0}
+.body ul,.body ol{padding-left:1.6em;margin:0 0 1.15em}
+.body strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(178,58,43,.16) 0)}
+.body hr{border:0;text-align:center;margin:2.4em 0}.body hr::after{content:"· · ·";color:var(--ink2);letter-spacing:.6em}
+.body table{border-collapse:collapse;width:100%;font:14px/1.7 var(--sans);margin:1.4em 0}
+.body th,.body td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
+.body img{max-width:100%}
+.note{max-width:34em;margin:0 auto;padding:0 24px 24px;font-size:13px;color:var(--ink2)}
+.note .box{border-top:1px solid var(--ink);padding-top:16px}
+.pager{max-width:34em;margin:0 auto;padding:8px 24px 64px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.pager a{border:0;color:var(--ink2)}.pager a:hover{color:var(--zhu)}
+footer{max-width:1080px;margin:0 auto;padding:40px 32px 56px;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:center;font:600 14px var(--serif);letter-spacing:.2em}
+@media(max-width:600px){article{padding-top:40px}.list{padding-top:48px}nav .in{padding:0 16px}}
+@media print{nav,#bar,.pager,footer{display:none}body{background:#fff}}
+
+.js nav .brand svg path{stroke-dasharray:140;stroke-dashoffset:140;animation:e-draw .9s cubic-bezier(.6,0,.2,1) forwards}
+.js nav .brand svg path:nth-child(2){animation-delay:.12s}.js nav .brand svg path:nth-child(3){animation-delay:.24s}
+@keyframes e-draw{to{stroke-dashoffset:0}}
+.js nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;animation:e-rule 1.1s cubic-bezier(.7,0,.2,1) .1s forwards}
+nav{position:sticky}
+@keyframes e-rule{to{transform:scaleX(1)}}
+.js .e-in{opacity:0;animation:e-ink .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k,0) * 90ms)}
+@keyframes e-ink{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.js nav .brand svg path,.js nav::after,.js .e-in{animation:none;opacity:1;stroke-dashoffset:0;transform:none;filter:none}}
+</style><script>document.documentElement.classList.add('js')</script></head><body>
+<nav><div class="in"><a class="brand" href="../"><svg viewBox="0 0 96 56" width="26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风</a><div class="snav"><a class="on" href="../engines/">引擎</a><a class="" href="../lecture/">讲义</a><a class="" href="../eval/">评测</a><a href="https://github.com/Greatbeing/writing-engines">GitHub ↗</a></div><div class="tools"><button data-fs="-1" aria-label="缩小字号">A−</button><button data-fs="1" aria-label="放大字号">A＋</button><button id="night" aria-label="夜读">夜读</button></div></div></nav>
+<div id="bar"></div>
+<article>
+<div class="head"><div class="feng">议论之风 · 官方体</div>
+<h1>社区图书角的修补箱</h1>
+<div class="meta">2026-12-29 · 约 1591 字 · 读完约 4 分钟</div></div>
+<div class="body"><p>一本被旧杂志补过的童书，摊在社区图书角的木桌上。封面裂开处，贴着泛黄的旧杂志页，边角压得平整；内页撕掉的一块，用另一张纸小心补上。管理员戴上老花镜，把折痕一点点抚平；几个孩子围在旁边，把写着“别撕”的小标签贴在书页边缘。这样一本不新的书，比许多崭新的书更受孩子喜欢。它身上有修补的痕迹，也有被继续使用的理由。</p>
+<p>这处细微，恰恰是公共文化服务最可贵的地方。把“公共”二字落到指尖，不在于书架有多长、展板有多亮，而在于书能否被借走、能否被修好、能否再回到下一个孩子手里。社区图书角不大，却把“人”放在中心：不是让空间等人，而是让人在空间里留下痕迹、得到回应。</p>
+<p>从街角书摊到社区图书角，阅读空间一直在向普通人靠近。过去，一本好书要借遍几个亲戚，要排队等还；近年来，许多社区把图书角、城市书房、农家书屋布到居民门口，让阅读从“特意去”变成“顺路看”。从“有没有”到“好不好”，公共阅读服务的变化，也藏在这些日常里。</p>
+<p>一本童书会被补好，首先因为有人愿意多花一点时间。管理员把破损的书挑出来，用旧杂志页裁成合适大小，对折、贴合、压平；不能修的书，标出来等待更换。这样的修补，看似简单，实则把一次性的阅读变成可循环的服务。书从“旧”中恢复可用，读者从“麻烦”中获得便利。公共服务的温度，常不在宏大的工程里，而在这种“还能再借一次”的耐心里。</p>
+<p>更动人的，是孩子参与。他们给书贴上“别撕”的标签，像给小动物立一块小牌子。标签不一定规范，却写着一层意思：这本书也是我们的。公共空间不是旁观者才能进来的地方，而是每个人都能伸手维护的地方。孩子把标签贴好，也把自己的名字、习惯、责任感轻轻放进社区生活。此时，图书角不只是藏书的地方，也是学习公共规则的地方：有借有还，轻拿轻放，坏了可补，爱它就别糟蹋。</p>
+<p>从借阅登记册到修补箱，从活动签到表到志愿者排班表，公共文化服务正被细分为可记录的日常。有地方统计显示，图书角的借阅人次、复借率和修补率被纳入日常管理【待核】。数字不大，却比口号更诚实：书被借走，说明有人需要；书被修好，说明有人负责；书被再借，说明服务没有停在一次活动里。公共文化服务好不好，最终要落到这些细小而可核查的指标上。</p>
+<p>当然，社区图书角也会遇到“小难题”。人手少、经费少、书旧破损、管理难，是不少基层图书角的现实；也有人觉得，补过的书不够整齐，贴着标签不够美观，甚至担心这样“将就”会拉低服务形象。这样的顾虑可以理解。但公共服务的价值，并不只来自处处崭新。把有限资源用久、用好，本身就是公共性。若因为一点旧就弃置，一点破就不管，公共空间反而容易变成“展示品”：看的人多，用的人少；摆在那里好看，走进去却缺一点热气。</p>
+<p>修补不是将就，而是延长；参与不是装饰，而是责任。旧杂志补童书，不是无奈之举，而是把材料、劳动和善意接在一起。孩子贴“别撕”标签，也不是简单提醒，而是把公共物品从“管理员的事”变成“大家的事”。当一本书被反复使用，它的价值就不只在纸张和印刷，更在于它连接了不同的人：管理员的耐心、孩子的爱惜、读者的信任、社区的日常。公共文化服务要留住的，正是这些关系。</p>
+<p>留住人的，不是一排整齐的书架，而是一只愿意修补的手；不是一句醒目的标语，而是一枚写着“别撕”的标签；不是一次集中的捐赠，而是日复一日的借阅与归还。书架再新，若无人维护，也会慢慢失去生气；标签再小，若有人认领，也能让公共空间长出温度。所谓“公共”，落到指尖，就是每一次借出、归还、修补、再借出。</p>
+<p>从一本被补好的童书，可以看到公共文化服务的一个方向：从“配建”走向“常用”，从“好看”走向“好用”，从“管理”走向“参与”。社区图书角或许只是城市公共文化网络的一小格，却足以照见基层治理的细部。把书修好，就是把人留住；把角管好，就是把公共做实。当每个社区都有这样一只修补箱，常修常新，常读常亲，书香社会就不只是墙上的字，而是街角可触可及的日常。</p>
+<blockquote>
+<p>综合创作。</p>
+</blockquote></div></article>
+<div class="note"><div class="box">本文是引擎 <code>guanfang-writing</code> 的模型产出示例，不是语料原文。
+源文件：<a href="https://github.com/Greatbeing/writing-engines/blob/master/engines/guanfang-writing/examples/2026-12-29-社区图书角的修补箱.md">engines/guanfang-writing/examples/2026-12-29-社区图书角的修补箱.md</a></div></div>
+<div class="pager"><a href="2026-12-29-zhexuan.html">← 自助机前那句“我帮你”，是数字办事的最后一米</a><a href="2026-12-28-luxun.html">那张年年一样的值班表 →</a></div>
+<footer><svg viewBox="0 0 96 56" width="40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 14 C30 6, 56 24, 92 12" stroke="#1A1A1A" stroke-width="2.6"/><path d="M12 30 C36 22, 58 38, 82 28" stroke="#1A1A1A" stroke-width="2"/><path d="M20 46 C40 39, 58 53, 72 44" stroke="#B23A2B" stroke-width="2.6"/></svg>采风 · CAIFENG<a class="ensite" href="https://greatbeing.github.io/writing-engines/en/" style="margin-left:auto;border:0;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ink2)">English site ↗</a></footer>
+<script>
+const b=document.body,k='cf-read';
+const s=JSON.parse(localStorage.getItem(k)||'{}');
+if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px');
+if(s.night)b.classList.add('night');
+function save(){localStorage.setItem(k,JSON.stringify(s))}
+document.querySelectorAll('[data-fs]').forEach(x=>x.onclick=()=>{
+  s.fs=Math.min(24,Math.max(15,(s.fs||18)+(+x.dataset.fs)));
+  document.documentElement.style.setProperty('--fs',s.fs+'px');save()});
+const n=document.getElementById('night');
+if(n)n.onclick=()=>{s.night=!s.night;b.classList.toggle('night',s.night);save()};
+const bar=document.getElementById('bar');
+if(bar)addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+
+(()=>{let k=0;document.querySelectorAll('main > *, body > section, body > article, body > .how').forEach(el=>{
+  if(k>5)return;el.classList.add('e-in');el.style.setProperty('--k',k++)});
+ setTimeout(()=>document.querySelectorAll('.e-in').forEach(el=>{el.classList.remove('e-in')}),2200)})();
+</script></body></html>
