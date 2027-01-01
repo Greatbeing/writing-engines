@@ -1,0 +1,33 @@
+{
+  "id": "2027-01-01-sanlian",
+  "engine": "sanlian-writing",
+  "topic": "“出租屋天花板滴水的那张报纸”",
+  "angle": "从一张被水泡软、又舍不得扔的旧报纸，写年轻人怎么把日子里的漏先接住、再笑着开口求助。",
+  "status": "published",
+  "version": 1,
+  "created": "2027-01-01T06:01:36",
+  "history": [
+    "v1 撰稿 checker=0.0",
+    "v1 评审 4/5 → approved",
+    "发布"
+  ],
+  "updated": "2027-01-01T06:02:34",
+  "checker": 0.0,
+  "title": "天花板滴水那晚，我先铺了一张报纸",
+  "reviews": [
+    {
+      "version": 1,
+      "readability": 4,
+      "most_like": "它把 abandon 泡开了，那一页的字晕成一片蓝。",
+      "least_like": "不是年轻人不肯开口求助，而是他们习惯先把水接住，再笑着把话说完。",
+      "fix_from": "说白了，水到之前你可以慌，水到之后你得先找个东西兜住它。",
+      "fix_to": "水到之前你可以慌，水到之后，先找个东西兜住它。",
+      "stars": 4,
+      "note": "具体性在线，硬塞的“说白了”和假甜的“笑着”两处拉低了可信度，改完可发。",
+      "lesson": "删掉“说白了”这类提示词，让断言自己站住。",
+      "gem": "",
+      "gem_why": ""
+    }
+  ],
+  "published": "engines/sanlian-writing/examples/2027-01-01-天花板滴水那晚-我先铺了一张报纸.md"
+}
