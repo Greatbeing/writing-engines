@@ -3,7 +3,7 @@
   "engine": "zhangailing-writing",
   "topic": "“体检单上那个向上的箭头”",
   "angle": "一张体检单把“我不正常”的恐惧摊开：参考范围不是健康的边界，是一群人排队排出来的一条线，线外总要站几个人。",
-  "status": "approved",
+  "status": "published",
   "version": 3,
   "created": "2027-01-02T06:00:58",
   "history": [
@@ -12,9 +12,10 @@
     "v2 修改 checker=0.0",
     "v2 评审 3/5 → reviewed",
     "v3 修改 checker=0.0",
-    "v3 评审 4/5 → approved"
+    "v3 评审 4/5 → approved",
+    "发布"
   ],
-  "updated": "2027-01-02T10:00:19",
+  "updated": "2027-01-02T10:00:40",
   "checker": 0.0,
   "title": "向上的箭头",
   "reviews": [
@@ -57,5 +58,6 @@
       "gem": "请一天假扣两百",
       "gem_why": "数字做定语，冷且准"
     }
-  ]
+  ],
+  "published": "engines/zhangailing-writing/examples/2027-01-02-向上的箭头.md"
 }
